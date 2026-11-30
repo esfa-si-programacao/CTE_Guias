@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extrai automaticamente LED_INFO e SYM_INFO das 9 páginas de equipamento para cte-search-index.js."""
+"""Extrai automaticamente LED_INFO e SYM_INFO das páginas de equipamento para cte-search-index.js."""
 
 from pathlib import Path
 import html
@@ -83,6 +83,14 @@ EQUIPMENTS = [
         "color": "blue",
         "synonyms": "painel interativo quadro interativo promethean activpanel lx 65 ecra monitor tatil toque touch caneta ops ops-a android edla hdmi usb-c espelhamento screen share airplay miracast freeze standby mdm",
     },
+    {
+        "dir": "Microscopio_Optika_B290TB",
+        "key": "optika",
+        "name": "Microscópio Digital Optika",
+        "cat": "stem",
+        "color": "emerald",
+        "synonyms": "microscopio digital optika b-190tb b-290tb b190tb b290tb laboratorio stem biologia ciencias celula lamina lamela objetiva 4x 10x 40x 100x oleo imersao x-led condensador abbe diafragma focagem foco macrometrico micrometrico ocular binocular tablet windows camara 3.1mp proview vision lite calibracao micrometro inv-065",
+    },
 ]
 
 # Expansões de género e sinónimos comuns para melhorar pesquisas em português do dia a dia
@@ -123,6 +131,12 @@ WORD_ALIASES = {
     "lamina": "laminas corte suporte b fresa rasga nao corta",
     "espelhar": "invertido contrario espelho mirror htv termocolante",
     "htv": "termocolante iron-on camisola t-shirt ferro espelhar",
+    "microscopio": "optika b-190tb b-290tb objetiva lamina ocular foco x-led tablet",
+    "focar": "foco focagem desfocado desfocada turvo turva nitidez micrometrico macrometrico",
+    "turva": "turvo desfocado desfocada embaciado foco oleo suja lente",
+    "oleo": "imersao 100x lente turva limpeza papel lentes",
+    "lamina": "lamela preparacao amostra platina microscopio",
+    "x-led": "xled luz iluminacao iluminador brilho base microscopio",
 }
 
 ENTRY_RE = re.compile(
@@ -293,7 +307,7 @@ def generate_index() -> list[dict]:
 
     header = (
         "/**\n"
-        " * Índice global de diagnóstico (LEDs e sintomas) dos 9 equipamentos do CTE.\n"
+        " * Índice global de diagnóstico (LEDs e sintomas) dos equipamentos do CTE.\n"
         " * Gerado automaticamente por scripts/generate_search_index.py — não editar manualmente.\n"
         " */\n"
         "window.CTE_SEARCH_INDEX = "

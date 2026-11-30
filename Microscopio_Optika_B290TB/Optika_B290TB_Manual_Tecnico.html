@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microscópio Digital Optika B-190TB/B-290TB — Manual Técnico, Calibração e Manutenção (CTE · INV-065)</title>
+<meta name="description" content="Manual técnico do Microscópio Digital Optika B-190TB/B-290TB (INV-065 · Estúdio 4C): comparação técnica B-190TB vs. B-290TB, batente superior de foco, calibração micrométrica, limpeza ótica certificada e matriz de 10 casos de troubleshooting.">
+<meta property="og:title" content="Microscópio Digital Optika B-190TB/B-290TB — Manual Técnico e Manutenção (CTE)">
+<meta property="og:description" content="Especificações técnicas, calibração da câmara 3,1 MP e tablet Windows, limpeza ótica segura e resolução de 10 avarias comuns.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='17' y='9' width='30' height='16' rx='2.5' fill='%2312876F' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M32 25v11M22 41h20M16 53h32' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M37 28c7 3 9 13 4 21' fill='none' stroke='%23CCCC65' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='47' r='2.8' fill='%234CE0F5'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, #16222E 0%, #1F3A4D 100%);
+  color: #fff;
+  padding: 38px 24px 34px;
+  border-bottom: 4px solid var(--teal);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.badge-tech {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(30, 126, 140, 0.35);
+  border: 1px solid rgba(114, 217, 232, 0.4);
+  color: #9EEAF5;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.12; }
+.hero .sub { color: #9EEAF5; font-size: 1.12rem; margin: 6px 0 10px; font-weight: 600; }
+.hero .meta { color: #B8CAD9; font-size: 0.92rem; margin: 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--teal-soft); color: var(--teal-text); }
+
+main { min-width: 0; max-width: 850px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.55rem;
+  margin: 0 0 12px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.14rem; color: var(--teal-text); margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+
+.filter-input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: var(--light);
+}
+.filter-input:focus { outline: none; border-color: var(--teal); background: #fff; }
+
+.btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+}
+@media print {
+  .topbar, nav.toc, .filter-input, .no-print, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--teal-text); }
+  .hero .meta { color: var(--grey); }
+  .layout { display: block; padding: 10px 0 0; }
+  main { max-width: none; }
+  tr, .note { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Microscópio Digital Optika B-190TB/B-290TB</a> &rsaquo; Manual Técnico</nav>
+    <div class="topbar-links">
+      <a href="Optika_B290TB_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Optika_B290TB_Manual_Utilizador.html">Manual de Utilizador</a>
+      <a href="Optika_B290TB_Quiz_Habilitacao.html">Carta de Operador</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge-tech">Documentação Técnica · Docentes &amp; Equipa CTE</span>
+      <h1>Microscópio Digital Optika B-190TB/B-290TB</h1>
+      <p class="sub">Especificações, Calibração Digital, Limpeza Ótica e Manutenção Preventiva</p>
+      <p class="meta">Inventário: <code>INV-065</code> · Ref. LED <code>ST.FT24_1</code> · 1 unidade · Estúdio 4C · Versão 1.0 (novembro de 2026)</p>
+    </div>
+    <button class="btn no-print" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual técnico">
+    <h2>Índice Técnico</h2>
+    <ul>
+      <li><a href="#t1">1. Especificações (B-190TB vs. B-290TB)</a></li>
+      <li><a href="#t2">2. Ótica, batente de foco e condensador</a>
+        <ul>
+          <li><a href="#t2-1">2.1 Batente superior &amp; tensão</a></li>
+          <li><a href="#t2-2">2.2 Condensador de Abbe e íris</a></li>
+        </ul>
+      </li>
+      <li><a href="#t3">3. Câmara 3,1 MP, tablet e calibração</a>
+        <ul>
+          <li><a href="#t3-1">3.1 Calibração micrométrica</a></li>
+          <li><a href="#t3-2">3.2 Administração do tablet Windows</a></li>
+        </ul>
+      </li>
+      <li><a href="#t4">4. Limpeza ótica e manutenção</a>
+        <ul>
+          <li><a href="#t4-1">4.1 Protocolo de limpeza de lentes</a></li>
+          <li><a href="#t4-2">4.2 Prevenção de fungos e conservação</a></li>
+        </ul>
+      </li>
+      <li><a href="#t5">5. Troubleshooting (10 casos)</a></li>
+      <li><a href="#t6">6. Suspensão imediata e avarias</a></li>
+      <li><a href="#t7">7. Ficha de inspeção periódica</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="t1">
+      <h2>1. Especificações técnicas e comparação B-190TB vs. B-290TB</h2>
+      <p>O concurso LED (Ref. <code>ST.FT24_1</code>) identifica o equipamento <code>INV-065</code> sob a designação combinada <strong>Optika B-190TB/B-290TB</strong> (com ligação de catálogo para o <code>B-290TB</code>). A tabela seguinte resume as especificações oficiais de ambas as séries para referência da equipa técnica:</p>
+      <!-- CONFIRMAR: confirmar na etiqueta física da unidade INV-065 no Estúdio 4C se o modelo entregue é B-190TB ou B-290TB, qual o tamanho/CPU/SO do tablet e quais os acessórios incluídos (lâmina micrométrica, óleo de imersão, adaptador HDMI). -->
+      <div class="tw">
+        <table>
+          <thead><tr><th>Parâmetro</th><th>Optika B-190TB</th><th>Optika B-290TB</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Sistema ótico</strong></td><td>Finito (160 mm) · cabeça binocular digital 30°, rotação 360°</td><td>Finito (160 mm) · cabeça binocular digital 30°, rotação 360°</td></tr>
+            <tr><td><strong>Oculares</strong></td><td>WF 10× / 18 mm (fixas c/ parafuso)</td><td>WF 10× / 20 mm <em>high-eyepoint</em> (fixas c/ parafuso)</td></tr>
+            <tr><td><strong>Distância interpupilar &amp; Dioptria</strong></td><td>48–75 mm · ajuste dióptrico na ocular esquerda</td><td>48–75 mm · ajuste dióptrico na ocular esquerda</td></tr>
+            <tr><td><strong>Revólver &amp; Objetivas (40×–1000×)</strong></td><td>Quádruplo sobre rolamentos · Acromáticas / N-PLAN antifúngicas: <code>4×</code> (0,10), <code>10×</code> (0,25), <code>40×</code> (0,65), <code>100×</code> (1,25 óleo/água)</td><td>Quádruplo sobre rolamentos · N-PLAN / E-PLAN antifúngicas: <code>4×</code> (0,10), <code>10×</code> (0,25), <code>40×</code> (0,65), <code>100×</code> (1,25 óleo/água)</td></tr>
+            <tr><td><strong>Platina mecânica</strong></td><td>125 × 115 mm · curso X-Y 70 × 30 mm · vernier 0,1 mm</td><td>150 × 139 mm <strong>rackless</strong> (sem cremalheira saliente) · curso X-Y 75 × 33 mm · vernier 0,1 mm</td></tr>
+            <tr><td><strong>Focagem</strong></td><td>Coaxial macro/micro com batente superior e regulação de tensão</td><td>Coaxial macro/micro com batente superior e regulação de tensão</td></tr>
+            <tr><td><strong>Condensador</strong></td><td>Abbe N.A. 1,25, pré-centrado, focável, diafragma de íris</td><td>Abbe N.A. 1,25, centrável e focável, diafragma de íris c/ escala de objetivas</td></tr>
+            <tr><td><strong>Iluminação X-LED</strong></td><td><strong>X-LED²</strong> branca 3 W (~6300 K) · controlo manual na base</td><td><strong>X-LED³</strong> branca 3,6 W (~6300 K, tipo Köhler fixo) · vida &gt;65 000 h</td></tr>
+            <tr><td><strong>Câmara digital</strong></td><td>CMOS a cores <strong>3,1 MP</strong> integrada na cabeça</td><td>CMOS a cores <strong>3,1 MP</strong> integrada na cabeça</td></tr>
+            <tr><td><strong>Tablet tátil integrado</strong></td><td>Windows 10,1&quot; IPS amovível (suporte 360°) · Wi-Fi, BT, USB, microSD, mini/micro-HDMI</td><td>Windows IPS amovível (8&quot;–10,8&quot; consoante lote) · alimentação simultânea contínua</td></tr>
+            <tr><td><strong>Software</strong></td><td>Optika PROView / Optika Vision Lite pré-instalado</td><td>Optika PROView / Optika Vision Lite pré-instalado</td></tr>
+            <tr><td><strong>Alimentação elétrica</strong></td><td>Adaptador externo 100–240 V AC dedicado</td><td>Adaptador externo 100–240 V AC / 6 V DC dedicado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note warn"><strong>Confirmação no terreno (<code>INV-065</code>):</strong> Na próxima verificação física no Estúdio 4C, registar na ficha da <a href="#t7">Secção 7</a> o modelo exato impresso na etiqueta, o n.º de série, a versão do Windows/software instalada e se o kit trouxe lâmina de calibração micrométrica e óleo de imersão.</aside>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="t2">
+      <h2>2. Ótica, batente superior de foco e condensador de Abbe</h2>
+
+      <h3 id="t2-1">2.1 Batente superior de segurança e anel de tensão macrométrica</h3>
+      <ul>
+        <li><strong>Batente superior (<em>Upper Limit Stop</em>):</strong> Trava mecanicamente a subida da platina para impedir que a lâmina esmague as objetivas 40× e 100×. Se a platina bloquear demasiado cedo impedindo focar em 40×, o docente/técnico deve:
+          <ol>
+            <li>Focar uma lâmina padrão na objetiva <strong>40×</strong> (ou 100×) com máxima precaução;</li>
+            <li>Aproximar suavemente o anel/alavanca de batente superior até encostar levemente nessa posição de foco e fixá-lo;</li>
+            <li>Testar descendo a platina e voltando a subir em 4×/10× para confirmar que nunca toca no vidro.</li>
+          </ol>
+        </li>
+        <li><strong>Anel de regulação de tensão (fricção):</strong> Se a platina descer sozinha por gravidade (perdendo o foco gradualmente), rode ligeiramente o anel de tensão situado junto ao botão macrométrico até sentir resistência suave mas firme. Não aperte em excesso para não forçar as engrenagens coaxiais.</li>
+      </ul>
+
+      <h3 id="t2-2">2.2 Condensador de Abbe (N.A. 1,25) e diafragma de íris</h3>
+      <ul>
+        <li><strong>Altura do condensador:</strong> Em observação de rotina, manter o condensador quase no topo (1–2 mm abaixo da platina). Baixar excessivamente o condensador cria sombras e perda de resolução.</li>
+        <li><strong>Diafragma de íris (regra dos 70–80%):</strong> O diafragma <strong>não</strong> serve para regular o brilho (use a roda X-LED para isso!). Serve para equilibrar <strong>contraste</strong> e <strong>resolução</strong>. Nos modelos com escala graduada (B-290TB), alinhe a alavanca perto da marca da objetiva ativa (mais fechado em 4×/10× para contraste; mais aberto em 40×/100× para máxima resolução).</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="t3">
+      <h2>3. Câmara 3,1 MP, tablet Windows e calibração micrométrica</h2>
+
+      <h3 id="t3-1">3.1 Procedimento de calibração de escala (<code>µm/pixel</code>)</h3>
+      <p>Para que as ferramentas de medição do <strong>Optika PROView</strong> ou <strong>Optika Vision Lite</strong> apresentem medidas fiáveis em micrómetros (<code>µm</code>), a equipa técnica deve criar ou validar 1 perfil de calibração por cada objetiva (<code>4×</code>, <code>10×</code>, <code>40×</code> e <code>100×</code>):</p>
+      <ol>
+        <li>Coloque uma <strong>lâmina micrométrica padrão</strong> (tipicamente 1 mm dividido em 100 traços = <strong>10 µm</strong> por divisão) na platina e foque com nitidez na objetiva <strong>4×</strong>.</li>
+        <li>No software Optika, confirme a resolução de visualização padrão (evite alterar a resolução após calibrar sem recalibrar).</li>
+        <li>Abra o menu de calibração (<em>Options &rarr; Calibrate</em> ou botão de régua/calibração), estique a linha de referência sobre o maior número possível de divisões nítidas (ex.: 100 divisões = <code>1000 µm</code> em 4×; 50 divisões = <code>500 µm</code> em 10×; 10 divisões = <code>100 µm</code> em 40×) para minimizar o erro percentual.</li>
+        <li>Introduza o valor real em <code>µm</code> e guarde o perfil com nome inequívoco: <code>Optika_4x</code>, <code>Optika_10x</code>, <code>Optika_40x</code> e <code>Optika_100x</code>.</li>
+        <li>Valide medindo imediatamente uma distância conhecida na lâmina micrométrica (erro aceitável &lt; 2%).</li>
+      </ol>
+
+      <h3 id="t3-2">3.2 Administração, privacidade e estabilidade do tablet Windows</h3>
+      <ul>
+        <li><strong>Sem instalação obrigatória de drivers:</strong> A câmara 3,1 MP e o software Optika vêm configurados de fábrica. Caso seja necessário reinstalar após reposição do Windows, descarregar o pacote oficial <em>Optika PROView / LiteView</em> em <a href="https://www.optikamicroscopes.com/optikamicroscopes/optika-support/download-drivers-softwares/" target="_blank" rel="noopener noreferrer">optikamicroscopes.com &#8599;</a>.</li>
+        <li><strong>Bloqueio de rotação (orientação horizontal):</strong> Conforme indicação oficial Optika, manter a rotação automática <strong>desativada</strong> no Windows enquanto o tablet está montado no microscópio, prevenindo falhas de proporção na pré-visualização ao vivo.</li>
+        <li><strong>Gestão de armazenamento e contas:</strong> Criar uma pasta dedicada (ex.: <code>C:\Aulas_Microscopio\</code>) para as turmas guardarem capturas e limpar ficheiros antigos no final de cada período letivo. Verificar que não ficaram contas pessoais de email/Drive com sessão aberta no navegador.</li>
+        <li><strong>Atualizações Windows:</strong> Evitar reiniciar ou atualizar o Windows durante uma aula prática; agendar atualizações de segurança e limpeza de disco em janela de manutenção do Estúdio 4C.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="t4">
+      <h2>4. Limpeza ótica certificada e manutenção preventiva</h2>
+
+      <h3 id="t4-1">4.1 Protocolo oficial de limpeza de lentes (oculares, objetivas e condensador)</h3>
+      <ol>
+        <li><strong>Remover poeiras soltas primeiro:</strong> Use exclusivamente uma <strong>pera de ar (soprador)</strong> ou pincel de pelo macio limpo. <em>Nunca esfregue pó seco sobre vidro ótico</em> (provoca micro-riscos) e <em>nunca sopre com a boca</em> (projeta gotículas de saliva).</li>
+        <li><strong>Limpar marcas leves ou óleo fresco na 100×:</strong> Dobre um pedaço limpo de <strong>papel de lentes ótico</strong> e passe em espiral suave do centro da lente para a borda exterior, descartando o papel após uma única passagem.</li>
+        <li><strong>Remover óleo seco ou manchas resistentes (apenas equipa CTE / docente):</strong> Humedeça <em>muito ligeiramente</em> (sem pingar!) um papel de lentes ou cotonete sem fibras com solução de limpeza ótica dedicada (ou pequena quantidade de álcool isopropílico / mistura ótica recomendada pela Optika). Limpe em espiral suave e seque logo com papel de lentes seco.</li>
+      </ol>
+      <aside class="note danger"><strong>Estritamente proibido na ótica:</strong> lenços de papel, papel higiénico, guardanapos, panos de roupa, limpa-vidros com amoníaco, acetona, xileno em excesso ou qualquer líquido em abundância — solventes em excesso infiltram-se pelo rebordo metálico e dissolvem o cimento que fixa as lentes internas das objetivas!</aside>
+
+      <h3 id="t4-2">4.2 Prevenção de fungos, limpeza do corpo e arrumação</h3>
+      <ul>
+        <li><strong>Capa antipoeira obrigatória:</strong> Apesar do tratamento antifúngico das objetivas Optika, manter o microscópio coberto com a capa no Estúdio 4C e num local seco (humidade relativa ideal &lt; 60%) prolonga décadas a transparência ótica.</li>
+        <li><strong>Platina e corpo metálico:</strong> Limpar eventuais derrames de água, corantes (azul de metileno, lugol) ou óleo da platina com pano macio ligeiramente humedecido em água e secar imediatamente para evitar oxidação.</li>
+        <li><strong>Ecrã tátil do tablet:</strong> Apenas pano de microfibra seco e limpo, sem sprays diretos.</li>
+        <li><strong>Nunca desmontar objetivas, prismas nem cabeça binocular:</strong> Qualquer desalinhamento interno exige bancada ótica da marca.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="t5">
+      <h2>5. Matriz de resolução de problemas (Troubleshooting)</h2>
+      <p>Filtre rapidamente pelo sintoma observado no laboratório:</p>
+      <input type="search" class="filter-input" id="tsFilter" placeholder="Pesquisar sintoma (ex.: X-LED, 40x, óleo, câmara, branca, cores, escala, rotação, HDMI, platina)...">
+      <div class="tw">
+        <table id="tsTable">
+          <colgroup><col style="width:5%"><col style="width:23%"><col style="width:27%"><col style="width:45%"></colgroup>
+          <thead><tr><th>#</th><th>Sintoma</th><th>Causas Prováveis</th><th>Solução Passo a Passo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>Iluminador X-LED não acende</strong></td><td>Interruptor em <code>O</code>, potenciómetro de brilho no mínimo, ficha DC frouxa ou tomada sem energia.</td><td>1) Testar a tomada; 2) Confirmar que o adaptador usado é o original Optika (<code>INV-065</code>) bem encaixado atrás da base; 3) Ligar interruptor <code>I</code> e rodar progressivamente o regulador de intensidade.</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Campo escuro ou em meia-lua nas oculares</strong></td><td>Revólver entre duas posições (sem clique), diafragma de íris fechado, condensador baixo ou amostra fora do centro.</td><td>1) Rodar revólver até ao clique exato na objetiva <strong>4×</strong>; 2) Subir o condensador até 1–2 mm da platina e abrir o diafragma; 3) Centrar a amostra sobre o feixe luminoso com os manípulos X-Y.</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Foca em 4× e 10×, mas não foca em 40×</strong></td><td>Lâmina virada ao contrário (lamela para baixo!), lente 40× contaminada/suja ou batente superior demasiado restritivo.</td><td>1) Voltar a 4× e confirmar lamela virada para cima; 2) Focar em 4× e 10× e rodar para 40× usando só o micrométrico; 3) Inspecionar a lente 40× contra poeira/óleo; 4) Se necessário, reajustar batente superior (<a href="#t2-1">Secção 2.1</a>).</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Platina desliza sozinha para baixo (perde foco)</strong></td><td>Anel de fricção/tensão do parafuso macrométrico demasiado solto.</td><td>Rodar suavemente o anel de regulação de tensão junto ao comando macrométrico até a platina manter a posição firmemente sem prender o movimento.</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Imagem no tablet toda branca ou escura</strong></td><td>Exposição automática desativada ou luz X-LED excessiva/insuficiente para o sensor CMOS 3,1 MP.</td><td>1) Ativar <em>Auto Exposure</em> no Optika PROView / Vision Lite (ou reduzir tempo de exposição); 2) Diminuir intensidade X-LED na base em 4×/10×; 3) Ajustar abertura do diafragma de íris.</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Software Optika não deteta a câmara integrada</strong></td><td>Cabo USB da cabeça ao tablet frouxo, conflito com app Câmara do Windows ou software aberto antes da ligação.</td><td>1) Fechar todas as apps que usem câmara; 2) Reencaixar firmemente a ligação USB/energia no suporte do tablet; 3) Reabrir Optika PROView / Vision Lite e selecionar a câmara na lista lateral; 4) Reiniciar o Windows se persistir.</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>Cores irreais ou medições em <code>µm</code> incorretas</strong></td><td>Falta de <em>White Balance</em> ou perfil de objetiva errado selecionado na barra de calibração.</td><td>1) Deslocar a lâmina para uma zona limpa (só fundo branco) e clicar em <em>White Balance</em>; 2) Confirmar na barra superior se a ampliação selecionada coincide com a objetiva ativa no revólver (ou recalibrar com lâmina micrométrica).</td></tr>
+            <tr><td><strong>8</strong></td><td><strong>Imagem baça/turva após usar 100×</strong></td><td>Resíduo de óleo de imersão seco na objetiva 100× ou contaminação acidental da objetiva seca 40×.</td><td>Suspender observação e executar limpeza ótica imediata com <strong>papel de lentes</strong> conforme protocolo da <a href="#t4-1">Secção 4.1</a> (nunca usar papel comum!).</td></tr>
+            <tr><td><strong>9</strong></td><td><strong>Ecrã do tablet rodou ou o Windows bloqueou</strong></td><td>Rotação automática ativada acidentalmente ou acumulação de apps abertas no tablet.</td><td>1) Ativar <em>Bloqueio de Rotação</em> no Centro de Ações do Windows (modo horizontal); 2) Fechar apps em excesso ou reiniciar o Windows pelo menu Iniciar (evitar corte brusco de energia).</td></tr>
+            <tr><td><strong>10</strong></td><td><strong>Não projeta no ecrã ou painel da sala</strong></td><td>Cabo/adaptador mini/micro-HDMI solto, saída configurada só para ecrã do tablet ou rede Wi-Fi incompatível.</td><td>1) Confirmar adaptador HDMI e entrada selecionada no painel/projetor; 2) Selecionar <code>Duplicar</code> (<code>Win + P</code> ou Definições &gt; Ecrã); 3) Em painéis Promethean ActivPanel LX, usar Screen Share Sender com código de 6 dígitos.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="t6">
+      <h2>6. Critérios de suspensão imediata e protocolo de avarias</h2>
+      <aside class="note danger"><strong>Suspender a utilização e contactar imediatamente a equipa CTE / assistência técnica se ocorrer:</strong>
+        <ul style="margin:6px 0 0">
+          <li>Queda do microscópio ou impacto forte no tablet/cabeça binocular;</li>
+          <li>Lente frontal de objetiva riscada, partida, descolada ou com infiltração interna de óleo/líquido;</li>
+          <li>Mecanismo de focagem coaxial preso, com estalos metálicos ou folga severa;</li>
+          <li>Adaptador de corrente aquecido em excesso, cabo descarnado, cheiro a queimado ou falha elétrica intermitente;</li>
+          <li>Ecrã do tablet estalado, bateria inchada ou falha persistente no arranque do Windows.</li>
+        </ul>
+      </aside>
+      <p><strong>Ao abrir pedido de assistência Optika / fornecedor:</strong> registe o modelo exato (<code>B-190TB</code> ou <code>B-290TB</code>), n.º de série da base e do tablet, referência LED <code>ST.FT24_1</code>, inventário <code>INV-065</code> e fotografias nítidas do sintoma.</p>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="t7">
+      <h2>7. Ficha de confirmação técnica e inspeção periódica (<code>INV-065</code>)</h2>
+      <p>Registo recomendado na conferência inicial do Estúdio 4C e no final de cada período letivo:</p>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Modelo / N.º Série</th><th>Objetivas (4×/10×/40×/100×)</th><th>X-LED &amp; Focagem</th><th>Tablet / Câmara / Calibração</th><th>Capa, Acessórios &amp; Observações</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual Técnico Microscópio Digital Optika B-190TB/B-290TB (<code>INV-065</code>) · Uso interno para docentes responsáveis e apoio técnico.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var inp = document.getElementById("tsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tsTable tbody tr"));
+  if (inp) {
+    inp.addEventListener("input", function() {
+      var q = (inp.value || "").trim().toLowerCase();
+      rows.forEach(function(r) {
+        r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
+      });
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 - [ ] **Formulário de requisição** (`CTE_CONFIG.urlRequisicao`): colar URL do formulário (ativa automaticamente o botão «Requisitar» no Passo 4 dos equipamentos; se algum equipamento tiver formulário próprio, usar `CTE_CONFIG.equipamentos.<chave>`).
 - [ ] **Formulário de devolução** (`CTE_CONFIG.urlRegistoDevolucao`): colar URL (ativa «Registar devolução» quando os 6 itens da checklist estiverem marcados).
 - [ ] **Ligar a Carta de Habilitação à requisição:** incluir no formulário de requisição um campo para o código de verificação de 6 caracteres gerado pelo quiz.
-- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `einstar`, `tuxedo`, `cricut` e `activpanel`.
+- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `einstar`, `tuxedo`, `cricut`, `activpanel` e `optika`.
 - [ ] **Testar NotebookLM com conta Google de aluno:** confirmar se as contas escolares de alunos conseguem abrir os 5 cadernos já ativos sem bloqueio do Google Workspace.
 
 ---
@@ -49,6 +49,9 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 ### Painéis Interativos Promethean ActivPanel LX 65" (`INV-186`)
 - [ ] **Fixação nas 6 salas (`INV-186` / `INV-191`):** confirmar se STEM, TEC1, TEC2 e Hardware D3 estão nos suportes móveis com rodas `INV-191` e se as Oficinas O1 e O3 têm fixação de parede (`Promethean_ActivPanel_LX/ActivPanel_LX_Manual_Utilizador.html`).
 - [ ] **RAM/armazenamento dos OPS-A e consola MDM ativa:** confirmar se os OPS-A são 4 GB/32 GB ou 8 GB/64 GB, qual a consola MDM usada (Radix VISO / Promethean Admin Tools / Google Admin) e a lista exata de apps educativas pré-instaladas (`Promethean_ActivPanel_LX/ActivPanel_LX_Manual_Tecnico.html` e `ActivPanel_LX_Manual_Utilizador.html`).
+
+### Microscópio Digital Optika B-190TB/B-290TB (`INV-065` · Ref. LED `ST.FT24_1`)
+- [ ] **Modelo físico exato na etiqueta do Estúdio 4C (`B-190TB` vs. `B-290TB`):** confirmar qual dos dois modelos foi efetivamente entregue, registar versão do tablet Windows / software pré-instalado (*Optika PROView* vs. *Vision Lite*) e verificar se o kit inclui lâmina micrométrica de calibração, óleo de imersão e adaptador HDMI (`Microscopio_Optika_B290TB/index.html`, `Optika_B290TB_Manual_Utilizador.html` e `Optika_B290TB_Manual_Tecnico.html`).
 
 ---
 

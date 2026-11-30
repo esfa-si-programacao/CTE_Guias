@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microscópio Digital Optika B-190TB/B-290TB — Manual de Utilizador e Atividades (CTE · INV-065)</title>
+<meta name="description" content="Manual completo de utilização do Microscópio Digital Optika B-190TB/B-290TB (INV-065 · Estúdio 4C): segurança ótica, iluminação X-LED, focagem 4× a 100×, câmara 3,1 MP, tablet integrado, calibração e 5 atividades práticas.">
+<meta property="og:title" content="Microscópio Digital Optika B-190TB/B-290TB — Manual de Utilizador (CTE)">
+<meta property="og:description" content="Guia completo para professores e alunos usarem o Microscópio Digital Optika B-190TB/B-290TB nas aulas STEM do CTE.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='17' y='9' width='30' height='16' rx='2.5' fill='%2312876F' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M32 25v11M22 41h20M16 53h32' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M37 28c7 3 9 13 4 21' fill='none' stroke='%23CCCC65' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='47' r='2.8' fill='%234CE0F5'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --bg: #fff;
+  --text: #1F2A36;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 40px 24px 36px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-content: space-between;
+}
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.8rem); line-height: 1.1; }
+.hero .sub { color: #FFB37B; font-size: 1.2rem; font-weight: 600; margin: 6px 0 12px; }
+.hero .kit { color: #C2D1E0; margin: 0; font-size: 0.96rem; }
+.hero .ver { color: #8FA3B5; font-size: 0.85rem; margin: 6px 0 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.hero-art { width: 124px; flex-shrink: 0; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  margin: 0 0 8px;
+}
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a {
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+nav.toc a:hover, nav.toc a.on { background: var(--light); color: var(--acc-text); }
+
+main { min-width: 0; max-width: 840px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+  padding-top: 8px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.18rem; color: var(--acc-text); margin: 26px 0 8px; }
+h4 { font-size: 1rem; color: var(--teal-text); margin: 16px 0 6px; }
+main a { color: var(--teal-text); font-weight: 600; }
+main a:hover { color: var(--acc-text); }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.obj-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: #fff;
+  vertical-align: middle;
+}
+.obj-4 { background: #C0392B; }
+.obj-10 { background: #B9770E; }
+.obj-40 { background: #1D63B8; }
+.obj-100 { background: #334155; border: 1px solid #94A3B8; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+.note.ok { background: var(--green-soft); border-color: var(--green); }
+.note.ok strong { color: var(--green-text); }
+
+.doc-fig {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FAFBFD;
+}
+.doc-fig img, .doc-fig svg { display: block; width: 100%; max-width: 840px; height: auto; }
+.doc-fig figcaption { padding: 8px 12px; font-size: 0.86rem; color: var(--grey); border-top: 1px solid var(--line); }
+
+.proj-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+  background: #FAFBFD;
+}
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.proj-head h3 { margin: 0; font-size: 1.06rem; color: var(--dark); }
+.proj-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lvl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+}
+.lvl.inter { background: var(--acc-soft); color: var(--acc-text); }
+.lvl.adv { background: #F4ECF7; color: #5B2C6F; }
+
+ul.check {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+ul.check li { margin: 0; }
+ul.check label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--light);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  height: 100%;
+  border: 1px solid var(--line);
+}
+ul.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+ul.check input:checked + span { color: var(--grey); text-decoration: line-through; }
+
+button.reset {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 7px 13px;
+  cursor: pointer;
+  margin: 6px 8px 14px 0;
+}
+button.reset:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+footer a { color: var(--teal-text); font-weight: 600; }
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+  .hero-art { width: 92px; }
+  ul.check { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .hero-art { display: none; } }
+@media print {
+  .topbar, nav.toc, button.reset, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--acc-text); }
+  .hero .kit, .hero .ver { color: var(--grey); }
+  .layout { display: block; padding: 12px 0 0; }
+  main { max-width: none; }
+  section { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  tr, .note, .proj-card { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Microscópio Digital Optika B-190TB/B-290TB</a> &rsaquo; Manual de Utilizador</nav>
+    <div class="topbar-links">
+      <a href="Optika_B290TB_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Optika_B290TB_Quiz_Habilitacao.html">Carta de Operador</a>
+      <a href="Optika_B290TB_Manual_Tecnico.html">Manual Técnico</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Microscópio Digital Optika B-190TB/B-290TB</h1>
+      <p class="sub">Manual de Utilizador, Focagem Segura e Atividades STEM</p>
+      <p class="kit">Inventário CTE: <code>INV-065</code> · Ref. LED <code>ST.FT24_1</code> · 1 unidade · Estúdio 4C · Câmara 3,1 MP + Tablet Integrado</p>
+      <p class="ver">Versão 1.0 · Novembro de 2026 · Centro Tecnológico Especializado (CTE) — Escolas de Mangualde</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 120 120" width="110" height="110" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="26" y="8" width="68" height="32" rx="4" fill="rgba(18,135,111,0.45)" stroke="#fff"/>
+        <rect x="32" y="13" width="56" height="22" rx="2" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.5)" stroke-width="1.3"/>
+        <line x1="60" y1="40" x2="60" y2="54"/>
+        <line x1="60" y1="46" x2="82" y2="54" stroke-width="3.2"/>
+        <path d="M58 54 C36 58 34 86 48 98" stroke="#CCCC65" stroke-width="4"/>
+        <line x1="42" y1="78" x2="84" y2="78" stroke-width="3.2"/>
+        <line x1="60" y1="54" x2="60" y2="70" stroke-width="3"/>
+        <circle cx="60" cy="94" r="5" fill="#4CE0F5" stroke="none"/>
+        <line x1="28" y1="106" x2="92" y2="106" stroke-width="4.5"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual">
+    <h2>Índice</h2>
+    <ul>
+      <li><a href="#s1">1. O que é e para que serve</a></li>
+      <li><a href="#s2">2. Preparar o posto e transporte</a></li>
+      <li><a href="#s3">3. Regras de ouro (segurança)</a></li>
+      <li><a href="#s4">4. Anatomia, X-LED e oculares</a>
+        <ul>
+          <li><a href="#s4-1">4.1 Partes principais</a></li>
+          <li><a href="#s4-2">4.2 Ajuste binocular e dioptria</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">5. Focagem por objetiva (4×–100×)</a>
+        <ul>
+          <li><a href="#s5-1">5.1 Tabela das 4 objetivas</a></li>
+          <li><a href="#s5-2">5.2 Passo a passo seguro</a></li>
+          <li><a href="#s5-3">5.3 Imersão em óleo (100×)</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">6. Câmara 3,1 MP e tablet integrado</a></li>
+      <li><a href="#s7">7. Calibração, medições e projeção</a></li>
+      <li><a href="#s8">8. 5 Atividades práticas de aula</a>
+        <ul>
+          <li><a href="#s8-inter">Ideias interdisciplinares</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">9. Limpeza, encerramento e registo</a>
+        <ul>
+          <li><a href="#s9-1">9.1 Checklist de utilização</a></li>
+          <li><a href="#s9-2">9.2 Registo do equipamento</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="s1">
+      <h2>1. O que é o Microscópio Digital Optika B-190TB/B-290TB?</h2>
+      <p>O <strong>Optika B-190TB / B-290TB</strong> (<code>INV-065</code> · Ref. LED <code>ST.FT24_1</code>) é um microscópio ótico composto de laboratório didático equipado com uma <strong>cabeça binocular digital</strong>, uma <strong>câmara CMOS de 3,1 megapíxeis integrada</strong> e um <strong>tablet tátil Windows amovível</strong> montado no topo com rotação de 360°.</p>
+      <p>Permite observar preparações biológicas e materiais técnicos entre <strong>40× e 1000×</strong> pelas oculares e, em simultâneo, ver em grupo no ecrã do tablet, fotografar, gravar vídeos, efetuar medições calibradas em micrómetros (<code>µm</code>) e projetar a imagem ao vivo para toda a turma.</p>
+
+      <!-- CONFIRMAR: confirmar na etiqueta lateral da unidade INV-065 no Estúdio 4C se o modelo exato instalado é B-190TB ou B-290TB -->
+      <aside class="note info"><strong>Modelos B-190TB e B-290TB:</strong> Ambos partilham o mesmo modo de operação, a mesma sequência de objetivas (4×, 10×, 40×, 100×) e o mesmo fluxo no tablet com software Optika pré-instalado. As pequenas diferenças de hardware (iluminação <em>X-LED²</em> 3 W vs. <em>X-LED³</em> 3,6 W, oculares 18 mm vs. 20 mm e platina standard vs. <em>rackless</em>) estão detalhadas no <a href="Optika_B290TB_Manual_Tecnico.html#t1">Manual Técnico</a>.</aside>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="s2">
+      <h2>2. Preparar o posto e transportar com segurança</h2>
+      <ul>
+        <li><strong>Bancada estável e nivelada:</strong> Instale o microscópio afastado da beira da mesa, longe de sol direto (cria reflexos e sobreaquece o tablet) e sem recipientes de água abertos ao lado.</li>
+        <li><strong>Transporte obrigatório com duas mãos:</strong> Se precisar de mover o microscópio dentro do Estúdio 4C, desligue primeiro o cabo de alimentação, retire qualquer lâmina e segure sempre com <strong>uma mão no braço curvo metálico</strong> e a <strong>outra por baixo da base</strong>.</li>
+        <li><strong>Alimentação dedicada:</strong> Utilize exclusivamente a fonte de alimentação original etiquetada <code>INV-065</code>, que alimenta em simultâneo a base X-LED e o tablet integrado.</li>
+      </ul>
+      <aside class="note danger"><strong>NUNCA transporte o microscópio pelo tablet, pelas oculares nem pela platina!</strong> O suporte superior do tablet é articulado para orientação em grupo, mas não foi desenhado para suportar o peso da estrutura metálica.</aside>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="s3">
+      <h2>3. Regras de ouro (obrigatórias antes de ligar)</h2>
+      <ol>
+        <li><strong>Comece e termine SEMPRE na objetiva 4× (vermelha):</strong> A platina só pode receber ou libertar uma lâmina com a objetiva <strong>4×</strong> encaixada e a platina na posição mais baixa.</li>
+        <li><strong>Em 40× e 100×, use APENAS o parafuso micrométrico:</strong> A distância entre a lente e o vidro é inferior a meio milímetro! Rodar o macrométrico em 40× ou 100× parte a lâmina e pode riscar irremediavelmente a objetiva.</li>
+        <li><strong>Lamela fina sempre virada para cima:</strong> Se colocar a preparação ao contrário, conseguirá focar em 4× mas nunca em 40× ou 100×.</li>
+        <li><strong>Óleo de imersão APENAS na 100× (anel branco) e com autorização do professor:</strong> A objetiva 40× é seca — nunca a rode de volta sobre uma gota de óleo! Após usar 100×, limpe imediatamente com papel de lentes ótico.</li>
+        <li><strong>Zero dedos nas lentes e zero papéis domésticos:</strong> Guardanapos, papel higiénico e lenços de papel contêm fibras abrasivas que riscam o vidro ótico e removem o revestimento antifúngico.</li>
+        <li><strong>Encerre o tablet pelo Windows:</strong> Feche o software Optika e encerre o Windows normalmente antes de desligar o interruptor ou a tomada elétrica.</li>
+      </ol>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="s4">
+      <h2>4. Anatomia, iluminação X-LED e ajuste das oculares</h2>
+
+      <h3 id="s4-1">4.1 Partes principais do microscópio</h3>
+      <figure class="doc-fig">
+        <svg viewBox="0 0 760 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema simplificado dos componentes principais do Microscópio Digital Optika B-190TB/B-290TB">
+          <rect width="760" height="295" fill="#F6FAF9"/>
+          <!-- Corpo do microscópio ao centro-esquerda -->
+          <rect x="240" y="18" width="132" height="58" rx="7" fill="#10322B" stroke="#12876F" stroke-width="2.5"/>
+          <rect x="249" y="26" width="114" height="42" rx="3" fill="#D0E7E2"/>
+          <circle cx="290" cy="47" r="10" fill="none" stroke="#12876F" stroke-width="2"/>
+          <circle cx="315" cy="45" r="7" fill="none" stroke="#0F7560" stroke-width="2"/>
+          <circle cx="335" cy="52" r="6" fill="none" stroke="#12876F" stroke-width="1.8"/>
+          <!-- Suporte câmara -->
+          <rect x="294" y="76" width="24" height="32" rx="4" fill="#94A3B8"/>
+          <!-- Cabeça binocular -->
+          <path d="M318 86 L362 96 L356 112 L310 104 Z" fill="#1F2A36"/>
+          <circle cx="364" cy="103" r="9" fill="#334155" stroke="#12876F" stroke-width="2"/>
+          <!-- Braço -->
+          <path d="M294 104 C225 112 222 204 256 248 L286 248 C258 206 260 138 302 124 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+          <!-- Revólver e objetivas -->
+          <rect x="290" y="122" width="38" height="12" rx="4" fill="#334155"/>
+          <rect x="303" y="134" width="12" height="26" rx="2" fill="#1F2A36"/>
+          <rect x="303" y="152" width="12" height="4" fill="#C0392B"/>
+          <rect x="285" y="134" width="10" height="20" rx="2" fill="#475569" transform="rotate(14 290 134)"/>
+          <rect x="322" y="134" width="10" height="22" rx="2" fill="#475569" transform="rotate(-14 327 134)"/>
+          <!-- Platina -->
+          <rect x="256" y="176" width="106" height="12" rx="3" fill="#1F2A36"/>
+          <rect x="284" y="172" width="50" height="4" rx="1" fill="#4CE0F5"/>
+          <!-- Condensador -->
+          <rect x="289" y="192" width="40" height="18" rx="4" fill="#475569"/>
+          <!-- Parafuso coaxial -->
+          <circle cx="248" cy="222" r="16" fill="#475569" stroke="#1F2A36" stroke-width="2"/>
+          <circle cx="248" cy="222" r="8" fill="#12876F"/>
+          <!-- Base e X-LED -->
+          <path d="M214 252 L382 252 C386 252 388 268 380 272 L212 272 C206 268 208 252 214 252 Z" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+          <ellipse cx="309" cy="249" rx="18" ry="6" fill="#334155"/>
+          <ellipse cx="309" cy="247" rx="11" ry="3.5" fill="#FEF08A"/>
+          <!-- Chamadas esquerda -->
+          <g font-family="system-ui,sans-serif" font-size="13" fill="#1F2A36">
+            <line x1="192" y1="44" x2="240" y2="44" stroke="#12876F" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="20" y="40" font-weight="700">1. Tablet tátil + Câmara 3,1 MP</text>
+            <text x="20" y="56" font-size="11.5" fill="#5A6663">Rotação 360° · Software Optika</text>
+
+            <line x1="192" y1="146" x2="285" y2="146" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="20" y="142" font-weight="700">2. Revólver (4× · 10× · 40× · 100×)</text>
+            <text x="20" y="158" font-size="11.5" fill="#5A6663">Rodar pelo anel até ouvir clique</text>
+
+            <line x1="192" y1="222" x2="232" y2="222" stroke="#1D63B8" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="20" y="218" font-weight="700">3. Focagem coaxial (Macro + Micro)</text>
+            <text x="20" y="234" font-size="11.5" fill="#5A6663">Botão exterior: macro · interior: micro</text>
+          </g>
+          <!-- Chamadas direita -->
+          <g font-family="system-ui,sans-serif" font-size="13" fill="#1F2A36">
+            <line x1="373" y1="103" x2="438" y2="103" stroke="#12876F" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="444" y="99" font-weight="700">4. Oculares binoculares WF 10×</text>
+            <text x="444" y="115" font-size="11.5" fill="#5A6663">IPD 48–75 mm · dioptria à esquerda</text>
+
+            <line x1="362" y1="181" x2="438" y2="181" stroke="#B4530F" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="444" y="177" font-weight="700">5. Platina mecânica X-Y + Pinça</text>
+            <text x="444" y="193" font-size="11.5" fill="#5A6663">Lamela p/ cima · manípulos coaxiais</text>
+
+            <line x1="329" y1="201" x2="438" y2="218" stroke="#6C3483" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="444" y="218" font-weight="700">6. Condensador Abbe + Diafragma íris</text>
+            <text x="444" y="234" font-size="11.5" fill="#5A6663">Controla contraste e abertura de luz</text>
+
+            <line x1="328" y1="255" x2="438" y2="262" stroke="#1E8449" stroke-width="1.6" stroke-dasharray="3 3"/>
+            <text x="444" y="262" font-weight="700">7. Iluminador X-LED (~6300 K)</text>
+            <text x="444" y="278" font-size="11.5" fill="#5A6663">Roda de brilho lateral + interruptor I/O</text>
+          </g>
+        </svg>
+        <figcaption>Anatomia funcional do Microscópio Digital Optika B-190TB/B-290TB (<code>INV-065</code>).</figcaption>
+      </figure>
+
+      <p><strong>Controlo da iluminação X-LED:</strong> O iluminador LED de luz branca pura (~6300 K) oferece brilho homogéneo sem aquecer preparações vivas. Ligue o interruptor traseiro/lateral para <code>I</code> e ajuste a roda de intensidade na base. <em>Dica:</em> em <strong>4×</strong> use intensidade baixa (30–40%) para não encandear nem saturar a câmara; aumente progressivamente em 40× e 100×.</p>
+
+      <h3 id="s4-2">4.2 Ajuste binocular (distância interpupilar e dioptria)</h3>
+      <ol>
+        <li>Olhe pelas duas oculares com uma preparação iluminada em 4× e aproxime ou afaste suavemente os tubos oculares (48–75 mm) até os dois círculos se fundirem num <strong>único campo circular nítido</strong>.</li>
+        <li>Feche o olho esquerdo e foque perfeitamente a imagem usando apenas o <strong>olho direito</strong> e o parafuso micrométrico.</li>
+        <li>Sem mexer nos parafusos de foco, feche o olho direito e rode apenas o <strong>anel de compensação dióptrica da ocular esquerda</strong> até a imagem ficar igualmente nítida. Agora pode observar confortavelmente com os dois olhos sem cansaço visual!</li>
+      </ol>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="s5">
+      <h2>5. Sequência correta de focagem por objetiva (4× &rarr; 100×)</h2>
+
+      <h3 id="s5-1">5.1 As 4 objetivas e as suas ampliações</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Objetiva (Anel)</th><th>Ampliação Total (com WF 10×)</th><th>Abertura Numérica (N.A.)</th><th>Distância de Trabalho</th><th>Focagem Permitida</th></tr></thead>
+          <tbody>
+            <tr><td><span class="obj-pill obj-4">4× Vermelho</span></td><td><strong>40×</strong></td><td>0,10</td><td>~15,2–18 mm (ampla)</td><td>Macrométrico + Micrométrico (<strong>obrigatória para começar</strong>)</td></tr>
+            <tr><td><span class="obj-pill obj-10">10× Amarelo</span></td><td><strong>100×</strong></td><td>0,25</td><td>~5,5–7 mm</td><td>Micrométrico (ajuste fino)</td></tr>
+            <tr><td><span class="obj-pill obj-40">40× Azul</span></td><td><strong>400×</strong></td><td>0,65 (retrátil)</td><td><strong>~0,45–0,53 mm (muito curta!)</strong></td><td><strong>APENAS Micrométrico</strong> · Seca (ZERO óleo!)</td></tr>
+            <tr><td><span class="obj-pill obj-100">100× Branco</span></td><td><strong>1000×</strong></td><td>1,25 (retrátil)</td><td><strong>~0,13 mm (contacto c/ óleo)</strong></td><td><strong>APENAS Micrométrico</strong> · Imersão em óleo c/ docente</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s5-2">5.2 Passo a passo seguro (4× &rarr; 10× &rarr; 40×)</h3>
+      <ol>
+        <li><strong>Encaixar a lâmina em 4×:</strong> Confirme o revólver em <strong>4× (vermelho)</strong> e a platina descida. Abra a alavanca da pinça da platina, pouse a lâmina plana com a <strong>lamela para cima</strong> e liberte a pinça suavemente (nunca deixe a pinça bater no vidro).</li>
+        <li><strong>Centrar a amostra:</strong> Use os dois manípulos coaxiais X-Y por baixo da platina até a zona de interesse ficar exatamente sobre o círculo de luz do condensador.</li>
+        <li><strong>Focar em 4×:</strong> Olhando de lado, suba a platina com o parafuso macrométrico até perto do topo; depois, olhando pelas oculares, <strong>baixe lentamente</strong> até surgir a imagem e afine com o micrométrico.</li>
+        <li><strong>Centrar e avançar para 10×:</strong> Coloque o pormenor exatamente no centro do campo visual e rode o revólver pelo <strong>anel recartilhado</strong> (nunca empurrando diretamente nas objetivas!) até ao clique da <strong>10× (amarelo)</strong>. Como as objetivas Optika são <em>parfocais</em>, bastam ligeiros ajustes no micrométrico.</li>
+        <li><strong>Avançar para 40×:</strong> Volte a centrar o alvo em 10× e rode o revólver até ao clique da <strong>40× (azul)</strong>. <strong>Não toque no parafuso macrométrico!</strong> Rode suavemente o <strong>micrométrico</strong> (no máximo meia a uma volta) e abra ligeiramente o diafragma de íris do condensador para melhorar a definição.</li>
+      </ol>
+
+      <h3 id="s5-3">5.3 Observação em 100× (imersão em óleo — só com docente)</h3>
+      <p>A objetiva de <strong>100× (anel branco)</strong> exige óleo de imersão ótico para evitar refração da luz no ar. Utilize-a apenas quando necessário (ex.: bactérias, detalhes celulares finos) e com supervisão docente:</p>
+      <ol>
+        <li>Obtenha primeiro um foco perfeito e bem centrado na objetiva de <strong>40×</strong>.</li>
+        <li>Rode o revólver a <strong>meio caminho entre 40× e 100×</strong> (deixando a lâmina livre acima).</li>
+        <li>Deposite <strong>1 única gota minúscula de óleo de imersão</strong> exatamente no ponto luminoso da lamela.</li>
+        <li>Rode o revólver diretamente para a <strong>100×</strong> até ouvir o clique — a ponta da lente entra em contacto com a gota de óleo. <strong>Nunca volte atrás para a 40× enquanto houver óleo na lâmina!</strong></li>
+        <li>Foque <strong>exclusivamente com o parafuso micrométrico</strong> e abra quase totalmente o diafragma do condensador.</li>
+        <li><strong>Limpeza imediata no fim:</strong> Baixe a platina, retire a lâmina e passe <strong>papel de lentes ótico</strong> seco em movimentos suaves circulares na lente de 100× (e limpe a lâmina) antes de o óleo secar.</li>
+      </ol>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="s6">
+      <h2>6. Usar a câmara 3,1 MP e o tablet integrado</h2>
+      <p>O tablet tátil Windows montado na cabeça digital permite que vários alunos observem em simultâneo, capturem imagens de alta nitidez e façam medições diretas sem perder o foco das oculares.</p>
+      <ol>
+        <li><strong>Ligar o tablet:</strong> Confirme que o cabo de alimentação + dados do suporte está encaixado e prima o botão de energia do tablet.</li>
+        <li><strong>Abrir o software Optika:</strong> No ambiente de trabalho Windows, abra a aplicação pré-instalada (<strong>Optika PROView</strong> ou <strong>Optika Vision Lite</strong>) — não precisa de instalar drivers.</li>
+        <li><strong>Ativar a imagem em direto:</strong> No painel lateral esquerdo (<em>Camera List</em>), clique no modelo da câmara integrada (3,1 MP). A imagem do microscópio surge imediatamente no ecrã.</li>
+        <li><strong>Ajustar exposição e cor:</strong>
+          <ul>
+            <li><strong>Auto Exposure (Exposição Automática):</strong> Mantenha ativa para adaptação rápida entre 4×, 10× e 40×. Se a imagem ficar saturada (toda branca), baixe a roda X-LED na base.</li>
+            <li><strong>White Balance (Equilíbrio de Brancos):</strong> Mova a lâmina para um canto vazio (só luz branca) e clique em <em>White Balance</em> para obter cores fiéis dos corantes.</li>
+          </ul>
+        </li>
+        <li><strong>Orientar o ecrã para o grupo:</strong> Pode rodar suavemente o suporte do tablet (360°) e inclinar o ecrã para mostrar aos colegas sem mover o corpo do microscópio. <em>Mantenha o bloqueio de rotação do Windows ativo na horizontal</em> para a imagem em direto não distorcer.</li>
+        <li><strong>Fotografar e gravar vídeo:</strong> Clique em <strong>Snap / Capture</strong> para guardar imagens (<code>.jpg</code> ou <code>.png</code>) numa pasta com o nome da turma/grupo, ou use <strong>Record</strong> para filmar microrganismos em movimento. No final da aula, copie os ficheiros para uma pen USB ou Google Drive.</li>
+      </ol>
+      <aside class="note ok"><strong>Parfocalidade entre oculares e câmara:</strong> Se a imagem estiver nítida nas oculares mas ligeiramente desfocada no tablet, afine primeiro o foco pelo ecrã do tablet com o micrométrico e só depois reajuste a compensação dióptrica das oculares.</aside>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="s7">
+      <h2>7. Calibração, medições em micrómetros e projeção para a sala</h2>
+
+      <h3 id="s7-1">7.1 Como medir células e estruturas com rigor (<code>µm</code>)</h3>
+      <ol>
+        <li>Antes de medir comprimentos, diâmetros ou áreas no software Optika, verifique na <strong>barra superior de calibração</strong> se está selecionada a ampliação exata correspondente à objetiva ativa no revólver (<code>4×</code>, <code>10×</code>, <code>40×</code> ou <code>100×</code>).</li>
+        <li>Escolha a ferramenta de medição desejada (linha reta, círculo/diâmetro, polígono/área ou ângulo) e trace diretamente sobre a imagem capturada ou em direto.</li>
+        <li>Pode adicionar uma <strong>barra de escala (Scale Bar)</strong> e etiquetas de texto antes de exportar a fotografia para o relatório científico.</li>
+      </ol>
+      <aside class="note warn"><strong>Atenção à objetiva selecionada!</strong> Se mudar no revólver de 10× para 40× mas esquecer de mudar o perfil no software, todas as medições terão um erro de 4×! O procedimento de criação/verificação das tabelas de calibração com lâmina micrométrica está no <a href="Optika_B290TB_Manual_Tecnico.html#t3">Manual Técnico</a>.</aside>
+
+      <h3 id="s7-2">7.2 Projetar no ecrã gigante ou no Promethean ActivPanel LX</h3>
+      <ul>
+        <li><strong>Ligação por cabo HDMI:</strong> Ligue a porta mini/micro-HDMI do tablet (através do adaptador compatível) à entrada HDMI do projetor ou painel da sala e selecione <code>Duplicar</code> em <code>Definições &rarr; Sistema &rarr; Ecrã</code> (ou <code>Win + P</code>).</li>
+        <li><strong>Espelhamento sem fios:</strong> Em salas equipadas com <strong>Promethean ActivPanel LX</strong> (<code>INV-186</code>), ligue o tablet à rede Wi-Fi escolar e abra a app <em>Promethean Screen Share Sender</em> com o código de 6 dígitos do painel — ideal para discutir amostras com toda a turma em tempo real!</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 8 -->
+    <section id="s8">
+      <h2>8. 5 Atividades práticas para a sala de aula</h2>
+      <p>Cinco propostas prontas a aplicar com o Microscópio Digital Optika B-190TB/B-290TB e o tablet integrado:</p>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Atividade 1 — "Células Vegetais e Medição da Parede Celular"</h3><div class="proj-badges"><span class="lvl">Iniciante · 30 min</span></div></div>
+        <p><strong>Amostra &amp; Objetivas:</strong> Epiderme de cebola (corada com azul de metileno ou lugol) · <code>4×</code> &rarr; <code>10×</code> &rarr; <code>40×</code>.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Os alunos percorrem a sequência de focagem correta, ajustam o equilíbrio de brancos no tablet, capturam 1 imagem em 10× e 1 em 40×, adicionam barra de escala e medem o comprimento médio de 5 células (em <code>µm</code>) para registar no caderno de laboratório.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Atividade 2 — "Estômatos e Fotossíntese ao Vivo"</h3><div class="proj-badges"><span class="lvl">Iniciante · 35 min</span></div></div>
+        <p><strong>Amostra &amp; Objetivas:</strong> Película inferior de folha (ou impressão em verniz transparente) · <code>10×</code> e <code>40×</code>.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Projetar o ecrã do tablet para a turma, contar o número de estômatos por área medida no software Optika e comparar a abertura estomática entre folhas expostas à luz e folhas mantidas no escuro.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Atividade 3 — "Biodiversidade numa Gota de Água"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 45 min</span></div></div>
+        <p><strong>Amostra &amp; Objetivas:</strong> Gota de água de charco/infusão vegetal com lamela · <code>4×</code> &rarr; <code>10×</code> &rarr; <code>40×</code> + gravação de vídeo no tablet.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Reduzir ligeiramente o diafragma de íris para aumentar o contraste em organismos transparentes (paramécias, algas, rotíferos), gravar um clipe curto em vídeo no tablet e identificar os microrganismos observados.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Atividade 4 — "Detetives de Fibras, Papéis e Cristais"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 45 min</span></div></div>
+        <p><strong>Amostra &amp; Objetivas:</strong> Fio de algodão vs. poliéster, cabelo humano, cristais de sal e açúcar · <code>4×</code> e <code>10×</code>.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Comparar a espessura (em <code>µm</code>) e a morfologia superficial de diferentes fibras e cristais. Excelente desafio interdisciplinar de Ciências Forenses / Materiais: cada grupo identifica uma "amostra mistério" comparando a sua fotografia com a biblioteca criada pela turma.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Atividade 5 — "Inspeção Microscópica de Materiais Técnicos e Sensores"</h3><div class="proj-badges"><span class="lvl adv">Avançado · 45 min</span></div></div>
+        <p><strong>Amostra &amp; Objetivas:</strong> Películas transparentes impressas, circuitos/pistas finas translúcidas, filamento cortado de impressão 3D ou micro-componentes · <code>4×</code> e <code>10×</code> (atenção à altura da amostra!).</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Medir larguras de pista ou defeitos de corte (ex.: peças da Cricut Maker 3 ou camadas de impressão 3D em corte fino), gerar um relatório fotográfico com anotações e barra de escala no Optika PROView.</p>
+      </div>
+
+      <h3 id="s8-inter">Ideias interdisciplinares para professores</h3>
+      <ul>
+        <li><strong>Biologia, Geologia e Ciências Naturais:</strong> mitose em raiz de cebola, cortes histológicos preparados, esporos, pólen, protozoários e comparação quantitativa de dimensões celulares.</li>
+        <li><strong>Física, Química e Materiais:</strong> cristalização de sais observada em time-lapse/vídeo, análise de fibras têxteis e comparação de espessuras micrométricas.</li>
+        <li><strong>Informática, Eletrónica e STEM (Estúdio 4C):</strong> controlo de qualidade de microestruturas, análise de imagens exportadas em Python (OpenCV / contagem automática de células ou partículas) e elaboração de relatórios científicos digitais.</li>
+        <li><strong>Educação Visual e Artes:</strong> captura de macro-texturas naturais (pétalas, asas de insetos em lâmina preparada, grãos de pólen) como base para padrões gráficos e projetos na Cricut Maker 3.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 9 -->
+    <section id="s9">
+      <h2>9. Limpeza, encerramento e checklist de devolução</h2>
+      <p>Nos últimos 3 minutos da aula, cumpra esta sequência para preservar a ótica e o tablet do <code>INV-065</code>:</p>
+      <ol>
+        <li><strong>Voltar à objetiva 4× e descer a platina:</strong> Rode o revólver para a objetiva <strong>4× (vermelha)</strong> e baixe totalmente a platina com o parafuso macrométrico.</li>
+        <li><strong>Retirar a lâmina e limpar a platina:</strong> Retire a preparação, seque eventuais gotículas na platina com pano macio e, se usou óleo na 100×, limpe imediatamente a lente de 100× com <strong>papel de lentes ótico</strong>.</li>
+        <li><strong>Guardar ficheiros e encerrar o tablet:</strong> Copie as fotografias/vídeos para pen USB ou Drive, feche o software Optika e encerre o Windows normalmente.</li>
+        <li><strong>Desligar X-LED e cobrir:</strong> Rode a intensidade X-LED para o mínimo, coloque o interruptor na posição <code>O</code>, arrume o cabo de alimentação sem dobras e coloque a <strong>capa antipoeira</strong>.</li>
+      </ol>
+
+      <h3 id="s9-1">9.1 Checklist interativa de início e devolução</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="opt-u1"><span><strong>Início:</strong> Bancada seca e estável; objetiva <strong>4×</strong> encaixada e platina em baixo.</span></label></li>
+        <li><label><input type="checkbox" id="opt-u2"><span><strong>Observação:</strong> Lamela virada para cima; em 40×/100× usado <strong>apenas o micrométrico</strong>.</span></label></li>
+        <li><label><input type="checkbox" id="opt-u3"><span><strong>Ótica:</strong> Nenhuma lente tocada com os dedos; 100× limpa com <strong>papel de lentes</strong> (se usada).</span></label></li>
+        <li><label><input type="checkbox" id="opt-u4"><span><strong>Tablet:</strong> Ficheiros copiados, software Optika fechado e Windows encerrado corretamente.</span></label></li>
+        <li><label><input type="checkbox" id="opt-u5"><span><strong>Fim:</strong> Lâmina retirada, objetiva em <strong>4×</strong>, platina baixa e X-LED desligado no mínimo.</span></label></li>
+        <li><label><input type="checkbox" id="opt-u6"><span><strong>Arrumação:</strong> Capa antipoeira colocada no Estúdio 4C e eventuais ocorrências comunicadas ao CTE.</span></label></li>
+      </ul>
+      <button class="reset" type="button" id="resetChecklist">Limpar lista</button>
+      <button class="reset" type="button" onclick="window.print()">Imprimir manual / ficha</button>
+
+      <h3 id="s9-2">9.2 Registo de utilização (<code>INV-065</code> · Estúdio 4C)</h3>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Turma / Professor</th><th>Objetivas Usadas (4×–100×)</th><th>Óleo 100× Limpo?</th><th>Estado / Observações</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual de Utilizador Microscópio Digital Optika B-190TB/B-290TB (<code>INV-065</code>) · <a href="index.html">&larr; Página do Microscópio Optika</a> · <a href="../index.html">Portal CTE</a>
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var KEY = "optika-b290tb-manual-check";
+  var TTL_MS = 4 * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("ul.check input"));
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+    });
+  });
+  var resetBtn = document.getElementById("resetChecklist");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      boxes.forEach(function(b) { b.checked = false; });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

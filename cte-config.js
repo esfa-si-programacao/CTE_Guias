@@ -2,7 +2,7 @@
  * Configuração central do Portal de Ajuda CTE Informático (Escolas de Mangualde).
  *
  * Edite APENAS este ficheiro para atualizar contactos, formulários de requisição/devolução
- * e ligações NotebookLM em todo o portal (página inicial, Ajuda IA e páginas dos 9 equipamentos).
+ * e ligações NotebookLM em todo o portal (página inicial, Ajuda IA e páginas dos equipamentos).
  */
 window.CTE_CONFIG = {
   // 1. Contacto global do CTE (exibido no rodapé e no diagnóstico quando preenchido)
@@ -30,7 +30,8 @@ window.CTE_CONFIG = {
     einstar: "",    // colar aqui o link do NotebookLM quando estiver criado
     tuxedo: "",     // colar aqui o link do NotebookLM quando estiver criado
     cricut: "",     // colar aqui o link do NotebookLM quando estiver criado
-    activpanel: ""  // colar aqui o link do NotebookLM quando estiver criado
+    activpanel: "", // colar aqui o link do NotebookLM quando estiver criado
+    optika: ""      // colar aqui o link do NotebookLM quando estiver criado
   },
 
   // 5. (Opcional) Substituições específicas por equipamento.
@@ -44,12 +45,13 @@ window.CTE_CONFIG = {
     einstar:    { urlRequisicao: "", urlRegistoDevolucao: "" },
     tuxedo:     { urlRequisicao: "", urlRegistoDevolucao: "" },
     cricut:     { urlRequisicao: "", urlRegistoDevolucao: "" },
-    activpanel: { urlRequisicao: "", urlRegistoDevolucao: "" }
+    activpanel: { urlRequisicao: "", urlRegistoDevolucao: "" },
+    optika:     { urlRequisicao: "", urlRegistoDevolucao: "" }
   },
 
   /**
    * Devolve a configuração efetiva para a página de um equipamento.
-   * @param {string} key - Chave do equipamento (nao, avata2, quest3, robomaster, pocket2, einstar, tuxedo, cricut, activpanel)
+   * @param {string} key - Chave do equipamento (nao, avata2, quest3, robomaster, pocket2, einstar, tuxedo, cricut, activpanel, optika)
    * @param {object} [fallback] - Valores de salvaguarda caso algum campo não exista
    */
   getEquipConfig: function(key, fallback) {

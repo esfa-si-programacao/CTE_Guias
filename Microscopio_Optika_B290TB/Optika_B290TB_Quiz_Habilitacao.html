@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Operador do Microscópio Optika B-190TB/B-290TB — Quiz de Habilitação (CTE)</title>
+<meta name="description" content="Verificação rápida de 8 perguntas de segurança ótica, focagem 4× a 100×, câmara/tablet e limpeza do Microscópio Digital Optika B-190TB/B-290TB (INV-065), com cartão imprimível e código de verificação.">
+<meta property="og:title" content="Carta de Operador — Microscópio Digital Optika B-190TB/B-290TB (CTE Informático)">
+<meta property="og:description" content="Quiz interativo de 8 perguntas sobre sequência de objetivas, parafuso micrométrico, óleo de imersão 100×, limpeza ótica e uso do tablet integrado (INV-065).">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='17' y='9' width='30' height='16' rx='2.5' fill='%2312876F' stroke='%23fff' stroke-width='2.2'/%3E%3Cpath d='M32 25v11M22 41h20M16 53h32' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M37 28c7 3 9 13 4 21' fill='none' stroke='%23CCCC65' stroke-width='3' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='47' r='2.8' fill='%234CE0F5'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 26px 24px 24px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.crumb {
+  font-size: 0.88rem;
+  color: #C7D6E5;
+  margin-bottom: 6px;
+}
+.crumb a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.crumb a:hover { text-decoration: underline; }
+.hero h1 { margin: 0; font-size: clamp(1.45rem, 3.4vw, 2.05rem); }
+.hero p { margin: 6px 0 0; color: #D4E1EE; font-size: 0.96rem; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.nav-btn {
+  text-decoration: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nav-btn:hover { background: var(--acc-btn); border-color: var(--acc-btn); }
+
+main {
+  max-width: 880px;
+  width: 100%;
+  margin: 24px auto 40px;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.progress-card, .q-card, .result-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(31, 42, 54, 0.06);
+  margin-bottom: 18px;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+.bar-bg {
+  height: 10px;
+  background: var(--light);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--acc));
+  transition: width 0.25s ease;
+}
+
+.q-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.q-title {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt-btn {
+  text-align: left;
+  font: inherit;
+  font-size: 0.96rem;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--light);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.15s ease;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--acc-btn);
+  background: var(--acc-soft);
+}
+.opt-btn:disabled { cursor: default; }
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.opt-btn.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #124C2A;
+}
+.opt-btn.correct .opt-letter { background: var(--green-text); color: #fff; border-color: var(--green-text); }
+.opt-btn.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: #6B2119;
+}
+.opt-btn.wrong .opt-letter { background: var(--red-text); color: #fff; border-color: var(--red-text); }
+
+.feedback {
+  display: none;
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  border: 1px solid;
+}
+.feedback.ok { background: var(--green-soft); border-color: #A9DFBF; color: #124C2A; }
+.feedback.err { background: var(--red-soft); border-color: #F5B7B1; color: #6B2119; }
+
+.q-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary {
+  background: var(--acc-btn);
+  border-color: var(--acc-btn);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+.btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.result-card { display: none; text-align: center; }
+.score-big {
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin: 8px 0 4px;
+}
+.score-big.pass { color: var(--green-text); }
+.score-big.fail { color: var(--red-text); }
+
+.crit-alert {
+  display: none;
+  max-width: 640px;
+  margin: 16px auto;
+  text-align: left;
+  background: var(--red-soft);
+  border: 1.5px solid #E5B4AE;
+  border-left: 5px solid var(--red);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #5D1B14;
+  font-size: 0.92rem;
+}
+.crit-alert h3 { margin: 0 0 8px; font-size: 1rem; color: var(--red-text); }
+.crit-alert ul { margin: 0; padding-left: 20px; }
+.crit-alert li { margin-bottom: 8px; }
+.crit-alert li:last-child { margin-bottom: 0; }
+
+.cert-form {
+  max-width: 520px;
+  margin: 18px auto 14px;
+  display: grid;
+  grid-template-columns: 1fr 165px;
+  gap: 12px;
+  text-align: left;
+}
+.cert-form label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dark);
+  display: block;
+  margin-bottom: 4px;
+}
+.cert-form .req { color: var(--red-text); }
+.cert-form input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+.cert-form input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.cert-form input.invalid { border-color: var(--red); background: #FFF8F7; }
+.field-err {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--red-text);
+  margin-top: 4px;
+}
+.field-err.show { display: block; }
+
+.certificate {
+  display: none;
+  margin: 22px auto 10px;
+  max-width: 660px;
+  border: 3px double var(--dark);
+  border-radius: 12px;
+  padding: 24px 28px;
+  background: linear-gradient(180deg, #fff 0%, #F7FAFC 100%);
+  text-align: center;
+  position: relative;
+}
+.certificate::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--dark), var(--acc), var(--teal));
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.cert-tag { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-text); }
+.certificate h2 { margin: 6px 0 4px; font-size: 1.5rem; color: var(--dark); }
+.cert-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--acc-text);
+  margin: 12px 0 4px;
+  border-bottom: 2px solid var(--line);
+  display: inline-block;
+  padding: 0 24px 4px;
+}
+.cert-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+.cert-code-box code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--dark);
+}
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--grey);
+}
+
+footer {
+  text-align: center;
+  padding: 20px 24px 96px;
+  font-size: 0.86rem;
+  color: var(--grey);
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media print {
+  header.hero, .progress-card, .q-card, .no-print, footer, .fab-help { display: none !important; }
+  body { background: #fff; padding: 0; }
+  main { margin: 0; max-width: none; padding: 0; }
+  .result-card { display: block !important; border: none; box-shadow: none; padding: 0; }
+  .certificate { display: block !important; max-width: none; }
+}
+@media (max-width: 600px) {
+  .cert-form { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumb" aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Microscópio Digital Optika B-190TB/B-290TB</a> &rsaquo; Carta de Operador</nav>
+      <h1>Carta de Operador — Microscópio Optika</h1>
+      <p>Valide em 2 minutos as regras de segurança ótica, focagem 4×–100× e uso do tablet (<code>INV-065</code>).</p>
+    </div>
+    <a class="nav-btn" href="index.html">&larr; Voltar ao Microscópio</a>
+  </div>
+</header>
+
+<main>
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span id="qCounter">Pergunta 1 de 8</span>
+      <span id="scoreLive">Pontuação: 0</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <section class="q-card" id="quizCard">
+    <span class="q-badge" id="qCat">Segurança Ótica</span>
+    <h2 class="q-title" id="qText"></h2>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+    <div class="q-actions">
+      <button class="btn btn-primary" type="button" id="nextBtn" disabled>Próxima pergunta &rarr;</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="no-print">
+      <h2 id="resTitle" style="margin:0;color:var(--dark)">Resultado Final</h2>
+      <div class="score-big" id="resScore">0 / 8</div>
+      <p id="resMsg" style="color:var(--grey);max-width:580px;margin:0 auto 14px"></p>
+
+      <div class="crit-alert" id="critAlert">
+        <h3>Não aprovado — regras de segurança críticas a rever:</h3>
+        <ul id="critList"></ul>
+      </div>
+
+      <div id="passControls" style="display:none">
+        <div class="cert-form">
+          <div>
+            <label for="studentName">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentName" required placeholder="Ex.: Ana Silva" autocomplete="name">
+            <div class="field-err" id="errName">Indique o nome antes de imprimir o cartão.</div>
+          </div>
+          <div>
+            <label for="studentClass">Turma / Grupo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentClass" required placeholder="Ex.: 10.º CT / STEM">
+            <div class="field-err" id="errClass">Indique a turma ou grupo.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-primary" type="button" id="printCertBtn">Imprimir Cartão de Habilitação</button>
+          <button class="btn" type="button" id="retryBtnPass">Repetir quiz</button>
+        </div>
+      </div>
+
+      <div id="failControls" style="display:none;margin-top:14px">
+        <a class="btn" href="Optika_B290TB_Infografico_Inicio_Rapido.html" style="margin-right:8px">Rever Guia de Início Rápido</a>
+        <button class="btn btn-primary" type="button" id="retryBtnFail">Tentar de novo</button>
+      </div>
+    </div>
+
+    <div class="certificate" id="certificateBox">
+      <div class="cert-tag">CTE Informático · Equipamento INV-065 · Estúdio 4C</div>
+      <h2>Cartão de Habilitação — Microscópio Digital Optika</h2>
+      <p style="margin:6px 0;color:var(--grey);font-size:0.92rem">Certifica-se que o utilizador abaixo concluiu com aproveitamento a verificação de segurança ótica e operação do Microscópio Digital Optika B-190TB/B-290TB.</p>
+      <div class="cert-name" id="certNamePreview">Preencha o seu nome</div>
+      <div style="font-size:0.92rem;color:var(--dark);margin-top:4px">Turma / Grupo: <strong id="certClassPreview">—</strong></div>
+      <div style="margin-top:10px;font-size:0.9rem;color:var(--green-text);font-weight:700" id="certScorePreview">Aprovado com 8/8 (100%) · 5/5 regras críticas</div>
+      <div class="cert-code-box">Código de verificação: <code id="certCodePreview">------</code></div>
+      <div class="cert-meta">
+        <span>Data: <strong id="certDate"></strong></span>
+        <span>Visto do Professor: _______________________</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>CTE Informático</strong> · Carta de Operador Microscópio Digital Optika B-190TB/B-290TB (<code>INV-065</code>) · Aprovação: <strong>5/5 regras críticas</strong> e mínimo <strong>7 em 8</strong>.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var QUESTIONS = [
+    {
+      cat: "Sequência de objetivas",
+      critica: true,
+      q: "Com que objetiva e posição da platina deve SEMPRE começar e terminar qualquer observação?",
+      opts: [
+        "Objetiva 40× (azul) com a platina a meia altura.",
+        "Objetiva 4× (vermelha) com a platina totalmente em baixo.",
+        "Objetiva 100× (branca) com a platina totalmente em cima.",
+        "Qualquer objetiva, desde que a luz X-LED esteja no máximo."
+      ],
+      ans: 1,
+      exp: "Comece e termine sempre na objetiva 4× (anel vermelho) e com a platina descida até ao fundo. Assim tem espaço seguro (~15–18 mm) para pôr e retirar a lâmina sem tocar nas lentes."
+    },
+    {
+      cat: "Focagem em 40× e 100×",
+      critica: true,
+      q: "Depois de rodar o revólver para a objetiva 40× (azul) ou 100× (branca), qual é o ÚNICO parafuso de foco que pode usar?",
+      opts: [
+        "O parafuso macrométrico com voltas rápidas.",
+        "Os dois parafusos ao mesmo tempo para focar depressa.",
+        "Apenas o parafuso micrométrico, com movimentos suaves.",
+        "O botão de altura do condensador de Abbe."
+      ],
+      ans: 2,
+      exp: "Em 40× (distância ~0,45 mm) e 100× (~0,13 mm), mexer no parafuso macrométrico parte a lâmina e pode riscar ou partir a lente frontal. Use exclusivamente o parafuso micrométrico!"
+    },
+    {
+      cat: "Limpeza ótica segura",
+      critica: true,
+      q: "Notou uma marca ou dedada na lente de uma objetiva ou ocular. Como deve limpar?",
+      opts: [
+        "Com um lenço de papel seco ou guardanapo da cantina.",
+        "Pulverizando limpa-vidros comum sobre o revólver.",
+        "Com a ponta da camisola ou pano de algodão grosso.",
+        "Apenas com papel de lentes ótico (e apoio docente/CTE)."
+      ],
+      ans: 3,
+      exp: "Papéis domésticos e limpa-vidros riscam o vidro e destroem o revestimento antifúngico/antirreflexo. Use apenas pera de ar e papel de lentes ótico próprio."
+    },
+    {
+      cat: "Óleo de imersão (100×)",
+      critica: true,
+      q: "Qual é a regra obrigatória sobre o óleo de imersão na observação a 1000× (objetiva 100×)?",
+      opts: [
+        "Usar só na 100× c/ docente, nunca na 40×, e limpar logo no fim.",
+        "Aplicar óleo também na 40× para melhorar o brilho da imagem.",
+        "Deixar o óleo na lente 100× para proteger contra poeiras.",
+        "Rodar de 100× de volta para 40× para espalhar o óleo."
+      ],
+      ans: 0,
+      exp: "A objetiva de 40× é seca e nunca pode tocar em óleo! O óleo de imersão usa-se apenas na 100× com autorização docente e deve ser limpo imediatamente no final com papel de lentes ótico."
+    },
+    {
+      cat: "Transporte seguro",
+      critica: true,
+      q: "Precisa de mudar o Microscópio Optika para outra bancada do Estúdio 4C. Como deve segurá-lo?",
+      opts: [
+        "Pelo suporte do tablet integrado com uma só mão.",
+        "Pelas duas oculares binoculares bem apertadas.",
+        "Com 2 mãos: uma no braço metálico e outra sob a base.",
+        "Pela platina mecânica mantendo a lâmina colocada."
+      ],
+      ans: 2,
+      exp: "Desligue o cabo, retire a lâmina e transporte sempre com 2 mãos — uma no braço metálico e outra sob a base. Nunca levante o equipamento pelo tablet nem pelas oculares!"
+    },
+    {
+      cat: "Posição da lâmina",
+      critica: false,
+      q: "Conseguiu focar bem em 4× e 10×, mas em 40× a imagem nunca fica nítida. Qual é uma causa clássica?",
+      opts: [
+        "A lâmina foi colocada ao contrário (lamela virada para baixo).",
+        "O tablet Windows está com a rotação bloqueada.",
+        "O cabo HDMI não está ligado ao projetor da sala.",
+        "A roda X-LED está a 50% em vez de 100%."
+      ],
+      ans: 0,
+      exp: "Se a preparação estiver ao contrário, o vidro grosso da lâmina fica por cima da amostra e impede a objetiva de 40× de se aproximar à distância focal correta (~0,45 mm)."
+    },
+    {
+      cat: "Ajuste binocular",
+      critica: false,
+      q: "Para que serve o anel de compensação dióptrica existente na ocular esquerda?",
+      opts: [
+        "Para aumentar a ampliação de 10× para 40×.",
+        "Para compensar diferenças de visão entre o olho esquerdo e o direito.",
+        "Para regular a intensidade da luz branca X-LED.",
+        "Para rodar a imagem no tablet Windows integrado."
+      ],
+      ans: 1,
+      exp: "Foca-se primeiro com o olho direito no micrométrico e depois ajusta-se o anel dióptrico da ocular esquerda para ver perfeitamente nítido com ambos os olhos."
+    },
+    {
+      cat: "Iluminação e diafragma",
+      critica: false,
+      q: "Nas oculares a imagem está boa, mas no tablet aparece completamente branca (queimada). O que faz?",
+      opts: [
+        "Roda para a objetiva 100× sem mudar a lâmina.",
+        "Ativa Auto Exposure no software Optika e baixa a roda X-LED.",
+        "Desliga o cabo USB da câmara com o software aberto.",
+        "Retira o condensador de Abbe por baixo da platina."
+      ],
+      ans: 1,
+      exp: "O sensor CMOS 3,1 MP é muito sensível, sobretudo em 4×. Ative Auto Exposure no Optika PROView/Vision Lite e reduza a intensidade da luz X-LED na roda lateral da base."
+    },
+    {
+      cat: "Equilíbrio de brancos",
+      critica: false,
+      q: "As cores da amostra no tablet parecem demasiado azuladas ou amareladas. Como corrige?",
+      opts: [
+        "Clica em White Balance sobre uma zona limpa da lâmina.",
+        "Reinstala o Windows no tablet integrado.",
+        "Fecha completamente o diafragma de íris do condensador.",
+        "Inclina o tablet para baixo até ficar paralelo à mesa."
+      ],
+      ans: 0,
+      exp: "Mover a lâmina para uma área vazia (só fundo iluminado) e executar White Balance no software Optika calibra as cores para a intensidade atual do X-LED."
+    },
+    {
+      cat: "Medição em micrómetros",
+      critica: false,
+      q: "Vai medir o diâmetro de uma célula em micrómetros (µm) no software Optika com a objetiva 40×. O que tem de confirmar?",
+      opts: [
+        "Que o microscópio está desligado da tomada elétrica.",
+        "Que selecionou o perfil calibrado «40×» na barra do software.",
+        "Que o Wi-Fi da escola está desligado durante a medição.",
+        "Que a platina está completamente descida até ao fundo."
+      ],
+      ans: 1,
+      exp: "O software não deteta mecanicamente qual a objetiva encaixada no revólver: tem de selecionar sempre o perfil de calibração correspondente (4×, 10×, 40× ou 100×) para obter medidas corretas."
+    },
+    {
+      cat: "Revólver de objetivas",
+      critica: false,
+      q: "Como deve mudar de uma objetiva para a seguinte (ex.: de 4× para 10×)?",
+      opts: [
+        "Puxando diretamente pelo corpo metálico da objetiva 40×.",
+        "Rodando o anel recartilhado do revólver até ouvir o clique.",
+        "Desapertando a objetiva 4× e enroscando a 10× no lugar.",
+        "Rodando a cabeça binocular 360° para a direita."
+      ],
+      ans: 1,
+      exp: "Rode sempre pelo anel recartilhado do revólver até sentir e ouvir o clique de encaixe; puxar pelas objetivas desalinhava a ótica e podia sujar as lentes."
+    },
+    {
+      cat: "Campo escuro",
+      critica: false,
+      q: "A luz X-LED está acesa, mas ao olhar pelas oculares só vê metade do círculo iluminado (meia-lua). Qual é a causa mais provável?",
+      opts: [
+        "O revólver de objetivas ficou a meio caminho, sem o clique.",
+        "A bateria do tablet está abaixo de 20%.",
+        "O software Optika PROView não está aberto.",
+        "Falta colocar a capa antipoeira sobre a cabeça."
+      ],
+      ans: 0,
+      exp: "Uma objetiva fora da posição exata de encaixe bloqueia parcialmente o feixe luminoso. Rode o revólver até ouvir o clique firme na objetiva pretendida."
+    },
+    {
+      cat: "Tablet Windows",
+      critica: false,
+      q: "Porque recomenda a Optika manter o Bloqueio de Rotação ativo no tablet montado no microscópio?",
+      opts: [
+        "Para impedir que o microscópio desligue a luz X-LED.",
+        "Para evitar que o ecrã rode e distorça a imagem em direto.",
+        "Porque o Windows só grava ficheiros em modo horizontal.",
+        "Para permitir usar a objetiva 100× sem óleo de imersão."
+      ],
+      ans: 1,
+      exp: "Manter a rotação automática bloqueada na horizontal garante que a pré-visualização ao vivo da câmara 3,1 MP não muda de orientação nem distorce quando inclina o suporte."
+    },
+    {
+      cat: "Condensador de Abbe",
+      critica: false,
+      q: "Qual é a função principal da alavanca do diafragma de íris no condensador de Abbe?",
+      opts: [
+        "Substituir o parafuso micrométrico na focagem de 40×.",
+        "Equilibrar o contraste e a resolução do feixe de luz na amostra.",
+        "Prender a lâmina de vidro para não deslizar na platina.",
+        "Ligar e desligar a alimentação elétrica da câmara digital."
+      ],
+      ans: 1,
+      exp: "O brilho controla-se na roda X-LED da base; o diafragma de íris do condensador ajusta a abertura do cone de luz para otimizar o contraste (ex.: organismos transparentes) e a resolução."
+    },
+    {
+      cat: "Arrumação final",
+      critica: false,
+      q: "Antes de cobrir o microscópio com a capa antipoeira no final da aula, o que deve confirmar?",
+      opts: [
+        "Deixar a lâmina focada em 40× para a próxima turma.",
+        "Desligar a ficha da tomada com o Windows ainda aberto.",
+        "Objetiva em 4×, platina baixa, lâmina fora, Windows e X-LED desligados.",
+        "Manter a luz X-LED no máximo para secar a platina."
+      ],
+      ans: 2,
+      exp: "No fim da aula: rode para 4×, desça a platina, retire a lâmina (e limpe 100× se usada), encerre o Windows corretamente, baixe e desligue o X-LED e coloque a capa antipoeira."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var attempt = [];
+  var idx = 0, score = 0, answered = false;
+  var failedCriticals = [];
+  var certDateStr = "";
+
+  var qCounter = document.getElementById("qCounter");
+  var scoreLive = document.getElementById("scoreLive");
+  var barFill = document.getElementById("barFill");
+  var qCat = document.getElementById("qCat");
+  var qText = document.getElementById("qText");
+  var optionsBox = document.getElementById("optionsBox");
+  var feedbackBox = document.getElementById("feedbackBox");
+  var nextBtn = document.getElementById("nextBtn");
+  var quizCard = document.getElementById("quizCard");
+  var progressCard = document.getElementById("progressCard");
+  var resultCard = document.getElementById("resultCard");
+  var sName = document.getElementById("studentName");
+  var sClass = document.getElementById("studentClass");
+  var errName = document.getElementById("errName");
+  var errClass = document.getElementById("errClass");
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildAttempt() {
+    var crit = QUESTIONS.filter(function(q) { return q.critica; });
+    var rest = shuffle(QUESTIONS.filter(function(q) { return !q.critica; })).slice(0, 3);
+    var selected = shuffle(crit.concat(rest));
+
+    return selected.map(function(q) {
+      var indexed = q.opts.map(function(text, i) {
+        return { text: text, isCorrect: i === q.ans };
+      });
+      var shuffledOpts = shuffle(indexed);
+      var newAns = 0;
+      for (var k = 0; k < shuffledOpts.length; k++) {
+        if (shuffledOpts[k].isCorrect) { newAns = k; break; }
+      }
+      return {
+        cat: q.cat,
+        critica: q.critica,
+        q: q.q,
+        opts: shuffledOpts.map(function(o) { return o.text; }),
+        ans: newAns,
+        exp: q.exp
+      };
+    });
+  }
+
+  function makeVerifyCode(name, turma, dateStr) {
+    var raw = (name + "|" + turma + "|" + dateStr + "|OPTIKA-INV065").toUpperCase().replace(/\s+/g, " ").trim();
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var code = ((h >>> 0).toString(36)).toUpperCase();
+    while (code.length < 6) code = "0" + code;
+    return code.slice(-6);
+  }
+
+  function updateCertificatePreview() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    document.getElementById("certNamePreview").textContent = n || "Preencha o seu nome";
+    document.getElementById("certClassPreview").textContent = c || "—";
+    document.getElementById("certCodePreview").textContent = (n && c) ? makeVerifyCode(n, c, certDateStr) : "------";
+    if (n) { sName.classList.remove("invalid"); sName.removeAttribute("aria-invalid"); errName.classList.remove("show"); }
+    if (c) { sClass.classList.remove("invalid"); sClass.removeAttribute("aria-invalid"); errClass.classList.remove("show"); }
+  }
+
+  function renderQuestion() {
+    answered = false;
+    var item = attempt[idx];
+    qCounter.textContent = "Pergunta " + (idx + 1) + " de " + attempt.length;
+    scoreLive.textContent = "Pontuação: " + score;
+    barFill.style.width = ((idx / attempt.length) * 100) + "%";
+    qCat.textContent = item.cat;
+    qText.textContent = item.q;
+    feedbackBox.style.display = "none";
+    feedbackBox.className = "feedback";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (idx === attempt.length - 1) ? "Ver resultado final →" : "Próxima pergunta →";
+
+    optionsBox.innerHTML = "";
+    item.opts.forEach(function(txt, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      var letterSpan = document.createElement("span");
+      letterSpan.className = "opt-letter";
+      letterSpan.textContent = LETTERS[i];
+      var textSpan = document.createElement("span");
+      textSpan.textContent = txt;
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", function() { selectOption(i); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function selectOption(choice) {
+    if (answered) return;
+    answered = true;
+    var item = attempt[idx];
+    var btns = Array.prototype.slice.call(optionsBox.querySelectorAll(".opt-btn"));
+    btns.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add("correct");
+      else if (i === choice) b.classList.add("wrong");
+    });
+
+    if (choice === item.ans) {
+      score++;
+      scoreLive.textContent = "Pontuação: " + score;
+      feedbackBox.className = "feedback ok";
+      feedbackBox.innerHTML = "<strong>Correto!</strong> " + item.exp;
+    } else {
+      if (item.critica) {
+        failedCriticals.push(item);
+      }
+      feedbackBox.className = "feedback err";
+      feedbackBox.innerHTML = "<strong>Atenção:</strong> " + item.exp;
+    }
+    feedbackBox.style.display = "block";
+    nextBtn.disabled = false;
+  }
+
+  function showResults() {
+    barFill.style.width = "100%";
+    quizCard.style.display = "none";
+    progressCard.style.display = "none";
+    resultCard.style.display = "block";
+
+    var pct = Math.round((score / attempt.length) * 100);
+    var passed = (failedCriticals.length === 0) && (score >= 7);
+    var resScore = document.getElementById("resScore");
+    var resMsg = document.getElementById("resMsg");
+    var critAlert = document.getElementById("critAlert");
+    var critList = document.getElementById("critList");
+
+    resScore.textContent = score + " / " + attempt.length + " (" + pct + "%)";
+    resScore.className = "score-big " + (passed ? "pass" : "fail");
+    critAlert.style.display = "none";
+    critList.innerHTML = "";
+
+    if (passed) {
+      certDateStr = new Date().toLocaleDateString("pt-PT");
+      document.getElementById("certDate").textContent = certDateStr;
+      resMsg.textContent = "Excelente! Acertou todas as regras críticas de segurança ótica e alcançou a pontuação mínima (7/8). Preencha o seu nome e turma abaixo para emitir o cartão de habilitação.";
+      document.getElementById("passControls").style.display = "block";
+      document.getElementById("failControls").style.display = "none";
+      document.getElementById("certificateBox").style.display = "block";
+      document.getElementById("certScorePreview").textContent = "Aprovado com " + score + "/" + attempt.length + " (" + pct + "%) · 5/5 regras críticas";
+      updateCertificatePreview();
+    } else {
+      document.getElementById("passControls").style.display = "none";
+      document.getElementById("failControls").style.display = "block";
+      document.getElementById("certificateBox").style.display = "none";
+
+      if (failedCriticals.length > 0) {
+        var firstCat = failedCriticals[0].cat;
+        resMsg.textContent = "Não aprovado: reveja a regra crítica «" + firstCat + "»" + (failedCriticals.length > 1 ? " e as restantes regras abaixo" : "") + " antes de utilizar o microscópio.";
+        failedCriticals.forEach(function(item) {
+          var li = document.createElement("li");
+          li.innerHTML = "<strong>" + item.cat + ":</strong> " + item.exp;
+          critList.appendChild(li);
+        });
+        critAlert.style.display = "block";
+      } else {
+        resMsg.textContent = "Acertou todas as regras críticas, mas precisa de pelo menos 7 em 8 respostas certas para aprovação. Reveja o Guia de Início Rápido e tente de novo.";
+      }
+    }
+  }
+
+  function restart() {
+    attempt = buildAttempt();
+    idx = 0;
+    score = 0;
+    failedCriticals = [];
+    resultCard.style.display = "none";
+    quizCard.style.display = "block";
+    progressCard.style.display = "block";
+    renderQuestion();
+  }
+
+  nextBtn.addEventListener("click", function() {
+    if (idx < attempt.length - 1) { idx++; renderQuestion(); }
+    else showResults();
+  });
+
+  document.getElementById("retryBtnPass").addEventListener("click", restart);
+  document.getElementById("retryBtnFail").addEventListener("click", restart);
+
+  document.getElementById("printCertBtn").addEventListener("click", function() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    var ok = true;
+    if (!n) {
+      sName.classList.add("invalid");
+      sName.setAttribute("aria-invalid", "true");
+      errName.classList.add("show");
+      ok = false;
+    }
+    if (!c) {
+      sClass.classList.add("invalid");
+      sClass.setAttribute("aria-invalid", "true");
+      errClass.classList.add("show");
+      ok = false;
+    }
+    if (!ok) {
+      if (!n) sName.focus();
+      else sClass.focus();
+      return;
+    }
+    updateCertificatePreview();
+    window.print();
+  });
+
+  sName.addEventListener("input", updateCertificatePreview);
+  sClass.addEventListener("input", updateCertificatePreview);
+
+  restart();
+})();
+</script>
+</body>
+</html>

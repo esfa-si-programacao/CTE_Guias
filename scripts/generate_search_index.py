@@ -91,6 +91,46 @@ EQUIPMENTS = [
         "color": "emerald",
         "synonyms": "microscopio digital optika b-190tb b-290tb b190tb b290tb laboratorio stem biologia ciencias celula lamina lamela objetiva 4x 10x 40x 100x oleo imersao x-led condensador abbe diafragma focagem foco macrometrico micrometrico ocular binocular tablet windows camara 3.1mp proview vision lite calibracao micrometro inv-065",
     },
+    {
+        "dir": "Wacom_Intuos_Pro_S",
+        "key": "wacom",
+        "name": "Wacom Intuos Pro S",
+        "cat": "audiovisual",
+        "color": "blue",
+        "synonyms": "wacom intuos pro s small pth-460 mesa digitalizadora tablet criacao desenho ilustracao photoshop krita illustrator blender pro pen 2 caneta pressao 8192 inclinacao expresskeys touch ring bluetooth usb-c pontas feltro mapeamento dois ecras windows ink esquerdino palma inv-042",
+    },
+    {
+        "dir": "Canon_EOS_6D",
+        "key": "canon6d",
+        "name": "Canon EOS 6D",
+        "cat": "audiovisual",
+        "color": "blue",
+        "synonyms": "canon eos 6d reflex dslr full frame fotografia foto video 1080p objetiva ef 24-105 is stm modos m av tv iso abertura velocidade focagem af mf bateria lp-e6 carregador lc-e6e cartao sd uhs-i sem flash microfone 3.5mm wifi gps err inv-153",
+    },
+    {
+        "dir": "Canon_G7X_Mark_III",
+        "key": "g7x3",
+        "name": "Canon G7 X Mark III",
+        "cat": "audiovisual",
+        "color": "blue",
+        "synonyms": "canon powershot g7 x g7x mark iii 3 compacta vlog fotografia foto video 4k 120fps camara lenta ecra 180 selfie objetiva retratil cortinas microfone 3.5mm filtro nd usb-c pd bateria nb-13l cb-2lhe livestream youtube wifi camera connect inv-052",
+    },
+    {
+        "dir": "Sony_FDR_AX43A",
+        "key": "ax43a",
+        "name": "Sony FDR-AX43A",
+        "cat": "audiovisual",
+        "color": "blue",
+        "synonyms": "sony fdr-ax43a ax43 handycam camara video filmar 4k xavc s 100mbps balanced optical steadyshot boss gimbal interno zeiss zoom 20x microfone 3.5mm auscultadores micro-hdmi bateria np-fv70a sdxc u3 v30 m4root clip inv-053",
+    },
+    {
+        "dir": "Sony_HXR_MC2500",
+        "key": "mc2500",
+        "name": "Sony HXR-MC2500",
+        "cat": "audiovisual",
+        "color": "blue",
+        "synonyms": "sony hxr-mc2500 mc2500 camara ombro shoulder mount video filmar avchd full hd 1080 50p memoria interna 32gb sd relay simul mts stream led integrado 5500k anel manual peaking wb set hdmi bnc microfone 3.5mm mi shoe bateria np-f570 tripe inv-231",
+    },
 ]
 
 # Expansões de género e sinónimos comuns para melhorar pesquisas em português do dia a dia
@@ -137,6 +177,18 @@ WORD_ALIASES = {
     "oleo": "imersao 100x lente turva limpeza papel lentes",
     "lamina": "lamela preparacao amostra platina microscopio",
     "x-led": "xled luz iluminacao iluminador brilho base microscopio",
+    "wacom": "intuos pro s pth-460 mesa digitalizadora pro pen 2 caneta expresskeys touch ring",
+    "pressao": "sensibilidade traco grosso fino windows ink wintab driver caneta",
+    "ponta": "pontas nibs feltro gasta curta extrator suporte risca",
+    "bluetooth": "sem fios bt emparelhar emparelhamento azul",
+    "palma": "mao toque touch on off interruptor lateral",
+    "cartao": "sd sdhc sdxc microsd memoria formatar u3 v30 lento access",
+    "sd": "cartao sdhc sdxc memoria formatar u3 v30",
+    "objetiva": "lente retratil cortinas ef 24-105 zeiss foco suja",
+    "4k": "xavc s sobreaquecimento aquece u3 v30 100mbps video",
+    "avchd": "mts private bdmv stream 32gb memoria interna",
+    "flash": "sapata quente speedlite luz escura",
+    "usb-c": "usbc pd carregamento carregar cabo",
 }
 
 ENTRY_RE = re.compile(

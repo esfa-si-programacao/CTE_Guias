@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Operador da Sony HXR-MC2500 — Quiz de Habilitação (CTE)</title>
+<meta name="description" content="Verificação rápida de 8 perguntas sobre segurança no tripé/ombro, pega superior, LED frontal, LED ACCESS, memória interna 32 GB, estrutura AVCHD, áudio 3,5 mm e saída HDMI da Sony HXR-MC2500 (INV-231), com cartão imprimível e código de verificação.">
+<meta property="og:title" content="Carta de Operador — Sony HXR-MC2500 (CTE Informático)">
+<meta property="og:description" content="Quiz interativo de 8 perguntas sobre a Câmara de Ombro Full HD Sony HXR-MC2500 (INV-231 · Estúdio 4C).">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='17' y='26' width='35' height='21' rx='4' fill='%231F2A36' stroke='%23fff' stroke-width='2.2'/%3E%3Cpolygon points='17,29 8,24 8,48 17,43' fill='%232C3B4B' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M22 26 L22 18 L47 18 L47 26' fill='none' stroke='%234CE0F5' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='44' cy='34' r='3.5' fill='%23EF4444'/%3E%3Cpath d='M36 47 C40 52 48 52 52 49' fill='none' stroke='%23CCCC65' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 26px 24px 24px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.crumb {
+  font-size: 0.88rem;
+  color: #C7D6E5;
+  margin-bottom: 6px;
+}
+.crumb a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.crumb a:hover { text-decoration: underline; }
+.hero h1 { margin: 0; font-size: clamp(1.45rem, 3.4vw, 2.05rem); }
+.hero p { margin: 6px 0 0; color: #D4E1EE; font-size: 0.96rem; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.nav-btn {
+  text-decoration: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nav-btn:hover { background: var(--acc-btn); border-color: var(--acc-btn); }
+
+main {
+  max-width: 880px;
+  width: 100%;
+  margin: 24px auto 40px;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.progress-card, .q-card, .result-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(31, 42, 54, 0.06);
+  margin-bottom: 18px;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+.bar-bg {
+  height: 10px;
+  background: var(--light);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--acc));
+  transition: width 0.25s ease;
+}
+
+.q-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.q-title {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt-btn {
+  text-align: left;
+  font: inherit;
+  font-size: 0.96rem;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--light);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.15s ease;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--acc-btn);
+  background: var(--acc-soft);
+}
+.opt-btn:disabled { cursor: default; }
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.opt-btn.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #124C2A;
+}
+.opt-btn.correct .opt-letter { background: var(--green-text); color: #fff; border-color: var(--green-text); }
+.opt-btn.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: #6B2119;
+}
+.opt-btn.wrong .opt-letter { background: var(--red-text); color: #fff; border-color: var(--red-text); }
+
+.feedback {
+  display: none;
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  border: 1px solid;
+}
+.feedback.ok { background: var(--green-soft); border-color: #A9DFBF; color: #124C2A; }
+.feedback.err { background: var(--red-soft); border-color: #F5B7B1; color: #6B2119; }
+
+.q-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary {
+  background: var(--acc-btn);
+  border-color: var(--acc-btn);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+.btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.result-card { display: none; text-align: center; }
+.score-big {
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin: 8px 0 4px;
+}
+.score-big.pass { color: var(--green-text); }
+.score-big.fail { color: var(--red-text); }
+
+.crit-alert {
+  display: none;
+  max-width: 640px;
+  margin: 16px auto;
+  text-align: left;
+  background: var(--red-soft);
+  border: 1.5px solid #E5B4AE;
+  border-left: 5px solid var(--red);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #5D1B14;
+  font-size: 0.92rem;
+}
+.crit-alert h3 { margin: 0 0 8px; font-size: 1rem; color: var(--red-text); }
+.crit-alert ul { margin: 0; padding-left: 20px; }
+.crit-alert li { margin-bottom: 8px; }
+.crit-alert li:last-child { margin-bottom: 0; }
+
+.cert-form {
+  max-width: 520px;
+  margin: 18px auto 14px;
+  display: grid;
+  grid-template-columns: 1fr 165px;
+  gap: 12px;
+  text-align: left;
+}
+.cert-form label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dark);
+  display: block;
+  margin-bottom: 4px;
+}
+.cert-form .req { color: var(--red-text); }
+.cert-form input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+.cert-form input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.cert-form input.invalid { border-color: var(--red); background: #FFF8F7; }
+.field-err {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--red-text);
+  margin-top: 4px;
+}
+.field-err.show { display: block; }
+
+.certificate {
+  display: none;
+  margin: 22px auto 10px;
+  max-width: 660px;
+  border: 3px double var(--dark);
+  border-radius: 12px;
+  padding: 24px 28px;
+  background: linear-gradient(180deg, #fff 0%, #F7FAFC 100%);
+  text-align: center;
+  position: relative;
+}
+.certificate::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--dark), var(--acc), var(--teal));
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.cert-tag { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-text); }
+.certificate h2 { margin: 6px 0 4px; font-size: 1.5rem; color: var(--dark); }
+.cert-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--acc-text);
+  margin: 12px 0 4px;
+  border-bottom: 2px solid var(--line);
+  display: inline-block;
+  padding: 0 24px 4px;
+}
+.cert-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+.cert-code-box code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--dark);
+}
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--grey);
+}
+
+footer {
+  text-align: center;
+  padding: 20px 24px 96px;
+  font-size: 0.86rem;
+  color: var(--grey);
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media print {
+  header.hero, .progress-card, .q-card, .no-print, footer, .fab-help { display: none !important; }
+  body { background: #fff; padding: 0; }
+  main { margin: 0; max-width: none; padding: 0; }
+  .result-card { display: block !important; border: none; box-shadow: none; padding: 0; }
+  .certificate { display: block !important; max-width: none; }
+}
+@media (max-width: 600px) {
+  .cert-form { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumb" aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Sony HXR-MC2500</a> &rsaquo; Carta de Operador</nav>
+      <h1>Carta de Operador — Sony HXR-MC2500</h1>
+      <p>Valide em 2 minutos a segurança no tripé/ombro, pega superior, LED ACCESS, memória 32 GB, AVCHD e devolução do kit (<code>INV-231</code>).</p>
+    </div>
+    <a class="nav-btn" href="index.html">&larr; Voltar à MC2500</a>
+  </div>
+</header>
+
+<main>
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span id="qCounter">Pergunta 1 de 8</span>
+      <span id="scoreLive">Pontuação: 0</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <section class="q-card" id="quizCard">
+    <span class="q-badge" id="qCat">Segurança no Tripé</span>
+    <h2 class="q-title" id="qText"></h2>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+    <div class="q-actions">
+      <button class="btn btn-primary" type="button" id="nextBtn" disabled>Próxima pergunta &rarr;</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="no-print">
+      <h2 id="resTitle" style="margin:0;color:var(--dark)">Resultado Final</h2>
+      <div class="score-big" id="resScore">0 / 8</div>
+      <p id="resMsg" style="color:var(--grey);max-width:580px;margin:0 auto 14px"></p>
+
+      <div class="crit-alert" id="critAlert">
+        <h3>Não aprovado — regras de segurança críticas a rever:</h3>
+        <ul id="critList"></ul>
+      </div>
+
+      <div id="passControls" style="display:none">
+        <div class="cert-form">
+          <div>
+            <label for="studentName">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentName" required placeholder="Ex.: Ana Silva" autocomplete="name">
+            <div class="field-err" id="errName">Indique o nome antes de imprimir o cartão.</div>
+          </div>
+          <div>
+            <label for="studentClass">Turma / Grupo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentClass" required placeholder="Ex.: 11.º Multimédia">
+            <div class="field-err" id="errClass">Indique a turma ou grupo.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-primary" type="button" id="printCertBtn">Imprimir Cartão de Habilitação</button>
+          <button class="btn" type="button" id="retryBtnPass">Repetir quiz</button>
+        </div>
+      </div>
+
+      <div id="failControls" style="display:none;margin-top:14px">
+        <a class="btn" href="Sony_HXR_MC2500_Infografico_Inicio_Rapido.html" style="margin-right:8px">Rever Guia de Início Rápido</a>
+        <button class="btn btn-primary" type="button" id="retryBtnFail">Tentar de novo</button>
+      </div>
+    </div>
+
+    <div class="certificate" id="certificateBox">
+      <div class="cert-tag">CTE Informático · Equipamento INV-231 (Estúdio 4C)</div>
+      <h2>Cartão de Habilitação — Sony HXR-MC2500</h2>
+      <p style="margin:6px 0;color:var(--grey);font-size:0.92rem">Certifica-se que o utilizador abaixo concluiu com aproveitamento a verificação de segurança e operação da Câmara de Ombro Full HD <strong>Sony HXR-MC2500</strong> (<code>INV-231</code>).</p>
+      <div class="cert-name" id="certNamePreview">Preencha o seu nome</div>
+      <div style="font-size:0.92rem;color:var(--dark);margin-top:4px">Turma / Grupo: <strong id="certClassPreview">—</strong></div>
+      <div style="margin-top:10px;font-size:0.9rem;color:var(--green-text);font-weight:700" id="certScorePreview">Aprovado com 8/8 (100%) · 5/5 regras críticas</div>
+      <div class="cert-code-box">Código de verificação: <code id="certCodePreview">------</code></div>
+      <div class="cert-meta">
+        <span>Data: <strong id="certDate"></strong></span>
+        <span>Visto do Professor: _______________________</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>CTE Informático</strong> · Carta de Operador Sony HXR-MC2500 (<code>INV-231</code>) · Aprovação: <strong>5/5 regras críticas</strong> e mínimo <strong>7 em 8</strong>.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var QUESTIONS = [
+    {
+      cat: "Transporte e pega segura",
+      critica: true,
+      q: "Por onde deve SEMPRE segurar e levantar a Sony HXR-MC2500 ao transportá-la ou retirá-la do tripé?",
+      opts: [
+        "Pelo ecrã LCD 3,0\" aberto para ver logo o enquadramento.",
+        "Pela pega superior rígida da câmara.",
+        "Pelo microfone superior com espuma para-vento.",
+        "Pelo para-sol da objetiva Sony G."
+      ],
+      ans: 1,
+      exp: "Segure SEMPRE pela pega superior rígida (ou apoiada ao ombro com duas mãos). Pegar pelo ecrã LCD, visor OLED, lente ou microfone parte dobradiças e arranca fichas!"
+    },
+    {
+      cat: "Segurança no tripé",
+      critica: true,
+      q: "Acabou de encaixar a Sony HXR-MC2500 num dos 2 tripés do kit. O que é obrigatório confirmar antes de largar a câmara?",
+      opts: [
+        "Que o iluminador LED frontal está ligado no máximo.",
+        "Que a sapata de engate rápido fez clique e está travada, e que a cabeça do tripé (pan/tilt) está segura.",
+        "Que o cartão SD foi retirado para não pesar no tripé.",
+        "Que as pernas do tripé estão completamente soltas para rodar mais depressa."
+      ],
+      ans: 1,
+      exp: "Nunca largue a câmara sem confirmar o clique/trava da sapata de engate rápido e os manípulos da cabeça travados — uma câmara de ombro destravada tomba imediatamente!"
+    },
+    {
+      cat: "Proteção de dados (LED ACCESS)",
+      critica: true,
+      q: "Acabou de parar uma gravação e o LED vermelho ACCESS ainda está a piscar junto à ranhura do cartão/memória. O que deve fazer?",
+      opts: [
+        "Retirar imediatamente a bateria NP-F para poupar energia.",
+        "Abrir logo a tampa e puxar o cartão SD para o computador.",
+        "Aguardar que o LED ACCESS apague completamente antes de desligar ou retirar bateria/SD.",
+        "Premir o botão WB SET durante 5 segundos para acelerar a escrita."
+      ],
+      ans: 2,
+      exp: "Enquanto o LED ACCESS pisca, a câmara está a escrever os ficheiros e a base de dados AVCHD. Interromper a energia ou tirar o cartão corrompe a gravação!"
+    },
+    {
+      cat: "Memória interna 32 GB",
+      critica: true,
+      q: "Gravou o projeto na Memória Interna de 32 GB da câmara. Qual é o procedimento obrigatório no fim da aula?",
+      opts: [
+        "Formatar os 32 GB imediatamente e só depois tentar recuperar os ficheiros no PC.",
+        "Deixar os 32 GB cheios para a turma seguinte ver o seu trabalho.",
+        "Copiar primeiro toda a pasta PRIVATE/AVCHD, validar que abre na edição e depois limpar os 32 GB.",
+        "Retirar a memória flash interna de 32 GB com uma chave de fendas."
+      ],
+      ans: 2,
+      exp: "Copie sempre primeiro toda a pasta PRIVATE/AVCHD para o disco/NAS, confirme que os clipes abrem com imagem e som e só depois limpe a memória interna de 32 GB para a próxima turma!"
+    },
+    {
+      cat: "Devolução do kit (INV-231)",
+      critica: true,
+      q: "O que deve conferir antes de arrumar a Sony HXR-MC2500 na caixa debaixo da mesa do monitor curvo OMEN (Estúdio 4C)?",
+      opts: [
+        "Câmara desligada (LED frontal OFF, tampa fechada) + 2 baterias NP-F + carregador + 2 tripés com as respetivas sapatas.",
+        "Apenas o corpo da câmara; os 2 tripés e o carregador ficam noutra sala.",
+        "Deixar a sapata de engate rápido aparafusada na câmara e o LED frontal ligado.",
+        "Guardar apenas 1 bateria NP-F e deixar a bateria extra no bolso."
+      ],
+      ans: 0,
+      exp: "Confirme sempre o kit INV-231 completo: câmara (LED frontal OFF, tampa fechada), 2 baterias NP-F, carregador e os 2 tripés com ambas as sapatas devolvidas nos tripés!"
+    },
+    {
+      cat: "Iluminador LED & autonomia",
+      critica: false,
+      q: "A bateria NP-F570 durou apenas cerca de 2 horas em vez de quase 5 horas. Qual é a causa mais frequente na HXR-MC2500?",
+      opts: [
+        "O modo 1080/50p desliga a bateria ao fim de 2 horas.",
+        "O iluminador LED frontal integrado (5500 K) ficou ligado sem necessidade (~285 min → ~135 min).",
+        "O botão PEAKING gasta metade da bateria da câmara.",
+        "A bateria NP-F570 não é compatível com a HXR-MC2500."
+      ],
+      ans: 1,
+      exp: "O iluminador LED frontal integrado (5500 K) reduz praticamente para metade a autonomia da NP-F570 (~285 min com LED OFF vs. ~135 min com LED ON). Desligue-o no interruptor LIGHT sempre que haja luz suficiente!"
+    },
+    {
+      cat: "Estrutura AVCHD (.MTS)",
+      critica: false,
+      q: "Gravou uma palestra de 45 minutos em AVCHD e precisa de a editar no Premiere Pro ou DaVinci Resolve sem cortes no áudio. Como deve importar?",
+      opts: [
+        "Copiar apenas os ficheiros .MTS soltos da pasta STREAM e apagar as restantes pastas.",
+        "Copiar a pasta PRIVATE/AVCHD inteira e importar pelo Media Browser (Premiere) ou Media Storage (DaVinci Resolve).",
+        "Renomear cada ficheiro .MTS para .MP3 antes de abrir no editor.",
+        "Gravar o ecrã LCD da câmara com um telemóvel."
+      ],
+      ans: 1,
+      exp: "Clipes AVCHD longos são divididos em blocos de 2 GB. Copiar a pasta PRIVATE completa e importar via Media Browser / Media Storage preserva os metadados BDMV/PLAYLIST e une o vídeo sem falhas de áudio."
+    },
+    {
+      cat: "Gravações desaparecidas",
+      critica: false,
+      q: "Inseriu o cartão SD no computador e aparece vazio, mas na câmara consegue ver os vídeos gravados. O que aconteceu?",
+      opts: [
+        "A câmara apagou os ficheiros assim que desligou o botão REC.",
+        "A gravação ficou guardada na Memória Interna de 32 GB (Media Select) em vez do Cartão SD.",
+        "O cartão SD só funciona em computadores Apple.",
+        "O iluminador LED frontal bloqueou o leitor SD do PC."
+      ],
+      ans: 1,
+      exp: "A HXR-MC2500 tem 32 GB de memória interna além da ranhura SD. Verifique sempre o destino no LCD; para copiar dos 32 GB, ligue a câmara ao PC por Mini-USB (USB Connect)."
+    },
+    {
+      cat: "Anel manual e Focus Peaking",
+      critica: false,
+      q: "Está a rodar o anel manual da objetiva Sony G mas o foco não muda. O que deve verificar nos botões laterais?",
+      opts: [
+        "Se o botão MANUAL está ativo e se o anel está atribuído a Foco (e ativar PEAKING para ajudar).",
+        "Se a saída BNC Composto está ligada a um televisor.",
+        "Se o Wi-Fi/NFC está emparelhado com um smartphone.",
+        "Se a câmara está em modo SD DV AVI."
+      ],
+      ans: 0,
+      exp: "O anel da objetiva só atua quando o botão lateral MANUAL está ativo e depende da função atribuída (Foco, Exposição, Íris, Obturador ou WB). O botão PEAKING realça as arestas focadas no visor/LCD."
+    },
+    {
+      cat: "Áudio e portas da câmara",
+      critica: false,
+      q: "Que entrada de áudio física existe no corpo da Sony HXR-MC2500 e como ligar microfones XLR profissionais se necessário?",
+      opts: [
+        "Tem 4 portas XLR nativas na traseira junto à bateria.",
+        "Tem entrada mini-jack 3,5 mm estéreo no corpo (sem XLR nativas) e suporta adaptador XLR opcional via Multi Interface (MI) Shoe.",
+        "Não tem nenhuma entrada de microfone nem saída de auscultadores.",
+        "Aceita microfones apenas através da saída HDMI Tipo A."
+      ],
+      ans: 1,
+      exp: "A HXR-MC2500 usa entrada MIC 3,5 mm mini-jack (+ saída auscultadores 3,5 mm) e não tem portas XLR nativas no chassis — para microfones XLR balanceados (+48 V), usa-se um adaptador XLR opcional na sapata MI Shoe."
+    },
+    {
+      cat: "Equilíbrio de brancos (WB SET)",
+      critica: false,
+      q: "Num auditório com luz mista (projetores quentes + janelas), a imagem parece demasiado amarelada ou azulada. Como corrige na hora?",
+      opts: [
+        "Desligando o Optical SteadyShot.",
+        "Usando WHT BAL para escolher a memória manual A/B, apontando a uma folha branca e premindo WB SET.",
+        "Trocando o formato de gravação de 50p PS para LP 5 Mbps.",
+        "Desligando os auscultadores da saída 3,5 mm."
+      ],
+      ans: 1,
+      exp: "Os botões físicos WHT BAL e WB SET permitem calibrar instantaneamente o equilíbrio de brancos manual com uma folha branca sob a luz real da cena."
+    },
+    {
+      cat: "Saída HDMI em direto",
+      critica: false,
+      q: "Ligou a Sony HXR-MC2500 por HDMI a uma mesa de vídeo, mas na transmissão aparecem os ícones de bateria e menus. Como obtém um sinal limpo (clean feed)?",
+      opts: [
+        "Colando fita preta nos cantos do monitor da mesa de vídeo.",
+        "Desativando a exibição de informações na saída HDMI (HDMI Info Display: OFF) no menu.",
+        "Rodando o anel manual da lente até ao mínimo.",
+        "Retirando o cartão SD enquanto transmite."
+      ],
+      ans: 1,
+      exp: "Para ligação a mesas de vídeo (Roland/ATEM) ou placas de captura, desative HDMI Info Display (OFF) no menu de Saída/Visor para enviar apenas vídeo limpo 1080p50."
+    },
+    {
+      cat: "Modos Relay e Simul",
+      critica: false,
+      q: "Vai gravar uma cerimónia irrepetível no auditório e quer cópia de segurança imediata nos 32 GB internos E no cartão SD ao mesmo tempo. Que modo ativa?",
+      opts: [
+        "Modo Simul (gravação simultânea nos dois suportes).",
+        "Modo DV AVI (definição padrão SD).",
+        "Modo Digital Zoom 200×.",
+        "Modo USB Connect."
+      ],
+      ans: 0,
+      exp: "O modo Simul grava simultaneamente nos 32 GB internos e no cartão SD (redundância imediata). O modo Relay grava continuamente, mudando para o segundo suporte quando o primeiro enche."
+    },
+    {
+      cat: "LED CHG a piscar laranja",
+      critica: false,
+      q: "Ao colocar uma bateria NP-F no carregador, o LED CHG fica a PISCAR a laranja em vez de fixo. O que significa e o que faz?",
+      opts: [
+        "Significa carregamento ultrarrápido concluído em 2 minutos.",
+        "Erro de bateria, temperatura fora do normal ou mau contacto — retirar, deixar arrefecer e limpar contactos secos.",
+        "Significa que a memória interna de 32 GB está cheia.",
+        "Significa que o Wi-Fi da câmara está ligado."
+      ],
+      ans: 1,
+      exp: "LED CHG laranja fixo indica carga normal; laranja a piscar alerta para temperatura inadequada, contactos sujos ou anomalia na bateria NP-F. Se persistir após arrefecer/limpar, avise a equipa CTE."
+    },
+    {
+      cat: "Zoom e estabilização",
+      critica: false,
+      q: "Ao filmar ao ombro, que zoom mantém a máxima qualidade ótica da Sony G Lens e que função ajuda a estabilizar a imagem?",
+      opts: [
+        "Zoom digital 200× com SteadyShot desligado.",
+        "Zoom ótico 12× (até 24× Clear Image Zoom) com Optical SteadyShot ativo e apoio firme no ombro.",
+        "Usar apenas a câmara esticada com um braço à frente da cara.",
+        "Desligar o visor OLED e filmar de olhos fechados."
+      ],
+      ans: 1,
+      exp: "A Sony G Lens 26,8 mm oferece zoom ótico real de 12× (e 24× Clear Image Zoom com ótima nitidez). Combinada com o apoio traseiro bem encostado no ombro e Optical SteadyShot, garante planos firmes."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var attempt = [];
+  var idx = 0, score = 0, answered = false;
+  var failedCriticals = [];
+  var certDateStr = "";
+
+  var qCounter = document.getElementById("qCounter");
+  var scoreLive = document.getElementById("scoreLive");
+  var barFill = document.getElementById("barFill");
+  var qCat = document.getElementById("qCat");
+  var qText = document.getElementById("qText");
+  var optionsBox = document.getElementById("optionsBox");
+  var feedbackBox = document.getElementById("feedbackBox");
+  var nextBtn = document.getElementById("nextBtn");
+  var quizCard = document.getElementById("quizCard");
+  var progressCard = document.getElementById("progressCard");
+  var resultCard = document.getElementById("resultCard");
+  var sName = document.getElementById("studentName");
+  var sClass = document.getElementById("studentClass");
+  var errName = document.getElementById("errName");
+  var errClass = document.getElementById("errClass");
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildAttempt() {
+    var crit = QUESTIONS.filter(function(q) { return q.critica; });
+    var rest = shuffle(QUESTIONS.filter(function(q) { return !q.critica; })).slice(0, 3);
+    var selected = shuffle(crit.concat(rest));
+
+    return selected.map(function(q) {
+      var indexed = q.opts.map(function(text, i) {
+        return { text: text, isCorrect: i === q.ans };
+      });
+      var shuffledOpts = shuffle(indexed);
+      var newAns = 0;
+      for (var k = 0; k < shuffledOpts.length; k++) {
+        if (shuffledOpts[k].isCorrect) { newAns = k; break; }
+      }
+      return {
+        cat: q.cat,
+        critica: q.critica,
+        q: q.q,
+        opts: shuffledOpts.map(function(o) { return o.text; }),
+        ans: newAns,
+        exp: q.exp
+      };
+    });
+  }
+
+  function makeVerifyCode(name, turma, dateStr) {
+    var raw = (name + "|" + turma + "|" + dateStr + "|MC2500-INV231").toUpperCase().replace(/\s+/g, " ").trim();
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var code = ((h >>> 0).toString(36)).toUpperCase();
+    while (code.length < 6) code = "0" + code;
+    return code.slice(-6);
+  }
+
+  function updateCertificatePreview() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    document.getElementById("certNamePreview").textContent = n || "Preencha o seu nome";
+    document.getElementById("certClassPreview").textContent = c || "—";
+    document.getElementById("certCodePreview").textContent = (n && c) ? makeVerifyCode(n, c, certDateStr) : "------";
+    if (n) { sName.classList.remove("invalid"); sName.removeAttribute("aria-invalid"); errName.classList.remove("show"); }
+    if (c) { sClass.classList.remove("invalid"); sClass.removeAttribute("aria-invalid"); errClass.classList.remove("show"); }
+  }
+
+  function renderQuestion() {
+    answered = false;
+    var item = attempt[idx];
+    qCounter.textContent = "Pergunta " + (idx + 1) + " de " + attempt.length;
+    scoreLive.textContent = "Pontuação: " + score;
+    barFill.style.width = ((idx / attempt.length) * 100) + "%";
+    qCat.textContent = item.cat;
+    qText.textContent = item.q;
+    feedbackBox.style.display = "none";
+    feedbackBox.className = "feedback";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (idx === attempt.length - 1) ? "Ver resultado final →" : "Próxima pergunta →";
+
+    optionsBox.innerHTML = "";
+    item.opts.forEach(function(txt, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      var letterSpan = document.createElement("span");
+      letterSpan.className = "opt-letter";
+      letterSpan.textContent = LETTERS[i];
+      var textSpan = document.createElement("span");
+      textSpan.textContent = txt;
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", function() { selectOption(i); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function selectOption(choice) {
+    if (answered) return;
+    answered = true;
+    var item = attempt[idx];
+    var btns = Array.prototype.slice.call(optionsBox.querySelectorAll(".opt-btn"));
+    btns.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add("correct");
+      else if (i === choice) b.classList.add("wrong");
+    });
+
+    if (choice === item.ans) {
+      score++;
+      scoreLive.textContent = "Pontuação: " + score;
+      feedbackBox.className = "feedback ok";
+      feedbackBox.innerHTML = "<strong>Correto!</strong> " + item.exp;
+    } else {
+      if (item.critica) {
+        failedCriticals.push(item);
+      }
+      feedbackBox.className = "feedback err";
+      feedbackBox.innerHTML = "<strong>Atenção:</strong> " + item.exp;
+    }
+    feedbackBox.style.display = "block";
+    nextBtn.disabled = false;
+  }
+
+  function showResults() {
+    barFill.style.width = "100%";
+    quizCard.style.display = "none";
+    progressCard.style.display = "none";
+    resultCard.style.display = "block";
+
+    var pct = Math.round((score / attempt.length) * 100);
+    var passed = (failedCriticals.length === 0) && (score >= 7);
+    var resScore = document.getElementById("resScore");
+    var resMsg = document.getElementById("resMsg");
+    var critAlert = document.getElementById("critAlert");
+    var critList = document.getElementById("critList");
+
+    resScore.textContent = score + " / " + attempt.length + " (" + pct + "%)";
+    resScore.className = "score-big " + (passed ? "pass" : "fail");
+    critAlert.style.display = "none";
+    critList.innerHTML = "";
+
+    if (passed) {
+      certDateStr = new Date().toLocaleDateString("pt-PT");
+      document.getElementById("certDate").textContent = certDateStr;
+      resMsg.textContent = "Excelente! Acertou todas as regras críticas de segurança e alcançou a pontuação mínima (7/8). Preencha o seu nome e turma abaixo para emitir o cartão de habilitação.";
+      document.getElementById("passControls").style.display = "block";
+      document.getElementById("failControls").style.display = "none";
+      document.getElementById("certificateBox").style.display = "block";
+      document.getElementById("certScorePreview").textContent = "Aprovado com " + score + "/" + attempt.length + " (" + pct + "%) · 5/5 regras críticas";
+      updateCertificatePreview();
+    } else {
+      document.getElementById("passControls").style.display = "none";
+      document.getElementById("failControls").style.display = "block";
+      document.getElementById("certificateBox").style.display = "none";
+
+      if (failedCriticals.length > 0) {
+        var firstCat = failedCriticals[0].cat;
+        resMsg.textContent = "Não aprovado: reveja a regra crítica «" + firstCat + "»" + (failedCriticals.length > 1 ? " e as restantes regras abaixo" : "") + " antes de operar a câmara Sony HXR-MC2500.";
+        failedCriticals.forEach(function(item) {
+          var li = document.createElement("li");
+          li.innerHTML = "<strong>" + item.cat + ":</strong> " + item.exp;
+          critList.appendChild(li);
+        });
+        critAlert.style.display = "block";
+      } else {
+        resMsg.textContent = "Acertou todas as regras críticas, mas precisa de pelo menos 7 em 8 respostas certas para aprovação. Reveja o Guia de Início Rápido e tente de novo.";
+      }
+    }
+  }
+
+  function restart() {
+    attempt = buildAttempt();
+    idx = 0;
+    score = 0;
+    failedCriticals = [];
+    resultCard.style.display = "none";
+    quizCard.style.display = "block";
+    progressCard.style.display = "block";
+    renderQuestion();
+  }
+
+  nextBtn.addEventListener("click", function() {
+    if (idx < attempt.length - 1) { idx++; renderQuestion(); }
+    else showResults();
+  });
+
+  document.getElementById("retryBtnPass").addEventListener("click", restart);
+  document.getElementById("retryBtnFail").addEventListener("click", restart);
+
+  document.getElementById("printCertBtn").addEventListener("click", function() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    var ok = true;
+    if (!n) {
+      sName.classList.add("invalid");
+      sName.setAttribute("aria-invalid", "true");
+      errName.classList.add("show");
+      ok = false;
+    }
+    if (!c) {
+      sClass.classList.add("invalid");
+      sClass.setAttribute("aria-invalid", "true");
+      errClass.classList.add("show");
+      ok = false;
+    }
+    if (!ok) {
+      if (!n) sName.focus();
+      else sClass.focus();
+      return;
+    }
+    updateCertificatePreview();
+    window.print();
+  });
+
+  sName.addEventListener("input", updateCertificatePreview);
+  sClass.addEventListener("input", updateCertificatePreview);
+
+  restart();
+})();
+</script>
+</body>
+</html>

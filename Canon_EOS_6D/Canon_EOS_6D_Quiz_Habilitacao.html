@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Operador da Canon EOS 6D — Quiz de Habilitação (CTE)</title>
+<meta name="description" content="Verificação rápida de 8 perguntas sobre troca segura de objetivas EF, Access LED, correia, triângulo de exposição M/Av/Tv, focagem AF/MF e cartão SD da Canon EOS 6D (INV-153), com cartão imprimível e código de verificação.">
+<meta property="og:title" content="Carta de Operador — Canon EOS 6D (CTE Informático)">
+<meta property="og:description" content="Quiz interativo de 8 perguntas sobre a DSLR Full-Frame Canon EOS 6D + EF 24-105mm IS STM (INV-153 · Estúdio 4C).">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Cpath d='M10 23 h11 l4-7 h14 l4 7 h11 a4 4 0 0 1 4 4 v20 a4 4 0 0 1-4 4 H10 a4 4 0 0 1-4-4 V27 a4 4 0 0 1 4-4 z' fill='%231F2A36' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='36' r='11' fill='rgba(18,135,111,0.45)' stroke='%234CE0F5' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='36' r='5' fill='%2310322B' stroke='%23CCCC65' stroke-width='1.5'/%3E%3Ccircle cx='49' cy='28' r='2' fill='%23EF4444'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 26px 24px 24px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.crumb {
+  font-size: 0.88rem;
+  color: #C7D6E5;
+  margin-bottom: 6px;
+}
+.crumb a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.crumb a:hover { text-decoration: underline; }
+.hero h1 { margin: 0; font-size: clamp(1.45rem, 3.4vw, 2.05rem); }
+.hero p { margin: 6px 0 0; color: #D4E1EE; font-size: 0.96rem; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.nav-btn {
+  text-decoration: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nav-btn:hover { background: var(--acc-btn); border-color: var(--acc-btn); }
+
+main {
+  max-width: 880px;
+  width: 100%;
+  margin: 24px auto 40px;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.progress-card, .q-card, .result-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(31, 42, 54, 0.06);
+  margin-bottom: 18px;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+.bar-bg {
+  height: 10px;
+  background: var(--light);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--acc));
+  transition: width 0.25s ease;
+}
+
+.q-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.q-title {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt-btn {
+  text-align: left;
+  font: inherit;
+  font-size: 0.96rem;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--light);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.15s ease;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--acc-btn);
+  background: var(--acc-soft);
+}
+.opt-btn:disabled { cursor: default; }
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.opt-btn.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #124C2A;
+}
+.opt-btn.correct .opt-letter { background: var(--green-text); color: #fff; border-color: var(--green-text); }
+.opt-btn.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: #6B2119;
+}
+.opt-btn.wrong .opt-letter { background: var(--red-text); color: #fff; border-color: var(--red-text); }
+
+.feedback {
+  display: none;
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  border: 1px solid;
+}
+.feedback.ok { background: var(--green-soft); border-color: #A9DFBF; color: #124C2A; }
+.feedback.err { background: var(--red-soft); border-color: #F5B7B1; color: #6B2119; }
+
+.q-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary {
+  background: var(--acc-btn);
+  border-color: var(--acc-btn);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+.btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.result-card { display: none; text-align: center; }
+.score-big {
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin: 8px 0 4px;
+}
+.score-big.pass { color: var(--green-text); }
+.score-big.fail { color: var(--red-text); }
+
+.crit-alert {
+  display: none;
+  max-width: 640px;
+  margin: 16px auto;
+  text-align: left;
+  background: var(--red-soft);
+  border: 1.5px solid #E5B4AE;
+  border-left: 5px solid var(--red);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #5D1B14;
+  font-size: 0.92rem;
+}
+.crit-alert h3 { margin: 0 0 8px; font-size: 1rem; color: var(--red-text); }
+.crit-alert ul { margin: 0; padding-left: 20px; }
+.crit-alert li { margin-bottom: 8px; }
+.crit-alert li:last-child { margin-bottom: 0; }
+
+.cert-form {
+  max-width: 520px;
+  margin: 18px auto 14px;
+  display: grid;
+  grid-template-columns: 1fr 165px;
+  gap: 12px;
+  text-align: left;
+}
+.cert-form label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dark);
+  display: block;
+  margin-bottom: 4px;
+}
+.cert-form .req { color: var(--red-text); }
+.cert-form input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+.cert-form input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.cert-form input.invalid { border-color: var(--red); background: #FFF8F7; }
+.field-err {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--red-text);
+  margin-top: 4px;
+}
+.field-err.show { display: block; }
+
+.certificate {
+  display: none;
+  margin: 22px auto 10px;
+  max-width: 660px;
+  border: 3px double var(--dark);
+  border-radius: 12px;
+  padding: 24px 28px;
+  background: linear-gradient(180deg, #fff 0%, #F7FAFC 100%);
+  text-align: center;
+  position: relative;
+}
+.certificate::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--dark), var(--acc), var(--teal));
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.cert-tag { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-text); }
+.certificate h2 { margin: 6px 0 4px; font-size: 1.5rem; color: var(--dark); }
+.cert-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--acc-text);
+  margin: 12px 0 4px;
+  border-bottom: 2px solid var(--line);
+  display: inline-block;
+  padding: 0 24px 4px;
+}
+.cert-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+.cert-code-box code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--dark);
+}
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--grey);
+}
+
+footer {
+  text-align: center;
+  padding: 20px 24px 96px;
+  font-size: 0.86rem;
+  color: var(--grey);
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media print {
+  header.hero, .progress-card, .q-card, .no-print, footer, .fab-help { display: none !important; }
+  body { background: #fff; padding: 0; }
+  main { margin: 0; max-width: none; padding: 0; }
+  .result-card { display: block !important; border: none; box-shadow: none; padding: 0; }
+  .certificate { display: block !important; max-width: none; }
+}
+@media (max-width: 600px) {
+  .cert-form { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumb" aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Canon EOS 6D</a> &rsaquo; Carta de Operador</nav>
+      <h1>Carta de Operador — Canon EOS 6D</h1>
+      <p>Valide em 2 minutos a troca segura de objetivas EF, cuidados com o cartão SD, correia, exposição e focagem (<code>INV-153</code>).</p>
+    </div>
+    <a class="nav-btn" href="index.html">&larr; Voltar à EOS 6D</a>
+  </div>
+</header>
+
+<main>
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span id="qCounter">Pergunta 1 de 8</span>
+      <span id="scoreLive">Pontuação: 0</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <section class="q-card" id="quizCard">
+    <span class="q-badge" id="qCat">Troca Segura de Objetivas</span>
+    <h2 class="q-title" id="qText"></h2>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+    <div class="q-actions">
+      <button class="btn btn-primary" type="button" id="nextBtn" disabled>Próxima pergunta &rarr;</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="no-print">
+      <h2 id="resTitle" style="margin:0;color:var(--dark)">Resultado Final</h2>
+      <div class="score-big" id="resScore">0 / 8</div>
+      <p id="resMsg" style="color:var(--grey);max-width:580px;margin:0 auto 14px"></p>
+
+      <div class="crit-alert" id="critAlert">
+        <h3>Não aprovado — regras de segurança críticas a rever:</h3>
+        <ul id="critList"></ul>
+      </div>
+
+      <div id="passControls" style="display:none">
+        <div class="cert-form">
+          <div>
+            <label for="studentName">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentName" required placeholder="Ex.: Ana Silva" autocomplete="name">
+            <div class="field-err" id="errName">Indique o nome antes de imprimir o cartão.</div>
+          </div>
+          <div>
+            <label for="studentClass">Turma / Grupo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentClass" required placeholder="Ex.: 11.º Multimédia">
+            <div class="field-err" id="errClass">Indique a turma ou grupo.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-primary" type="button" id="printCertBtn">Imprimir Cartão de Habilitação</button>
+          <button class="btn" type="button" id="retryBtnPass">Repetir quiz</button>
+        </div>
+      </div>
+
+      <div id="failControls" style="display:none;margin-top:14px">
+        <a class="btn" href="Canon_EOS_6D_Infografico_Inicio_Rapido.html" style="margin-right:8px">Rever Guia de Início Rápido</a>
+        <button class="btn btn-primary" type="button" id="retryBtnFail">Tentar de novo</button>
+      </div>
+    </div>
+
+    <div class="certificate" id="certificateBox">
+      <div class="cert-tag">CTE Informático · Equipamento INV-153 (Estúdio 4C)</div>
+      <h2>Cartão de Habilitação — Canon EOS 6D</h2>
+      <p style="margin:6px 0;color:var(--grey);font-size:0.92rem">Certifica-se que o utilizador abaixo concluiu com aproveitamento a verificação de operação segura da DSLR Full-Frame Canon EOS 6D + EF 24-105mm IS STM.</p>
+      <div class="cert-name" id="certNamePreview">Preencha o seu nome</div>
+      <div style="font-size:0.92rem;color:var(--dark);margin-top:4px">Turma / Grupo: <strong id="certClassPreview">—</strong></div>
+      <div style="margin-top:10px;font-size:0.9rem;color:var(--green-text);font-weight:700" id="certScorePreview">Aprovado com 8/8 (100%) · 5/5 regras críticas</div>
+      <div class="cert-code-box">Código de verificação: <code id="certCodePreview">------</code></div>
+      <div class="cert-meta">
+        <span>Data: <strong id="certDate"></strong></span>
+        <span>Visto do Professor: _______________________</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>CTE Informático</strong> · Carta de Operador Canon EOS 6D (<code>INV-153</code>) · Aprovação: <strong>5/5 regras críticas</strong> e mínimo <strong>7 em 8</strong>.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var QUESTIONS = [
+    {
+      cat: "Troca segura de objetivas EF",
+      critica: true,
+      q: "Qual é o procedimento obrigatório ao trocar uma objetiva na Canon EOS 6D Full-Frame?",
+      opts: [
+        "Manter a câmara ligada, apontar para cima e encaixar qualquer objetiva Canon EF-S.",
+        "Desligar a câmara (OFF), bocal para baixo, tampas imediatas, zero dedos no espelho/sensor e usar só objetivas EF (ponto vermelho).",
+        "Soprar com a boca para dentro da câmara antes de rodar a lente com força.",
+        "Deixar a câmara aberta sobre a mesa enquanto procura outra objetiva no armário."
+      ],
+      ans: 1,
+      exp: "Troque objetivas sempre em OFF, com o bocal voltado para baixo, tampas colocadas na hora, sem nunca tocar no espelho/sensor e usando exclusivamente objetivas Canon EF (ponto vermelho — nunca EF-S!)."
+    },
+    {
+      cat: "Access LED vermelho (SD)",
+      critica: true,
+      q: "O Access LED vermelho traseiro está a piscar depois de gravar uma rajada ou vídeo. O que deve fazer?",
+      opts: [
+        "Abrir logo a tampa do cartão SD para poupar tempo.",
+        "Retirar a bateria LP-E6 para forçar o fecho imediato.",
+        "Aguardar que o LED vermelho se apague totalmente antes de desligar ou abrir a tampa do SD.",
+        "Premir o botão de libertação da objetiva para acelerar a gravação."
+      ],
+      ans: 2,
+      exp: "Enquanto o Access LED vermelho pisca, a EOS 6D está a gravar no cartão SD. Abrir a tampa ou cortar a energia nesse momento corrompe os ficheiros e o sistema do cartão."
+    },
+    {
+      cat: "Correia e manuseamento",
+      critica: true,
+      q: "Como deve segurar e transportar a Canon EOS 6D + EF 24-105mm (~1,28 kg) durante a aula?",
+      opts: [
+        "Passar sempre a correia ao pescoço/ombro e apoiar o corpo e a objetiva com ambas as mãos.",
+        "Segurar apenas pela ponta frontal da objetiva com uma só mão.",
+        "Retirar a correia de pescoço para a câmara ficar mais leve.",
+        "Transportá-la ligada e sem tampa frontal dentro da mochila."
+      ],
+      ans: 0,
+      exp: "O conjunto pesa ~1,28 kg e é equipamento de precisão: use sempre a correia ao pescoço/ombro e apoie a objetiva com a mão esquerda enquanto segura a empunhadura com a direita."
+    },
+    {
+      cat: "Formatação segura do SD",
+      critica: true,
+      q: "Precisa de limpar o cartão SD antes de uma nova sessão no Estúdio 4C. Qual é a sequência segura?",
+      opts: [
+        "Formatar imediatamente no Windows em NTFS antes de verificar se há fotos de outra turma.",
+        "Copiar primeiro todos os ficheiros para o PC, confirmar que abrem e formatar o SD no menu da própria Canon EOS 6D.",
+        "Apagar os ficheiros um a um no explorador do PC sem nunca formatar na câmara.",
+        "Deslizar a patilha lateral LOCK para baixo para limpar o cartão."
+      ],
+      ans: 1,
+      exp: "Copie e valide sempre os ficheiros no PC primeiro; depois formate em Menu (Chave Inglesa 1) → Formatar cartão na própria EOS 6D, evitando erros Err 02 e paragens em vídeo."
+    },
+    {
+      cat: "Limpeza da ótica e sensor",
+      critica: true,
+      q: "Notou dedadas na lente frontal Ø 77 mm e suspeita de uma partícula no interior. Como deve proceder?",
+      opts: [
+        "Esfregar a lente com a manga da camisola ou papel de cozinha com álcool.",
+        "Usar soprador de ar + pano de microfibra próprio para ótica na lente; nunca tocar no espelho nem no sensor (avisar o CTE se houver pó interno).",
+        "Usar um cotonete normal com água da torneira diretamente sobre o sensor.",
+        "Raspar a mancha da lente suavemente com a tampa plástica."
+      ],
+      ans: 1,
+      exp: "A lente frontal limpa-se apenas com soprador de ar e microfibra própria para ótica. Nunca toque no espelho nem no sensor Full-Frame — para pó no sensor, use o menu de autolimpeza ou chame o CTE."
+    },
+    {
+      cat: "Ausência de flash interno",
+      critica: false,
+      q: "Está a fotografar numa sala pouco iluminada e não encontra nenhum botão para abrir o flash da EOS 6D. Porquê?",
+      opts: [
+        "O botão do flash está avariado e precisa de ser forçado com a unha.",
+        "A Canon EOS 6D Full-Frame não possui flash incorporado — use luz de estúdio, Speedlite na sapata quente ou ajuste ISO/abertura.",
+        "O flash só abre quando o seletor está no modo M.",
+        "O flash só funciona se o GPS interno estiver ligado."
+      ],
+      ans: 1,
+      exp: "A Canon EOS 6D não tem flash incorporado (pop-up). Use a iluminação contínua do Estúdio 4C, um flash externo na sapata quente superior ou suba o ISO e abra o diafragma."
+    },
+    {
+      cat: "Modo Av (Abertura)",
+      critica: false,
+      q: "Quer fotografar um retrato no Estúdio 4C com o fundo bem desfocado controlando o diafragma (f/). Que modo deve escolher?",
+      opts: [
+        "Modo Av (Prioridade à Abertura) com um número f/ baixo (ex.: f/3.5–f/5.6) e zoom em 85–105 mm.",
+        "Modo Tv (Prioridade à Velocidade) fixado em 30 segundos.",
+        "Modo Bulb (B) sem tripé.",
+        "Modo A+ com a tampa frontal semi-colocada."
+      ],
+      ans: 0,
+      exp: "No modo Av escolhe o valor f/ (profundidade de campo) e a EOS 6D calcula automaticamente a velocidade correta. Abertura mais aberta + distância focal mais longa = fundo mais desfocado!"
+    },
+    {
+      cat: "Modo Tv (Velocidade)",
+      critica: false,
+      q: "Precisa de congelar perfeitamente um colega a saltar no pátio da escola. Que definição é mais adequada?",
+      opts: [
+        "Modo Tv com velocidade rápida (ex.: 1/1000 s) e focagem AI SERVO.",
+        "Modo Av em f/22 com velocidade de 1/15 s.",
+        "Modo Vídeo 1080p em focagem manual sem disparar.",
+        "Desligar a objetiva e usar temporizador de 10 segundos."
+      ],
+      ans: 0,
+      exp: "O modo Tv (Prioridade à Velocidade) permite fixar tempos rápidos (1/500 s a 1/1000 s) para congelar o movimento sem arrasto, acompanhado de AI SERVO para sujeitos em movimento."
+    },
+    {
+      cat: "Triângulo de Exposição (ISO)",
+      critica: false,
+      q: "Ao aumentar o ISO de 100 para 6400 num interior pouco iluminado, qual é o efeito principal na fotografia?",
+      opts: [
+        "A foto fica mais escura e o fundo fica mais desfocado.",
+        "A imagem ganha mais brilho/sensibilidade, mas aumenta ligeiramente o ruído digital (grão).",
+        "O zoom da objetiva passa automaticamente de 24 mm para 105 mm.",
+        "A câmara ativa automaticamente um flash interno oculto."
+      ],
+      ans: 1,
+      exp: "Aumentar o ISO amplifica a luz captada pelo sensor (permitindo velocidades mais rápidas no escuro), mas valores muito altos introduzem mais ruído digital."
+    },
+    {
+      cat: "Focagem AF/MF",
+      critica: false,
+      q: "A Canon EOS 6D não foca automaticamente quando prime o obturador até meio. O que deve verificar primeiro na objetiva 24-105mm?",
+      opts: [
+        "Se a patilha LOCK do cartão SD está fechada.",
+        "Se o interruptor físico lateral AF/MF da objetiva foi deixado em MF (e se está a mais de 0,4 m do sujeito).",
+        "Se o Wi-Fi está ligado ao telemóvel.",
+        "Se o carregador LC-E6E está ligado à tomada."
+      ],
+      ans: 1,
+      exp: "A causa mais comum em aula é o interruptor lateral da EF 24-105mm estar em MF (focagem manual) ou o sujeito estar mais perto do que a distância mínima de focagem (0,4 m)."
+    },
+    {
+      cat: "Estabilizador IS",
+      critica: false,
+      q: "Quando deve manter o interruptor STABILIZER da EF 24-105mm em ON e quando deve mudá-lo para OFF?",
+      opts: [
+        "Manter sempre em OFF à mão livre e em ON sobre tripé.",
+        "Manter em ON ao fotografar/filmar à mão livre (~4 stops) e mudar para OFF quando a câmara está fixa num tripé estável.",
+        "Deixar o interruptor exatamente a meio entre ON e OFF.",
+        "O interruptor STABILIZER só funciona em modo Wi-Fi."
+      ],
+      ans: 1,
+      exp: "À mão livre, STABILIZER ON compensa micro-tremores das mãos; sobre um tripé imóvel (ex.: exposições longas), deve desligá-lo (OFF) para evitar micro-correções falsas do giroscópio."
+    },
+    {
+      cat: "Autonomia LP-E6 e GPS",
+      critica: false,
+      q: "Porque é que a bateria LP-E6 pode descarregar no armário mesmo com a EOS 6D em OFF, e como maximizar a autonomia na aula?",
+      opts: [
+        "Porque o GPS integrado consome bateria mesmo em OFF — deve desativá-lo nos menus e preferir o visor ótico (~1 090 fotos) ao Live View (~220 fotos).",
+        "Porque o visor ótico gasta 5× mais energia do que o ecrã LCD Live View.",
+        "Porque o cartão SD consome toda a bateria durante a noite.",
+        "Porque as objetivas STM têm uma bateria interna que puxa corrente em OFF."
+      ],
+      ans: 0,
+      exp: "Na EOS 6D, o recetor GPS interno mantém-se ativo mesmo com a câmara em OFF! Desative sempre o GPS (e Wi-Fi) nos menus e fotografe pelo visor ótico para ~1 090 disparos por carga."
+    },
+    {
+      cat: "Carregador LC-E6E",
+      critica: false,
+      q: "Ao carregar a bateria LP-E6 no carregador Canon LC-E6E, como sabe que o carregamento chegou a 100%?",
+      opts: [
+        "O LED pisca 1× por segundo a laranja.",
+        "O LED fica verde fixo.",
+        "O LED pisca rapidamente a vermelho.",
+        "O carregador emite um apito sonoro contínuo."
+      ],
+      ans: 1,
+      exp: "No LC-E6E, laranja a piscar indica o progresso (1× = 0–49%, 2× = 50–74%, 3× = 75–99%) e verde fixo significa carga completa a 100%."
+    },
+    {
+      cat: "Vídeo Full HD 1080p",
+      critica: false,
+      q: "A gravação de vídeo Full HD 1080p para sozinha ao fim de 10 segundos. Qual é a solução mais provável?",
+      opts: [
+        "Mudar a compressão de ALL-I para IPB (1920×1080 25fps) e usar um cartão SDXC UHS-I rápido formatado na câmara.",
+        "Ativar o GPS e aumentar o ISO para 25 600.",
+        "Desligar o microfone 3,5 mm e gravar em modo Bulb.",
+        "Substituir a objetiva EF por uma objetiva EF-S."
+      ],
+      ans: 0,
+      exp: "O limite normal de um clipe é 29m59s; se parar em poucos segundos, o cartão SD não acompanha o débito — use compressão IPB e um cartão UHS-I Classe 10/U3 rápido (ex.: INV-132)."
+    },
+    {
+      cat: "Código de erro Err 01",
+      critica: false,
+      q: "O ecrã da Canon EOS 6D mostra «Err 01: Falha na comunicação entre a câmara e a objetiva». O que faz primeiro?",
+      opts: [
+        "Formata imediatamente o cartão SD no computador.",
+        "Desliga a câmara (OFF), verifica o encaixe da objetiva EF (bocal p/ baixo) e limpa suavemente os contactos dourados secos com microfibra.",
+        "Abre a tampa da bateria enquanto o Access LED pisca.",
+        "Força a rotação da objetiva com a câmara ligada."
+      ],
+      ans: 1,
+      exp: "Err 01 indica mau contacto elétrico entre o corpo e a objetiva EF. Desligue a câmara, confirme o encaixe até ao clique e limpe suavemente os contactos secos sem solventes."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var attempt = [];
+  var idx = 0, score = 0, answered = false;
+  var failedCriticals = [];
+  var certDateStr = "";
+
+  var qCounter = document.getElementById("qCounter");
+  var scoreLive = document.getElementById("scoreLive");
+  var barFill = document.getElementById("barFill");
+  var qCat = document.getElementById("qCat");
+  var qText = document.getElementById("qText");
+  var optionsBox = document.getElementById("optionsBox");
+  var feedbackBox = document.getElementById("feedbackBox");
+  var nextBtn = document.getElementById("nextBtn");
+  var quizCard = document.getElementById("quizCard");
+  var progressCard = document.getElementById("progressCard");
+  var resultCard = document.getElementById("resultCard");
+  var sName = document.getElementById("studentName");
+  var sClass = document.getElementById("studentClass");
+  var errName = document.getElementById("errName");
+  var errClass = document.getElementById("errClass");
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildAttempt() {
+    var crit = QUESTIONS.filter(function(q) { return q.critica; });
+    var rest = shuffle(QUESTIONS.filter(function(q) { return !q.critica; })).slice(0, 3);
+    var selected = shuffle(crit.concat(rest));
+
+    return selected.map(function(q) {
+      var indexed = q.opts.map(function(text, i) {
+        return { text: text, isCorrect: i === q.ans };
+      });
+      var shuffledOpts = shuffle(indexed);
+      var newAns = 0;
+      for (var k = 0; k < shuffledOpts.length; k++) {
+        if (shuffledOpts[k].isCorrect) { newAns = k; break; }
+      }
+      return {
+        cat: q.cat,
+        critica: q.critica,
+        q: q.q,
+        opts: shuffledOpts.map(function(o) { return o.text; }),
+        ans: newAns,
+        exp: q.exp
+      };
+    });
+  }
+
+  function makeVerifyCode(name, turma, dateStr) {
+    var raw = (name + "|" + turma + "|" + dateStr + "|CANON6D-INV153").toUpperCase().replace(/\s+/g, " ").trim();
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var code = ((h >>> 0).toString(36)).toUpperCase();
+    while (code.length < 6) code = "0" + code;
+    return code.slice(-6);
+  }
+
+  function updateCertificatePreview() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    document.getElementById("certNamePreview").textContent = n || "Preencha o seu nome";
+    document.getElementById("certClassPreview").textContent = c || "—";
+    document.getElementById("certCodePreview").textContent = (n && c) ? makeVerifyCode(n, c, certDateStr) : "------";
+    if (n) { sName.classList.remove("invalid"); sName.removeAttribute("aria-invalid"); errName.classList.remove("show"); }
+    if (c) { sClass.classList.remove("invalid"); sClass.removeAttribute("aria-invalid"); errClass.classList.remove("show"); }
+  }
+
+  function renderQuestion() {
+    answered = false;
+    var item = attempt[idx];
+    qCounter.textContent = "Pergunta " + (idx + 1) + " de " + attempt.length;
+    scoreLive.textContent = "Pontuação: " + score;
+    barFill.style.width = ((idx / attempt.length) * 100) + "%";
+    qCat.textContent = item.cat;
+    qText.textContent = item.q;
+    feedbackBox.style.display = "none";
+    feedbackBox.className = "feedback";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (idx === attempt.length - 1) ? "Ver resultado final →" : "Próxima pergunta →";
+
+    optionsBox.innerHTML = "";
+    item.opts.forEach(function(txt, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      var letterSpan = document.createElement("span");
+      letterSpan.className = "opt-letter";
+      letterSpan.textContent = LETTERS[i];
+      var textSpan = document.createElement("span");
+      textSpan.textContent = txt;
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", function() { selectOption(i); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function selectOption(choice) {
+    if (answered) return;
+    answered = true;
+    var item = attempt[idx];
+    var btns = Array.prototype.slice.call(optionsBox.querySelectorAll(".opt-btn"));
+    btns.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add("correct");
+      else if (i === choice) b.classList.add("wrong");
+    });
+
+    if (choice === item.ans) {
+      score++;
+      scoreLive.textContent = "Pontuação: " + score;
+      feedbackBox.className = "feedback ok";
+      feedbackBox.innerHTML = "<strong>Correto!</strong> " + item.exp;
+    } else {
+      if (item.critica) {
+        failedCriticals.push(item);
+      }
+      feedbackBox.className = "feedback err";
+      feedbackBox.innerHTML = "<strong>Atenção:</strong> " + item.exp;
+    }
+    feedbackBox.style.display = "block";
+    nextBtn.disabled = false;
+  }
+
+  function showResults() {
+    barFill.style.width = "100%";
+    quizCard.style.display = "none";
+    progressCard.style.display = "none";
+    resultCard.style.display = "block";
+
+    var pct = Math.round((score / attempt.length) * 100);
+    var passed = (failedCriticals.length === 0) && (score >= 7);
+    var resScore = document.getElementById("resScore");
+    var resMsg = document.getElementById("resMsg");
+    var critAlert = document.getElementById("critAlert");
+    var critList = document.getElementById("critList");
+
+    resScore.textContent = score + " / " + attempt.length + " (" + pct + "%)";
+    resScore.className = "score-big " + (passed ? "pass" : "fail");
+    critAlert.style.display = "none";
+    critList.innerHTML = "";
+
+    if (passed) {
+      certDateStr = new Date().toLocaleDateString("pt-PT");
+      document.getElementById("certDate").textContent = certDateStr;
+      resMsg.textContent = "Excelente! Acertou todas as regras críticas de segurança e alcançou a pontuação mínima (7/8). Preencha o seu nome e turma abaixo para emitir o cartão de habilitação.";
+      document.getElementById("passControls").style.display = "block";
+      document.getElementById("failControls").style.display = "none";
+      document.getElementById("certificateBox").style.display = "block";
+      document.getElementById("certScorePreview").textContent = "Aprovado com " + score + "/" + attempt.length + " (" + pct + "%) · 5/5 regras críticas";
+      updateCertificatePreview();
+    } else {
+      document.getElementById("passControls").style.display = "none";
+      document.getElementById("failControls").style.display = "block";
+      document.getElementById("certificateBox").style.display = "none";
+
+      if (failedCriticals.length > 0) {
+        var firstCat = failedCriticals[0].cat;
+        resMsg.textContent = "Não aprovado: reveja a regra crítica «" + firstCat + "»" + (failedCriticals.length > 1 ? " e as restantes regras abaixo" : "") + " antes de utilizar a Canon EOS 6D.";
+        failedCriticals.forEach(function(item) {
+          var li = document.createElement("li");
+          li.innerHTML = "<strong>" + item.cat + ":</strong> " + item.exp;
+          critList.appendChild(li);
+        });
+        critAlert.style.display = "block";
+      } else {
+        resMsg.textContent = "Acertou todas as regras críticas, mas precisa de pelo menos 7 em 8 respostas certas para aprovação. Reveja o Guia de Início Rápido e tente de novo.";
+      }
+    }
+  }
+
+  function restart() {
+    attempt = buildAttempt();
+    idx = 0;
+    score = 0;
+    failedCriticals = [];
+    resultCard.style.display = "none";
+    quizCard.style.display = "block";
+    progressCard.style.display = "block";
+    renderQuestion();
+  }
+
+  nextBtn.addEventListener("click", function() {
+    if (idx < attempt.length - 1) { idx++; renderQuestion(); }
+    else showResults();
+  });
+
+  document.getElementById("retryBtnPass").addEventListener("click", restart);
+  document.getElementById("retryBtnFail").addEventListener("click", restart);
+
+  document.getElementById("printCertBtn").addEventListener("click", function() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    var ok = true;
+    if (!n) {
+      sName.classList.add("invalid");
+      sName.setAttribute("aria-invalid", "true");
+      errName.classList.add("show");
+      ok = false;
+    }
+    if (!c) {
+      sClass.classList.add("invalid");
+      sClass.setAttribute("aria-invalid", "true");
+      errClass.classList.add("show");
+      ok = false;
+    }
+    if (!ok) {
+      if (!n) sName.focus();
+      else sClass.focus();
+      return;
+    }
+    updateCertificatePreview();
+    window.print();
+  });
+
+  sName.addEventListener("input", updateCertificatePreview);
+  sClass.addEventListener("input", updateCertificatePreview);
+
+  restart();
+})();
+</script>
+</body>
+</html>

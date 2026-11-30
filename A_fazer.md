@@ -14,7 +14,7 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 - [ ] **Formulário de requisição** (`CTE_CONFIG.urlRequisicao`): colar URL do formulário (ativa automaticamente o botão «Requisitar» no Passo 4 dos equipamentos; se algum equipamento tiver formulário próprio, usar `CTE_CONFIG.equipamentos.<chave>`).
 - [ ] **Formulário de devolução** (`CTE_CONFIG.urlRegistoDevolucao`): colar URL (ativa «Registar devolução» quando os 6 itens da checklist estiverem marcados).
 - [ ] **Ligar a Carta de Habilitação à requisição:** incluir no formulário de requisição um campo para o código de verificação de 6 caracteres gerado pelo quiz.
-- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `einstar`, `tuxedo`, `cricut`, `activpanel` e `optika`.
+- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `einstar`, `tuxedo`, `cricut`, `activpanel`, `optika`, `wacom`, `canon6d`, `g7x3`, `ax43a` e `mc2500`.
 - [ ] **Testar NotebookLM com conta Google de aluno:** confirmar se as contas escolares de alunos conseguem abrir os 5 cadernos já ativos sem bloqueio do Google Workspace.
 
 ---
@@ -52,6 +52,15 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 
 ### Microscópio Digital Optika B-190TB/B-290TB (`INV-065` · Ref. LED `ST.FT24_1`)
 - [ ] **Modelo físico exato na etiqueta do Estúdio 4C (`B-190TB` vs. `B-290TB`):** confirmar qual dos dois modelos foi efetivamente entregue, registar versão do tablet Windows / software pré-instalado (*Optika PROView* vs. *Vision Lite*) e verificar se o kit inclui lâmina micrométrica de calibração, óleo de imersão e adaptador HDMI (`Microscopio_Optika_B290TB/index.html`, `Optika_B290TB_Manual_Utilizador.html` e `Optika_B290TB_Manual_Tecnico.html`).
+
+### Mesa Digitalizadora Wacom Intuos Pro S (`INV-042`)
+- [ ] **Confirmação dos 5 kits no Estúdio SC - LMAS (`PTH-460`):** confirmar a etiqueta `PTH-460` nas 5 unidades (o link antigo no Excel apontava para o modelo Medium `PTH-660`), numerar externamente os 5 kits (`WACOM-1` a `WACOM-5`) e confirmar se o driver *Wacom Center* já está pré-instalado nos computadores do Estúdio SC - LMAS (`Wacom_Intuos_Pro_S/index.html` e `Wacom_Intuos_Pro_S_Manual_Tecnico.html`).
+
+### Câmaras Fotográficas e de Vídeo Canon & Sony (`INV-153`, `INV-052`, `INV-053`, `INV-231`)
+- [ ] **Canon EOS 6D (`INV-153`):** confirmar qual dos armários brancos com tabuleiros do Estúdio 4C guarda o kit (entrada vs. janela) e a capacidade do cartão SD incluído (`Canon_EOS_6D/index.html` e `Canon_EOS_6D_Manual_Tecnico.html`).
+- [ ] **Canon PowerShot G7 X Mark III (`INV-052` · LED 2):** confirmar a localização/armário exato das 2 unidades no CTE e os cartões SD U3 / carregadores incluídos (`Canon_G7X_Mark_III/index.html` e `Canon_G7X_Mark_III_Manual_Tecnico.html`).
+- [ ] **Sony 4K Handycam FDR-AX43A (`INV-053` · LED 2):** confirmar o cartão SDXC U3/V30 atribuído na gaveta `D1.4C-MF-G03` do Estúdio 4C e a presença de bateria extra `NP-FV70A` / cabo Micro-HDMI (`Sony_FDR_AX43A/index.html` e `Sony_FDR_AX43A_Manual_Tecnico.html`).
+- [ ] **Sony HXR-MC2500 (`INV-231`):** confirmar modelos exatos dos 2 tripés, das baterias série L (`NP-F570` / `NP-F970`) e estado da espuma do microfone superior na caixa debaixo da mesa do monitor curvo OMEN no Estúdio 4C (`Sony_HXR_MC2500/index.html` e `Sony_HXR_MC2500_Manual_Tecnico.html`).
 
 ---
 

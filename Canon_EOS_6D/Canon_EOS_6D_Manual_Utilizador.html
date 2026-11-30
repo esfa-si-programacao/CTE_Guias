@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon EOS 6D — Manual de Utilizador e Projetos Fotográficos (CTE · INV-153)</title>
+<meta name="description" content="Manual completo de utilização da DSLR Full-Frame Canon EOS 6D + EF 24-105mm f/3.5-5.6 IS STM (INV-153 · Estúdio 4C): modos M/Av/Tv e triângulo de exposição, focagem AF/MF, troca segura de objetivas EF, vídeo Full HD 1080p, cartão SD, Wi-Fi e 5 projetos práticos.">
+<meta property="og:title" content="Canon EOS 6D — Manual de Utilizador (CTE)">
+<meta property="og:description" content="Guia completo para professores e alunos usarem a Canon EOS 6D + EF 24-105mm IS STM (INV-153) no Estúdio 4C.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Cpath d='M10 23 h11 l4-7 h14 l4 7 h11 a4 4 0 0 1 4 4 v20 a4 4 0 0 1-4 4 H10 a4 4 0 0 1-4-4 V27 a4 4 0 0 1 4-4 z' fill='%231F2A36' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='36' r='11' fill='rgba(18,135,111,0.45)' stroke='%234CE0F5' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='36' r='5' fill='%2310322B' stroke='%23CCCC65' stroke-width='1.5'/%3E%3Ccircle cx='49' cy='28' r='2' fill='%23EF4444'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --bg: #fff;
+  --text: #1F2A36;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 40px 24px 36px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-content: space-between;
+}
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.8rem); line-height: 1.1; }
+.hero .sub { color: #FFB37B; font-size: 1.2rem; font-weight: 600; margin: 6px 0 12px; }
+.hero .kit { color: #C2D1E0; margin: 0; font-size: 0.96rem; }
+.hero .ver { color: #8FA3B5; font-size: 0.85rem; margin: 6px 0 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.hero-art { width: 132px; flex-shrink: 0; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  margin: 0 0 8px;
+}
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a {
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+nav.toc a:hover, nav.toc a.on { background: var(--light); color: var(--acc-text); }
+
+main { min-width: 0; max-width: 840px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+  padding-top: 8px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.18rem; color: var(--acc-text); margin: 26px 0 8px; }
+h4 { font-size: 1rem; color: var(--teal-text); margin: 16px 0 6px; }
+main a { color: var(--teal-text); font-weight: 600; }
+main a:hover { color: var(--acc-text); }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+.note.ok { background: var(--green-soft); border-color: var(--green); }
+.note.ok strong { color: var(--green-text); }
+
+.doc-fig {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FAFBFD;
+}
+.doc-fig img, .doc-fig svg { display: block; width: 100%; max-width: 840px; height: auto; }
+.doc-fig figcaption { padding: 8px 12px; font-size: 0.86rem; color: var(--grey); border-top: 1px solid var(--line); }
+
+.proj-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+  background: #FAFBFD;
+}
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.proj-head h3 { margin: 0; font-size: 1.06rem; color: var(--dark); }
+.proj-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lvl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+}
+.lvl.inter { background: var(--acc-soft); color: var(--acc-text); }
+.lvl.adv { background: #F4ECF7; color: #5B2C6F; }
+
+ul.check {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+ul.check li { margin: 0; }
+ul.check label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--light);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  height: 100%;
+  border: 1px solid var(--line);
+}
+ul.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+ul.check input:checked + span { color: var(--grey); text-decoration: line-through; }
+
+button.reset {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 7px 13px;
+  cursor: pointer;
+  margin: 6px 8px 14px 0;
+}
+button.reset:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+footer a { color: var(--teal-text); font-weight: 600; }
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+  .hero-art { width: 96px; }
+  ul.check { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .hero-art { display: none; } }
+@media print {
+  .topbar, nav.toc, button.reset, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--acc-text); }
+  .hero .kit, .hero .ver { color: var(--grey); }
+  .layout { display: block; padding: 12px 0 0; }
+  main { max-width: none; }
+  section { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  tr, .note, .proj-card { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Canon EOS 6D</a> &rsaquo; Manual de Utilizador</nav>
+    <div class="topbar-links">
+      <a href="Canon_EOS_6D_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Canon_EOS_6D_Quiz_Habilitacao.html">Carta de Operador</a>
+      <a href="Canon_EOS_6D_Manual_Tecnico.html">Manual Técnico</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Canon EOS 6D</h1>
+      <p class="sub">Manual de Utilizador, Exposição e Projetos Fotográficos</p>
+      <p class="kit">Inventário CTE: <code>INV-153</code> · DSLR Full-Frame 20,2 MP + <code>EF 24-105mm f/3.5-5.6 IS STM</code> · Estúdio 4C</p>
+      <p class="ver">Versão 1.0 · Novembro de 2026 · Centro Tecnológico Especializado (CTE) — Escolas de Mangualde</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 140 96" width="122" height="84" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M16 30 h22 l8-14 h36 l8 14 h32 a6 6 0 0 1 6 6 v42 a6 6 0 0 1-6 6 H16 a6 6 0 0 1-6-6 V36 a6 6 0 0 1 6-6 z" fill="rgba(18,135,111,0.38)"/>
+        <circle cx="64" cy="57" r="22" fill="#10322B" stroke="#4CE0F5" stroke-width="2.6"/>
+        <circle cx="64" cy="57" r="12" stroke="#CCCC65" stroke-width="1.6"/>
+        <circle cx="88" cy="40" r="2.6" fill="#EF4444" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual">
+    <h2>Índice</h2>
+    <ul>
+      <li><a href="#s1">1. O que é a Canon EOS 6D</a></li>
+      <li><a href="#s2">2. Conteúdo do kit (Estúdio 4C)</a></li>
+      <li><a href="#s3">3. Regras de ouro (obrigatórias)</a></li>
+      <li><a href="#s4">4. Modos M/Av/Tv e Triângulo</a>
+        <ul>
+          <li><a href="#s4-1">4.1 Anatomia e controlos físicos</a></li>
+          <li><a href="#s4-2">4.2 Modos e Triângulo de Exposição</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">5. Focagem AF/MF e troca EF</a>
+        <ul>
+          <li><a href="#s5-1">5.1 EF 24-105mm IS STM e ponto AF</a></li>
+          <li><a href="#s5-2">5.2 Troca segura de objetivas EF</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">6. Vídeo 1080p, Mic 3,5 mm e SD</a>
+        <ul>
+          <li><a href="#s6-1">6.1 Gravação Full HD e áudio</a></li>
+          <li><a href="#s6-2">6.2 Formatação segura do cartão SD</a></li>
+        </ul>
+      </li>
+      <li><a href="#s7">7. Transferência, Wi-Fi e LP-E6</a></li>
+      <li><a href="#s8">8. 5 Projetos práticos de aula</a>
+        <ul>
+          <li><a href="#s8-inter">Ideias interdisciplinares</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">9. Limpeza, devolução e registo</a>
+        <ul>
+          <li><a href="#s9-1">9.1 Checklist de utilização</a></li>
+          <li><a href="#s9-2">9.2 Registo de requisição</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="s1">
+      <h2>1. O que é a Canon EOS 6D?</h2>
+      <p>A <strong>Canon EOS 6D</strong> (<code>INV-153</code> · 1 unidade no <strong>Estúdio 4C</strong>) é uma câmara fotográfica reflex digital (<strong>DSLR Full-Frame</strong>) equipada com um sensor CMOS de formato completo (35,8 × 23,9 mm) de <strong>20,2 megapixéis</strong> e processador <strong>DIGIC 5+</strong>, acompanhada pela versátil objetiva <strong>Canon EF 24-105mm f/3.5-5.6 IS STM</strong>.</p>
+      <p>O sensor Full-Frame proporciona elevada qualidade em pouca luz (ISO 100–25 600), grande detalhe tonal e fundo naturalmente desfocado (<em>bokeh</em>) para retratos, fotografia de produto, reportagem escolar e gravação de vídeo <strong>Full HD 1080p</strong> com entrada para microfone externo de 3,5 mm.</p>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="s2">
+      <h2>2. Conteúdo do kit (<code>INV-153</code> · Estúdio 4C)</h2>
+      <!-- CONFIRMAR: confirmar no Estúdio 4C se o «Armário branco com tabuleiros» é o armário junto à entrada ou junto à janela, bem como a capacidade exata do cartão SD incluído neste kit (ex.: Samsung PRO Ultimate 128 GB INV-132). -->
+      <p>Antes de iniciar a aula e no momento da devolução ao <em>Armário branco com tabuleiros</em> do Estúdio 4C, confirme todos os componentes do kit:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Elemento</th><th>Descrição</th><th>Cuidado Principal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Corpo Canon EOS 6D</strong></td><td>DSLR Full-Frame 20,2 MP · montagem <strong>Canon EF</strong> · visor pentaprisma + LCD 3,0&quot; fixo (não tátil)</td><td>Usar sempre com correia ao pescoço; nunca tocar no espelho/sensor.</td></tr>
+            <tr><td><strong>2. Objetiva EF 24-105mm IS STM</strong></td><td><code>f/3.5-5.6</code> · filtro Ø 77 mm · estabilizador IS (~4 stops) · motor silencioso STM · tampa frontal</td><td>Manter tampa Ø 77 mm colocada quando não fotografa; nunca limpar com t-shirt.</td></tr>
+            <tr><td><strong>3. Bateria LP-E6 + Carregador LC-E6E</strong></td><td>1 bateria Li-Ion <code>LP-E6</code> (~1 090 fotos pelo visor) + 1 carregador de tomada <code>LC-E6E</code> c/ cabo</td><td>Desligar GPS e Wi-Fi para preservar carga; carregar se estiver &lt; 30%.</td></tr>
+            <tr><td><strong>4. Cartão SDXC UHS-I</strong></td><td>Ranhura única SD/SDHC/SDXC UHS-I (ex.: Samsung PRO Ultimate 128 GB <code>INV-132</code> no Estúdio 4C)</td><td>Nunca abrir tampa SD com o Access LED vermelho a piscar; formatar sempre na câmara.</td></tr>
+            <tr><td><strong>5. Correia e Tampas</strong></td><td>Correia de pescoço Canon + tampa frontal Ø 77 mm (e tampas de corpo/traseira se trocar lentes)</td><td>Verificar que a correia está firme nos olhais antes de levantar a câmara.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="s3">
+      <h2>3. Regras de ouro (obrigatórias)</h2>
+      <ol>
+        <li><strong>Correia sempre ao pescoço ou ombro:</strong> O conjunto EOS 6D + EF 24-105mm pesa cerca de <strong>1,28 kg</strong>. Coloque sempre a correia antes de fotografar e segure a câmara com as <strong>duas mãos</strong> (mão direita na empunhadura, mão esquerda a apoiar a objetiva).</li>
+        <li><strong>Troca segura de objetivas EF (nunca EF-S!):</strong> Desligue a câmara (<code>OFF</code>), mantenha o bocal virado para baixo num espaço sem vento/pó, coloque tampas de imediato, <strong>nunca toque no espelho nem no sensor</strong> e alinhe o <strong>ponto vermelho (<code>EF</code>)</strong>. Nunca tente encaixar objetivas <code>EF-S</code> (quadrado branco)!</li>
+        <li><strong>Respeite o Access LED vermelho:</strong> Nunca abra a tampa do cartão SD, desligue a câmara nem retire a bateria enquanto o LED vermelho junto ao disco traseiro estiver a piscar — corrompe irremediavelmente os ficheiros!</li>
+        <li><strong>Copie primeiro, formate o SD na própria câmara:</strong> Transfira e confirme os ficheiros no computador antes de apagar; formate o cartão sempre em <em>Menu Chave Inglesa 1 &rarr; Formatar cartão</em>.</li>
+        <li><strong>Sem flash interno &amp; ótica limpa:</strong> A EOS 6D não tem flash incorporado (use luz contínua do Estúdio 4C, flash externo na sapata quente ou ajuste ISO/abertura). Limpe a lente apenas com soprador de ar + microfibra de ótica.</li>
+        <li><strong>Desligue GPS e Wi-Fi após a aula:</strong> O GPS integrado continua a consumir bateria <code>LP-E6</code> mesmo com a câmara em <code>OFF</code>!</li>
+      </ol>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="s4">
+      <h2>4. Modos de exposição (M / Av / Tv / P / A+) e Triângulo de Exposição</h2>
+
+      <h3 id="s4-1">4.1 Anatomia e controlos físicos essenciais</h3>
+      <figure class="doc-fig">
+        <svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema da Câmara DSLR Canon EOS 6D com objetiva EF 24-105mm f/3.5-5.6 IS STM">
+          <rect width="760" height="280" fill="#F6FAF9"/>
+          <!-- Corpo EOS 6D (vista frontal) -->
+          <path d="M238 82 h58 l20-34 h86 l20 34 h72 a14 14 0 0 1 14 14 v122 a14 14 0 0 1-14 14 H238 a14 14 0 0 1-14-14 V96 a14 14 0 0 1 14-14 z" fill="#1F2A36" stroke="#10322B" stroke-width="2.5"/>
+          <!-- Empunhadura (lado esquerdo da vista frontal = lado direito da câmara) -->
+          <rect x="230" y="96" width="44" height="122" rx="10" fill="#2C3B4B" stroke="#475569" stroke-width="1.4"/>
+          <!-- Sapata quente (topo pentaprisma) -->
+          <rect x="336" y="40" width="46" height="10" rx="2" fill="#94A3B8" stroke="#475569"/>
+          <text x="359" y="71" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#fff" font-weight="800">Canon</text>
+          <!-- Seletor de modos (topo direita vista frontal) -->
+          <rect x="434" y="64" width="46" height="18" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+          <circle cx="457" cy="64" r="5" fill="#E8711C"/>
+          <!-- Botão obturador + disco frontal -->
+          <rect x="248" y="68" width="32" height="14" rx="4" fill="#475569" stroke="#CBD5E1"/>
+          <!-- Objetiva EF 24-105mm -->
+          <circle cx="362" cy="158" r="64" fill="#10322B" stroke="#64748B" stroke-width="4"/>
+          <circle cx="362" cy="158" r="48" fill="#1B2632" stroke="#12876F" stroke-width="2.5"/>
+          <circle cx="362" cy="158" r="28" fill="#253442" stroke="#4CE0F5" stroke-width="2"/>
+          <circle cx="352" cy="148" r="8" fill="#fff" opacity="0.22"/>
+          <text x="362" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#D0E7E2" font-weight="700">EF 24-105mm IS STM · Ø77</text>
+          <!-- Ponto vermelho EF + interruptores AF/MF & IS -->
+          <circle cx="416" cy="116" r="4" fill="#EF4444"/>
+          <rect x="424" y="138" width="16" height="38" rx="3" fill="#334155" stroke="#CCCC65" stroke-width="1.5"/>
+          <!-- Botão libertar objetiva -->
+          <rect x="430" y="182" width="12" height="22" rx="4" fill="#64748B"/>
+          <!-- Tampas de portas laterais (Mic, HDMI, USB) -->
+          <rect x="496" y="128" width="12" height="66" rx="3" fill="#334155" stroke="#4CE0F5" stroke-width="1.5"/>
+          <!-- Legendas Esquerda -->
+          <g font-family="system-ui,sans-serif" font-size="12.5" fill="#1F2A36">
+            <line x1="176" y1="75" x2="248" y2="75" stroke="#1E7E8C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="14" y="70" font-weight="700">1. Obturador + LCD Superior</text>
+            <text x="14" y="85" font-size="11" fill="#5A6663">Meio-disparo foca · ISO/AF/Drive</text>
+
+            <line x1="176" y1="145" x2="230" y2="145" stroke="#1F2A36" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="14" y="142" font-weight="700">2. Ranhura SD + Access LED</text>
+            <text x="14" y="157" font-size="11" fill="#5A6663">Na lateral direita · Bateria LP-E6 na base</text>
+
+            <line x1="176" y1="214" x2="310" y2="195" stroke="#12876F" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="14" y="212" font-weight="700">3. Lente Frontal Ø 77 mm</text>
+            <text x="14" y="227" font-size="11" fill="#5A6663">Limpar só c/ soprador + microfibra</text>
+          </g>
+          <!-- Legendas Direita -->
+          <g font-family="system-ui,sans-serif" font-size="12.5" fill="#1F2A36">
+            <line x1="382" y1="45" x2="546" y2="45" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="554" y="42" font-weight="700">4. Sapata Quente (Sem Flash!)</text>
+            <text x="554" y="57" font-size="11" fill="#5A6663">Apenas flash Speedlite externo</text>
+
+            <line x1="480" y1="74" x2="546" y2="90" stroke="#E8711C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="554" y="89" font-weight="700">5. Seletor Modos + ON/OFF</text>
+            <text x="554" y="104" font-size="11" fill="#5A6663">Premir botão central p/ rodar (M/Av/Tv)</text>
+
+            <line x1="440" y1="156" x2="546" y2="146" stroke="#1D63B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="554" y="144" font-weight="700">6. Interruptores AF/MF &amp; IS</text>
+            <text x="554" y="159" font-size="11" fill="#5A6663">Manter AF + STABILIZER ON à mão</text>
+
+            <line x1="508" y1="184" x2="546" y2="206" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="554" y="204" font-weight="700">7. Botão EF + Portas Laterais</text>
+            <text x="554" y="219" font-size="11" fill="#5A6663">Ponto vermelho EF · Mic 3,5 mm · Mini-HDMI</text>
+          </g>
+        </svg>
+        <figcaption>Anatomia funcional da Canon EOS 6D (<code>INV-153</code>) e da objetiva Canon EF 24-105mm f/3.5-5.6 IS STM.</figcaption>
+      </figure>
+
+      <h3 id="s4-2">4.2 Modos de exposição e Triângulo de Exposição</h3>
+      <p>Para mudar o modo no seletor superior esquerdo, mantenha premido o <strong>botão central de bloqueio</strong> enquanto roda o disco. Toda a fotografia depende do equilíbrio entre três pilares (o <strong>Triângulo de Exposição</strong>):</p>
+      <ul>
+        <li><strong>Abertura (Diafragma <code>f/</code> — disco frontal/traseiro):</strong> Controla a luz que entra e a <strong>profundidade de campo</strong>. Valores baixos (<code>f/3.5</code> a <code>f/5.6</code> na 24-105mm) deixam entrar mais luz e <strong>desfocam o fundo</strong> (retratos); valores fechados (<code>f/8</code> a <code>f/16</code>) deixam paisagens e grupos nítidos da frente ao fundo.</li>
+        <li><strong>Velocidade do Obturador (<code>1/4000 s</code> a <code>30 s</code> + Bulb):</strong> Controla quanto tempo o sensor recebe luz e o <strong>movimento</strong>. Velocidades rápidas (<code>1/500 s</code>, <code>1/1000 s</code>) congelam saltos ou desporto; velocidades lentas (&lt; <code>1/60 s</code>) captam mais luz mas exigem tripé para não tremer.</li>
+        <li><strong>Sensibilidade ISO (<code>100</code> a <code>25 600</code>):</strong> Amplifica a luz no sensor. Use <code>ISO 100–400</code> em exterior ou estúdio iluminado para máxima nitidez; suba para <code>ISO 1600–6400</code> em interiores escuros sabendo que aumenta ligeiramente o ruído digital.</li>
+      </ul>
+
+      <div class="tw">
+        <table>
+          <thead><tr><th>Modo</th><th>Nome</th><th>O que controla o aluno</th><th>Quando usar na escola / Estúdio 4C</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>A+</code></strong></td><td>Cena Inteligente Auto</td><td>Apenas enquadramento e disparo</td><td>Apenas para teste inicial; a câmara decide tudo sozinha.</td></tr>
+            <tr><td><strong><code>P</code></strong></td><td>Programa AE</td><td>ISO, ponto AF, balanço de brancos</td><td>Reportagem rápida em luz variável sem perder controlo do foco/ISO.</td></tr>
+            <tr><td><strong><code>Av</code></strong></td><td>Prioridade à Abertura</td><td><strong>Abertura (<code>f/</code>)</strong> + ISO (câmara calcula velocidade)</td><td><strong>Retratos, produtos e arquitetura</strong> — controla facilmente o desfoque do fundo!</td></tr>
+            <tr><td><strong><code>Tv</code></strong></td><td>Prioridade à Velocidade</td><td><strong>Velocidade (<code>s</code>)</strong> + ISO (câmara calcula abertura)</td><td><strong>Desporto, dança ou arrasto criativo</strong> — congela ou borra o movimento!</td></tr>
+            <tr><td><strong><code>M</code></strong></td><td>Manual Completo</td><td><strong>Abertura + Velocidade + ISO</strong></td><td><strong>Estúdio 4C com luz constante</strong> — alinha o ponteiro do fotómetro no <code>0</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note warn"><strong>Lembrete fundamental — SEM flash incorporado!</strong> Ao contrário de câmaras de entrada, a Canon EOS 6D <strong>não tem flash pop-up</strong>. Em salas escuras, ligue os focos contínuos do Estúdio 4C, monte um flash externo Canon Speedlite na sapata quente superior ou suba o ISO e abra o diafragma (<code>f/3.5–f/4</code>).</aside>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="s5">
+      <h2>5. Focagem (AF/MF), objetiva EF 24-105mm IS STM e troca segura</h2>
+
+      <h3 id="s5-1">5.1 Dominar a EF 24-105mm f/3.5-5.6 IS STM e os 11 pontos AF</h3>
+      <ul>
+        <li><strong>Interruptor <code>AF / MF</code> (na objetiva):</strong> Mantenha em <strong><code>AF</code></strong> para focagem automática. Mude para <strong><code>MF</code></strong> apenas em vídeo manual, macro próxima (~0,4 m) ou baixa luz extrema rodando suavemente o anel de focagem frontal.</li>
+        <li><strong>Interruptor <code>STABILIZER ON / OFF</code> (IS ~4 stops):</strong> Mantenha <strong><code>ON</code></strong> sempre que fotografa ou filma à mão livre (compensa tremores das mãos). Coloque em <strong><code>OFF</code></strong> quando a câmara estiver fixa num tripé estável.</li>
+        <li><strong>Selecionar o ponto AF central (o segredo da 6D!):</strong> A EOS 6D possui 11 pontos AF no visor ótico, mas o <strong>ponto central é o único tipo cruz de alta sensibilidade (-3 EV)</strong>. Prima o botão de seleção de ponto AF (canto superior direito traseiro) e rode o disco até iluminar apenas o quadrado central. Foque nos olhos do sujeito a meio-disparo e reenquadre!</li>
+        <li><strong><code>ONE SHOT</code> vs. <code>AI SERVO</code> (botão <code>AF</code> junto ao LCD superior):</strong> Use <strong><code>ONE SHOT</code></strong> para pessoas paradas, retratos e objetos; mude para <strong><code>AI SERVO</code></strong> para acompanhar alguém a correr ou caminhar na sua direção.</li>
+      </ul>
+
+      <h3 id="s5-2">5.2 Procedimento obrigatório para troca segura de objetivas Canon EF</h3>
+      <aside class="note danger"><strong>Compatibilidade rigorosa:</strong> A Canon EOS 6D (Full-Frame) aceita <strong>APENAS objetivas Canon EF (ponto vermelho)</strong>. <strong>NUNCA force objetivas Canon EF-S (quadrado branco)</strong> — o elemento traseiro sobressai e parte o espelho interno da câmara!</aside>
+      <ol>
+        <li><strong>Prepare o espaço e as tampas:</strong> Escolha uma mesa limpa, longe de pó ou vento. Desaperte (sem retirar ainda) a tampa traseira da nova objetiva EF.</li>
+        <li><strong>Desligue a câmara (<code>OFF</code>):</strong> Reduz a carga eletrostática no sensor Full-Frame que atrai poeira!</li>
+        <li><strong>Vire o bocal para baixo:</strong> Com a câmara apontada ligeiramente para o chão, prima o <strong>botão de libertação da objetiva</strong> e rode a lente no sentido anti-horário até soltar.</li>
+        <li><strong>Encaixe imediato e tampas na hora:</strong> Alinhe o <strong>ponto vermelho da nova objetiva EF</strong> com o ponto vermelho da baioneta e rode no sentido horário até ouvir o <strong>clique firme</strong>. Coloque imediatamente a tampa traseira na objetiva retirada!</li>
+        <li><strong>Zero dedos no interior:</strong> Nunca enfie dedos, sopradores metálicos nem panos no interior da baioneta (espelho, ecrã de focagem e obturador são extremamente frágeis).</li>
+      </ol>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="s6">
+      <h2>6. Vídeo Full HD 1080p, microfone 3,5 mm e formatação segura SD</h2>
+
+      <h3 id="s6-1">6.1 Gravação de vídeo Full HD e áudio externo</h3>
+      <ol>
+        <li><strong>Ativar modo Vídeo:</strong> Rode a alavanca traseira junto ao visor ótico para o ícone vermelho de <strong>câmara de filmar</strong> (o ecrã LCD 3,0&quot; liga-se em direto; lembre-se de que <strong>não é tátil nem articulado</strong>).</li>
+        <li><strong>Definições recomendadas (<code>Menu &rarr; Tam. grav. vídeo</code>):</strong> Escolha <strong><code>1920×1080 25 fps (PAL)</code></strong> com compressão <strong><code>IPB</code></strong> (ótima qualidade, ficheiros mais leves e menos risco de paragem do cartão SD face a <code>ALL-I</code>). Use velocidade de obturador de <code>1/50 s</code> (regra do dobro dos fps) para movimento cinematográfico!</li>
+        <li><strong>Focagem em vídeo:</strong> O motor <strong>STM</strong> da 24-105mm é quase silencioso, mas o AF em Live View da 6D usa deteção de contraste (mais lento que pelo visor). Foque antes de gravar (botão <code>AF-ON</code> ou meio-disparo) e, em entrevistas paradas, passe a objetiva para <strong><code>MF</code></strong> para evitar que o foco «respire» a meio da fala.</li>
+        <li><strong>Microfone externo 3,5 mm:</strong> Abra a tampa de borracha esquerda e ligue um microfone direcional ou de lapela alimentado na entrada <strong><code>MIC</code> 3,5 mm</strong>. No menu <em>Gravação de som</em>, escolha <strong>Manual</strong> e ajuste o nível para os picos rondarem <code>-12 dB</code> (nunca no vermelho <code>0 dB</code>). <em>Nota: a EOS 6D não tem saída de auscultadores — faça sempre um clipe de teste de 5 s e reproduza!</em></li>
+        <li><strong>Iniciar/parar e limite de tempo:</strong> Prima <strong><code>START/STOP</code></strong>. Cada clipe tem duração máxima contínua de <strong>29 min 59 s</strong> (ficheiros divididos automaticamente aos 4 GB).</li>
+      </ol>
+
+      <h3 id="s6-2">6.2 Formatação segura do cartão SD na própria câmara</h3>
+      <ul>
+        <li><strong>Porquê formatar na EOS 6D e não no PC?</strong> Formatar na câmara cria exatamente a estrutura de pastas e o tamanho de blocos ideais para escrita rápida em Full HD, prevenindo avisos <code>Err 02</code> e paragens de vídeo.</li>
+        <li><strong>Passo a passo seguro:</strong>
+          <ol>
+            <li>Copie primeiro todas as fotografias e vídeos para o computador/Drive e <strong>abra 2 ou 3 ficheiros para confirmar que ficaram íntegros</strong>.</li>
+            <li>Reinsira o cartão SD destravado (patilha <code>LOCK</code> em cima) na EOS 6D e ligue em <code>ON</code>.</li>
+            <li>Aceda a <strong><code>Menu &rarr; separador Chave Inglesa 1 &rarr; Formatar cartão &rarr; OK</code></strong>. Aguarde a barra terminar e o Access LED vermelho apagar.</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="s7">
+      <h2>7. Transferência de ficheiros, Wi-Fi (<em>Camera Connect</em>) e bateria LP-E6</h2>
+      <ul>
+        <li><strong>Transferência rápida para o computador (recomendado):</strong> Desligue a câmara (<code>OFF</code>), confirme que o Access LED está apagado, retire o cartão SD e insira-o num <strong>leitor de cartões SD</strong> do PC (muito mais rápido do que a porta USB 2.0 Mini-B ou o Wi-Fi).</li>
+        <li><strong>Ligação Wi-Fi a telemóvel/tablet (<em>Canon Camera Connect</em>):</strong>
+          <ol>
+            <li>Confirme que não há cabos USB nem Mini-HDMI ligados à câmara.</li>
+            <li>Abra <em>Menu Chave Inglesa 3 &rarr; Wi-Fi: Ativar &rarr; Função Wi-Fi &rarr; Ligar a smartphone</em>.</li>
+            <li>Escolha <strong>Modo ponto de acesso da câmara</strong> (ou <em>Ligação fácil</em>), ligue o telemóvel à rede Wi-Fi apresentada no ecrã da 6D e abra a app oficial <strong>Canon Camera Connect</strong> (permite ver o enquadramento no telemóvel, disparar remotamente e descarregar JPEGs).</li>
+          </ol>
+        </li>
+        <li><strong>Poupar a bateria <code>LP-E6</code>:</strong> Pelo <strong>visor ótico</strong> consegue cerca de <strong>1 090 fotos</strong> por carga; em <strong>Live View</strong> desce para ~220 fotos. Desative sempre o <strong>GPS</strong> (<em>Menu Chave 3 &rarr; Definições GPS &rarr; Desativar</em>) e o <strong>Wi-Fi</strong> antes de arrumar — o GPS ativo continua a descarregar a bateria mesmo com o interruptor em <code>OFF</code>!</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 8 -->
+    <section id="s8">
+      <h2>8. 5 Projetos práticos para a sala de aula</h2>
+      <p>Cinco propostas para dominar o triângulo de exposição, a composição Full-Frame e a produção de vídeo no Estúdio 4C:</p>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 1 — "Ginásio do Triângulo de Exposição"</h3><div class="proj-badges"><span class="lvl">Iniciante · 25 min</span></div></div>
+        <p><strong>Modos:</strong> <code>Av</code>, <code>Tv</code> e <code>M</code> · Objetiva EF 24-105mm (50 mm).</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Fotografar o mesmo objeto em 3 séries comparativas: 1) em <code>Av</code>, captar a <code>f/4</code> vs. <code>f/16</code> (observar a profundidade de campo); 2) em <code>Tv</code>, captar uma mão em movimento a <code>1/1000 s</code> vs. <code>1/15 s</code>; 3) em <code>M</code>, comparar <code>ISO 100</code> vs. <code>ISO 12 800</code> ampliando o ecrã no botão de lupa para analisar o ruído digital.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 2 — "Retrato de Estúdio com Fundo Desfocado (Full-Frame)"</h3><div class="proj-badges"><span class="lvl">Iniciante · 35 min</span></div></div>
+        <p><strong>Modos:</strong> <code>Av</code> ou <code>M</code> · Zoom em <strong>85–105 mm</strong> · Iluminação contínua do Estúdio 4C.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Posicionar o retratado a 2 m do fundo, usar o zoom nos 85–105 mm na abertura máxima disponível (<code>f/5.6</code>), selecionar o <strong>ponto AF central</strong>, focar rigorosamente no olho mais próximo e ajustar luz principal + luz de recorte sem usar flash.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 3 — "Congelar Ação ou Pintar com Luz (Velocidade Tv / M)"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 40 min</span></div></div>
+        <p><strong>Modos:</strong> <code>Tv</code> (1/1000 s no exterior) ou <code>M</code> + tripé (2–4 s em estúdio escuro, <code>STABILIZER OFF</code>).</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Em exterior, congelar um salto ou lançamento de bola em <code>AI SERVO</code> + rajada de <code>4,5 fps</code>. Em estúdio escuro sobre tripé (<code>ISO 100</code>, <code>f/11</code>, <code>4 s</code>, temporizador 2 s), criar <em>Light Painting</em> escrevendo símbolos com uma lanterna de telemóvel!</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 4 — "Entrevista / Mini-Documentário Full HD 1080p + Mic 3,5 mm"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 45 min</span></div></div>
+        <p><strong>Modo:</strong> Vídeo <code>1920×1080 25 fps IPB</code> · <code>1/50 s</code> · Tripé + Microfone externo 3,5 mm.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Enquadrar segundo a regra dos terços, focar nos olhos e passar a 24-105mm para <code>MF</code>, ligar o microfone externo na ficha <code>MIC</code>, calibrar o som manual (-12 dB), fazer um clipe de teste de 5 s para ouvir o áudio e gravar uma entrevista de 2 minutos.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 5 — "Fotografia de Produto e Controlo Remoto por Wi-Fi"</h3><div class="proj-badges"><span class="lvl adv">Avançado · 45 min</span></div></div>
+        <p><strong>Modo:</strong> <code>M</code> + Tripé + App <em>Canon Camera Connect</em> (Wi-Fi) + Edição em Photoshop / Lightroom.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Montar um pequeno cenário no Estúdio 4C para fotografar um protótipo 3D ou projeto escolar em <code>RAW + JPEG</code> (<code>ISO 100</code>, <code>f/8</code>), controlando o foco e o disparo sem tocar na câmara através do telemóvel ligado por Wi-Fi.</p>
+      </div>
+
+      <h3 id="s8-inter">Ideias interdisciplinares para professores</h3>
+      <ul>
+        <li><strong>Multimédia, Comunicação e Artes Visuais (Estúdio 4C):</strong> estúdio de retrato, fotografia de produto, edição RAW em Lightroom/Photoshop (em conjunto com as mesas Wacom Intuos Pro S) e gravação de entrevistas 1080p.</li>
+        <li><strong>Português, História e Jornal Escolar:</strong> foto-reportagem de eventos da escola, entrevistas documentais a convidados e portefólios visuais de património local.</li>
+        <li><strong>Física, Ciências e Tecnologia:</strong> estudo prático de ótica (distância focal 24 mm vs. 105 mm, profundidade de campo, tempos de exposição em experiências de queda livre ou fluidos).</li>
+        <li><strong>Projetos CTE / Empreendedorismo:</strong> catálogo fotográfico profissional de peças criadas em impressão 3D, Cricut Maker 3 ou robótica para apresentações e portefólios digitais.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 9 -->
+    <section id="s9">
+      <h2>9. Limpeza básica, devolução e registo (<code>INV-153</code>)</h2>
+      <p>Nos últimos 3 minutos da aula, cumpra esta rotina antes de guardar o kit no <em>Armário branco com tabuleiros</em> do Estúdio 4C:</p>
+      <ol>
+        <li><strong>Copiar e confirmar ficheiros:</strong> Transfira fotos e vídeos para o computador/Drive, abra uma amostra para validar e formate o cartão SD na câmara caso pertença ao kit.</li>
+        <li><strong>Desligar GPS, Wi-Fi e energia:</strong> Confirme GPS e Wi-Fi em <em>Desativar</em> e rode o interruptor principal para <code>OFF</code>.</li>
+        <li><strong>Proteger a objetiva e verificar a bateria:</strong> Recolha o zoom para os 24 mm, confirme <code>AF</code> e <code>STABILIZER ON</code>, passe soprador + microfibra se houver pó e encaixe a <strong>tampa frontal Ø 77 mm</strong>. Ponha a <code>LP-E6</code> a carregar no <code>LC-E6E</code> se estiver abaixo de 30%.</li>
+        <li><strong>Conferir tampas e guardar:</strong> Confirme a tampa do cartão SD e da bateria fechadas, a correia sem nós e devolva o kit completo no Estúdio 4C.</li>
+      </ol>
+
+      <h3 id="s9-1">9.1 Checklist interativa de utilização e devolução</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="c6d-u1"><span><strong>Segurança inicial:</strong> Correia ao pescoço, <code>AF</code> + <code>STABILIZER ON</code>, bateria <code>LP-E6</code> e cartão SD destravado verificados.</span></label></li>
+        <li><label><input type="checkbox" id="c6d-u2"><span><strong>Ficheiros &amp; SD:</strong> Fotografias/vídeos copiados e validados no PC; Access LED apagado antes de abrir a tampa SD.</span></label></li>
+        <li><label><input type="checkbox" id="c6d-u3"><span><strong>GPS, Wi-Fi e OFF:</strong> GPS e Wi-Fi desativados nos menus e interruptor principal colocado em <code>OFF</code>.</span></label></li>
+        <li><label><input type="checkbox" id="c6d-u4"><span><strong>Objetiva EF 24-105mm:</strong> Recolhida em 24 mm, limpa sem dedadas e <strong>tampa frontal Ø 77 mm</strong> bem encaixada.</span></label></li>
+        <li><label><input type="checkbox" id="c6d-u5"><span><strong>Bateria e Carregador:</strong> <code>LP-E6</code> verificada (ou colocada à carga no <code>LC-E6E</code>) e cabo de corrente presente.</span></label></li>
+        <li><label><input type="checkbox" id="c6d-u6"><span><strong>Devolução Estúdio 4C:</strong> Kit completo guardado no armário branco com tabuleiros (<code>INV-153</code>) e anomalias comunicadas.</span></label></li>
+      </ul>
+      <button class="reset" type="button" id="resetChecklist">Limpar lista</button>
+      <button class="reset" type="button" onclick="window.print()">Imprimir manual / ficha</button>
+
+      <h3 id="s9-2">9.2 Registo de requisição (<code>INV-153</code> · Estúdio 4C)</h3>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Aluno / Professor</th><th>Turma / Projeto</th><th>Bateria LP-E6 / SD OK?</th><th>Tampas, Lente &amp; Observações</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual de Utilizador Canon EOS 6D (<code>INV-153</code>) · <a href="index.html">&larr; Página da Canon EOS 6D</a> · <a href="../index.html">Portal CTE</a>
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var KEY = "canon-eos-6d-manual-check";
+  var TTL_MS = 4 * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("ul.check input"));
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+    });
+  });
+  var resetBtn = document.getElementById("resetChecklist");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      boxes.forEach(function(b) { b.checked = false; });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

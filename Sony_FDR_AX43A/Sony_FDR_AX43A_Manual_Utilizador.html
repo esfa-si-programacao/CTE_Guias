@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sony 4K Handycam FDR-AX43A — Manual de Utilizador e Projetos Audiovisuais (CTE · INV-053)</title>
+<meta name="description" content="Manual completo de utilização da câmara de vídeo Sony 4K Handycam FDR-AX43A (INV-053 · Estúdio 4C · D1.4C-MF-G03): anatomia, alça de mão, B.O.SS, XAVC S 4K vs. HD, zoom 20×, áudio 3,5 mm, Micro-HDMI, M4ROOT/CLIP e 5 projetos de aula.">
+<meta property="og:title" content="Sony 4K Handycam FDR-AX43A — Manual de Utilizador (CTE)">
+<meta property="og:description" content="Guia completo para professores e alunos operarem a Sony 4K Handycam FDR-AX43A (INV-053) no Estúdio 4C.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='14' y='20' width='36' height='26' rx='6' fill='%231F2A36' stroke='%23fff' stroke-width='2.3'/%3E%3Crect x='7' y='24' width='8' height='18' rx='2' fill='%23334155' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='28' cy='33' r='8' fill='rgba(18,135,111,0.45)' stroke='%234CE0F5' stroke-width='2.2'/%3E%3Ccircle cx='28' cy='33' r='3' fill='%23fff'/%3E%3Crect x='49' y='25' width='7' height='16' rx='2' fill='%23E8711C'/%3E%3Crect x='22' y='14' width='16' height='6' rx='2' fill='%23CCCC65'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --bg: #fff;
+  --text: #1F2A36;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 40px 24px 36px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-content: space-between;
+}
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.8rem); line-height: 1.1; }
+.hero .sub { color: #FFB37B; font-size: 1.2rem; font-weight: 600; margin: 6px 0 12px; }
+.hero .kit { color: #C2D1E0; margin: 0; font-size: 0.96rem; }
+.hero .ver { color: #8FA3B5; font-size: 0.85rem; margin: 6px 0 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.hero-art { width: 132px; flex-shrink: 0; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  margin: 0 0 8px;
+}
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a {
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+nav.toc a:hover, nav.toc a.on { background: var(--light); color: var(--acc-text); }
+
+main { min-width: 0; max-width: 840px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+  padding-top: 8px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.18rem; color: var(--acc-text); margin: 26px 0 8px; }
+h4 { font-size: 1rem; color: var(--teal-text); margin: 16px 0 6px; }
+main a { color: var(--teal-text); font-weight: 600; }
+main a:hover { color: var(--acc-text); }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+.note.ok { background: var(--green-soft); border-color: var(--green); }
+.note.ok strong { color: var(--green-text); }
+
+.doc-fig {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FAFBFD;
+}
+.doc-fig img, .doc-fig svg { display: block; width: 100%; max-width: 840px; height: auto; }
+.doc-fig figcaption { padding: 8px 12px; font-size: 0.86rem; color: var(--grey); border-top: 1px solid var(--line); }
+
+.proj-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+  background: #FAFBFD;
+}
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.proj-head h3 { margin: 0; font-size: 1.06rem; color: var(--dark); }
+.proj-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lvl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+}
+.lvl.inter { background: var(--acc-soft); color: var(--acc-text); }
+.lvl.adv { background: #F4ECF7; color: #5B2C6F; }
+
+ul.check {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+ul.check li { margin: 0; }
+ul.check label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--light);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  height: 100%;
+  border: 1px solid var(--line);
+}
+ul.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+ul.check input:checked + span { color: var(--grey); text-decoration: line-through; }
+
+button.reset {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 7px 13px;
+  cursor: pointer;
+  margin: 6px 8px 14px 0;
+}
+button.reset:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+footer a { color: var(--teal-text); font-weight: 600; }
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+  .hero-art { width: 96px; }
+  ul.check { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .hero-art { display: none; } }
+@media print {
+  .topbar, nav.toc, button.reset, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--acc-text); }
+  .hero .kit, .hero .ver { color: var(--grey); }
+  .layout { display: block; padding: 12px 0 0; }
+  main { max-width: none; }
+  section { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  tr, .note, .proj-card { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Sony 4K Handycam FDR-AX43A</a> &rsaquo; Manual de Utilizador</nav>
+    <div class="topbar-links">
+      <a href="Sony_FDR_AX43A_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Sony_FDR_AX43A_Quiz_Habilitacao.html">Carta de Operador</a>
+      <a href="Sony_FDR_AX43A_Manual_Tecnico.html">Manual Técnico</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Sony 4K Handycam FDR-AX43A</h1>
+      <p class="sub">Manual de Utilizador, Operação 4K e Projetos Audiovisuais</p>
+      <p class="kit">Inventário CTE: <code>INV-053</code> · Origem <code>LED 2</code> · 1 unidade · Estúdio 4C (<code>D1.4C-MF-G03</code>) · ZEISS 20× + B.O.SS 5 eixos</p>
+      <p class="ver">Versão 1.0 · Novembro de 2026 · Centro Tecnológico Especializado (CTE) — Escolas de Mangualde</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 140 96" width="122" height="84" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="28" y="24" width="84" height="50" rx="10" fill="rgba(18,135,111,0.38)"/>
+        <rect x="12" y="31" width="17" height="36" rx="4" fill="#1F2A36" stroke="#4CE0F5"/>
+        <circle cx="52" cy="49" r="14" stroke="#4CE0F5"/>
+        <circle cx="52" cy="49" r="6" fill="#fff" stroke="none"/>
+        <rect x="44" y="14" width="32" height="10" rx="3" fill="rgba(255,255,255,0.18)" stroke="#CCCC65"/>
+        <rect x="112" y="34" width="14" height="30" rx="3" fill="#E8711C"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual">
+    <h2>Índice</h2>
+    <ul>
+      <li><a href="#s1">1. O que é a Sony FDR-AX43A</a></li>
+      <li><a href="#s2">2. Conteúdo do kit (INV-053)</a></li>
+      <li><a href="#s3">3. Regras de ouro (obrigatórias)</a></li>
+      <li><a href="#s4">4. Anatomia, LCD e B.O.SS</a>
+        <ul>
+          <li><a href="#s4-1">4.1 Anatomia e controlos físicos</a></li>
+          <li><a href="#s4-2">4.2 Alça, arranque LCD e B.O.SS</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">5. XAVC S 4K, Zoom 20× e Tripé</a>
+        <ul>
+          <li><a href="#s5-1">5.1 Escolher 4K vs. HD e SDXC</a></li>
+          <li><a href="#s5-2">5.2 Zoom 20×, foco tátil e tripé</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">6. Áudio (5.1, Mic 3,5 mm e MI)</a></li>
+      <li><a href="#s7">7. Clipes, Micro-HDMI e Wi-Fi</a></li>
+      <li><a href="#s8">8. 5 Projetos práticos de aula</a>
+        <ul>
+          <li><a href="#s8-inter">Ideias interdisciplinares</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">9. Arrumação em D1.4C-MF-G03</a>
+        <ul>
+          <li><a href="#s9-1">9.1 Checklist de utilização</a></li>
+          <li><a href="#s9-2">9.2 Registo de requisição</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="s1">
+      <h2>1. O que é a Sony 4K Handycam FDR-AX43A?</h2>
+      <p>A <strong>Sony 4K Handycam FDR-AX43A</strong> (<code>INV-053</code> · Origem <code>LED 2</code> · 1 unidade no <strong>Estúdio 4C</strong>, gaveta <code>D1.4C-MF-G03</code>) é uma câmara de vídeo dedicada a captação 4K contínua e estável em reportagens escolares, entrevistas, experiências laboratoriais, eventos de auditório e produção de estúdio.</p>
+      <p>A sua grande vantagem face a uma câmara fotográfica tradicional ou a um telemóvel é o sistema <strong>Balanced Optical SteadyShot™ (B.O.SS)</strong> — um verdadeiro <strong>gimbal ótico interno de 5 eixos</strong> onde todo o bloco objetiva + sensor flutua para absorver os tremores da mão — aliado à objetiva <strong>ZEISS Vario-Sonnar T*</strong> grande angular de 26,8 mm com <strong>zoom ótico 20×</strong>, microfone 5.1 integrado e entradas independentes de <strong>microfone 3,5 mm</strong> e <strong>auscultadores 3,5 mm</strong>.</p>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="s2">
+      <h2>2. Conteúdo do kit e acessórios (Estúdio 4C · <code>D1.4C-MF-G03</code>)</h2>
+      <!-- CONFIRMAR: confirmar na gaveta D1.4C-MF-G03 o cartão SDXC U3/V30 exato que acompanha o kit (ou se é requisitado em separado dos Samsung PRO Ultimate 128 GB INV-132), e confirmar se existem bateria NP-FV70A sobresselente e cabo Micro-HDMI na mesma gaveta. -->
+      <p>Antes de sair do Estúdio 4C e antes de arrumar a unidade em <code>D1.4C-MF-G03</code>, confira os elementos essenciais do kit:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Elemento</th><th>Descrição</th><th>Cuidado Principal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Câmara Sony FDR-AX43A</strong></td><td>Sensor Exmor R CMOS 1/2.5&quot; · ZEISS 20× · B.O.SS · ecrã tátil 3,0&quot;</td><td>Nunca tocar na lente nem forçar as cortinas automáticas; proteger de impactos.</td></tr>
+            <tr><td><strong>2. Bateria <code>NP-FV70A</code></strong></td><td>Bateria InfoLITHIUM série V (7,3 V · 1900 mAh / 14 Wh)</td><td>Carregar com o adaptador AC em <code>DC IN</code> e ecrã LCD fechado.</td></tr>
+            <tr><td><strong>3. Adaptador AC (<code>DC IN</code>)</strong></td><td>Fonte de alimentação de tomada + cabo de corrente para carga e estúdio</td><td>Usar para recarga fiável e gravações longas em tripé sem gastar bateria.</td></tr>
+            <tr><td><strong>4. Cartão SDXC U3 / V30</strong></td><td>Obrigatório para XAVC S 4K 100 Mbps (ex.: <strong>Samsung PRO Ultimate 128 GB <code>INV-132</code></strong>)</td><td>Formatar na própria câmara após copiar os ficheiros; nunca retirar com LED ACCESS aceso.</td></tr>
+            <tr><td><strong>5. Cabos de ligação</strong></td><td>Cabo Multi/Micro-USB e (conforme disponibilidade no kit) cabo Micro-HDMI Tipo D</td><td>Retirar sempre pela ficha rígida sem forçar as portas atrás do ecrã LCD.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note info"><strong>Acessórios complementares no Estúdio 4C:</strong> Para entrevistas ou auditório, requisite também um <strong>tripé com rosca 1/4&quot;</strong>, um <strong>microfone externo 3,5 mm TRS</strong> (lapela ou direcional) e <strong>auscultadores 3,5 mm</strong> para monitorização em tempo real.</aside>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="s3">
+      <h2>3. Regras de ouro (obrigatórias)</h2>
+      <ol>
+        <li><strong>Nunca toque na objetiva ZEISS nem obstrua as cortinas automáticas:</strong> A lente integra o bloco flutuante B.O.SS e cortinas motorizadas delicadas — nunca enfie os dedos, nunca empurre a lente e proteja sempre a câmara de quedas ou choques.</li>
+        <li><strong>Use sempre a alça de mão ajustada (ou tripé 1/4&quot; nivelado):</strong> Ajuste o velcro da alça lateral à sua mão antes de gravar à mão livre; em planos telefoto (zoom elevado) ou entrevistas, monte num tripé estável com a sapata bem apertada.</li>
+        <li><strong>Cartão SDXC U3 / V30 (exFAT) obrigatório para XAVC S 4K 100 Mbps:</strong> Cartões SDHC (&le; 32 GB) ou lentos recusam XAVC S 4K. Use cartões SDXC U3/V30 (como os <code>INV-132</code> do CTE).</li>
+        <li><strong>Monitorize sempre o áudio com auscultadores 3,5 mm:</strong> Sempre que ligar um microfone externo na entrada vermelha 3,5 mm ou na sapata MI Shoe, coloque auscultadores na saída verde para confirmar som limpo e sem saturação.</li>
+        <li><strong>Nunca retire o cartão SD nem a bateria com o LED ACCESS vermelho aceso/a piscar:</strong> Aguarde que a luz vermelha junto à ranhura SD apague por completo e feche o ecrã LCD antes de remover o cartão ou a bateria.</li>
+        <li><strong>Feche o ecrã LCD e arrume em <code>D1.4C-MF-G03</code>:</strong> Confirme a câmara desligada, cortinas fechadas, sem cabos nem sapata de tripé presos, e guarde na gaveta <code>D1.4C-MF-G03</code> do Estúdio 4C.</li>
+      </ol>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="s4">
+      <h2>4. Anatomia, alça de mão, arranque pelo ecrã LCD e B.O.SS</h2>
+
+      <h3 id="s4-1">4.1 Anatomia funcional, portas e LEDs</h3>
+      <figure class="doc-fig">
+        <svg viewBox="0 0 760 295" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomia funcional da câmara Sony 4K Handycam FDR-AX43A">
+          <rect width="760" height="295" fill="#F6FAF9"/>
+          <!-- Corpo principal Handycam (vista lateral esquerda com LCD aberto) -->
+          <!-- Bloco lente frontal -->
+          <rect x="200" y="90" width="56" height="100" rx="8" fill="#1E293B" stroke="#10322B" stroke-width="2"/>
+          <rect x="184" y="98" width="18" height="84" rx="4" fill="#334155" stroke="#4CE0F5" stroke-width="2"/>
+          <ellipse cx="193" cy="140" rx="5" ry="26" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+          <text x="228" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#94A3B8" font-weight="700">ZEISS</text>
+          <text x="228" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" fill="#4CE0F5" font-weight="700">B.O.SS</text>
+          <!-- LED REC frontal -->
+          <circle cx="208" cy="103" r="4" fill="#EF4444"/>
+          <!-- Corpo central -->
+          <rect x="256" y="84" width="234" height="114" rx="14" fill="#1F2A36" stroke="#10322B" stroke-width="2.5"/>
+          <!-- Microfone 5.1 topo + MI Shoe + Zoom W/T -->
+          <rect x="268" y="70" width="60" height="14" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.5"/>
+          <rect x="338" y="72" width="56" height="12" rx="3" fill="#475569" stroke="#CCCC65" stroke-width="1.5"/>
+          <rect x="412" y="68" width="44" height="16" rx="4" fill="#2C3B4B" stroke="#4CE0F5" stroke-width="1.5"/>
+          <text x="434" y="79" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#fff" font-weight="700">W / T</text>
+          <!-- Painel interior atrás do LCD -->
+          <rect x="276" y="100" width="166" height="84" rx="6" fill="#253442" stroke="#475569" stroke-width="1.5"/>
+          <!-- Portas internas: Micro-HDMI, USB, SDXC + ACCESS LED -->
+          <rect x="288" y="112" width="26" height="14" rx="2" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2"/>
+          <text x="301" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" fill="#CBD5E1">HDMI</text>
+          <rect x="326" y="112" width="26" height="14" rx="2" fill="#0F172A" stroke="#94A3B8" stroke-width="1.2"/>
+          <text x="339" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" fill="#CBD5E1">USB</text>
+          <rect x="366" y="110" width="46" height="18" rx="2" fill="#0F172A" stroke="#E8711C" stroke-width="1.4"/>
+          <text x="389" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.5" fill="#FFD2B3" font-weight="700">SDXC</text>
+          <circle cx="422" cy="119" r="4" fill="#EF4444"/>
+          <text x="422" y="136" text-anchor="middle" font-family="system-ui,sans-serif" font-size="7.5" fill="#FCA5A5">ACCESS</text>
+          <!-- Ecrã LCD 3.0" aberto à esquerda/baixo -->
+          <polygon points="274,104 242,196 368,246 392,184" fill="#12876F" fill-opacity="0.22" stroke="#12876F" stroke-width="2"/>
+          <text x="320" y="205" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#10322B" font-weight="700">Ecrã Tátil LCD 3,0&quot;</text>
+          <text x="320" y="220" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#166874">(Abre = Liga · Fecha = Desliga)</text>
+          <!-- Lado direito (indicado por badge) Mic + Auscultadores -->
+          <circle cx="464" cy="158" r="6" fill="#EF4444" stroke="#fff" stroke-width="1.4"/>
+          <circle cx="464" cy="176" r="6" fill="#22C55E" stroke="#fff" stroke-width="1.4"/>
+          <!-- Traseira: Bateria NP-FV70A + START/STOP + CHG + DC IN -->
+          <rect x="490" y="100" width="44" height="82" rx="6" fill="#334155" stroke="#E8711C" stroke-width="2"/>
+          <text x="512" y="138" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#fff" font-weight="700">NP-</text>
+          <text x="512" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#fff" font-weight="700">FV70A</text>
+          <circle cx="476" cy="116" r="9" fill="#DC2626" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="476" cy="136" r="4" fill="#F59E0B"/>
+          <!-- Rosca tripé base -->
+          <rect x="348" y="198" width="44" height="9" rx="2" fill="#475569"/>
+          <!-- Legendas Esquerda -->
+          <g font-family="system-ui,sans-serif" font-size="12" fill="#1F2A36">
+            <line x1="158" y1="110" x2="204" y2="103" stroke="#C0392B" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="12" y="102" font-weight="700">1. Lente ZEISS + B.O.SS</text>
+            <text x="12" y="117" font-size="10.5" fill="#5A6663">20× ótico · Cortinas + LED REC</text>
+
+            <line x1="158" y1="62" x2="268" y2="75" stroke="#1E7E8C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="12" y="54" font-weight="700">2. Mic 5.1 &amp; Sapata MI</text>
+            <text x="12" y="69" font-size="10.5" fill="#5A6663">3 cápsulas + MI Shoe + NFC</text>
+
+            <line x1="158" y1="214" x2="255" y2="210" stroke="#12876F" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="12" y="210" font-weight="700">3. Ecrã Tátil LCD 3,0&quot;</text>
+            <text x="12" y="225" font-size="10.5" fill="#5A6663">Liga/desliga · Foco/Exp. tátil</text>
+
+            <line x1="158" y1="265" x2="365" y2="205" stroke="#1F2A36" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="12" y="262" font-weight="700">4. Rosca de Tripé 1/4&quot;</text>
+            <text x="12" y="277" font-size="10.5" fill="#5A6663">Base inferior + patilha BATT</text>
+          </g>
+          <!-- Legendas Direita -->
+          <g font-family="system-ui,sans-serif" font-size="12" fill="#1F2A36">
+            <line x1="456" y1="74" x2="565" y2="58" stroke="#1D63B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="572" y="54" font-weight="700">5. Alavanca Zoom W/T</text>
+            <text x="572" y="69" font-size="10.5" fill="#5A6663">Zoom 20× suave + botão PHOTO</text>
+
+            <line x1="534" y1="125" x2="565" y2="115" stroke="#E8711C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="572" y="112" font-weight="700">6. Bateria NP-FV70A &amp; REC</text>
+            <text x="572" y="127" font-size="10.5" fill="#5A6663">START/STOP · LED CHG · DC IN</text>
+
+            <line x1="471" y1="168" x2="565" y2="176" stroke="#1E8449" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="572" y="172" font-weight="700">7. Mic (Verm.) &amp; Ausc. (Verde)</text>
+            <text x="572" y="187" font-size="10.5" fill="#5A6663">Lado direito sob a alça de mão</text>
+
+            <line x1="422" y1="125" x2="565" y2="236" stroke="#C0392B" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <text x="572" y="232" font-weight="700">8. SDXC, ACCESS &amp; HDMI/USB</text>
+            <text x="572" y="247" font-size="10.5" fill="#5A6663">Atrás do LCD · LED ACCESS verm.</text>
+          </g>
+        </svg>
+        <figcaption>Anatomia funcional da Sony 4K Handycam FDR-AX43A (<code>INV-053</code> · Estúdio 4C · <code>D1.4C-MF-G03</code>).</figcaption>
+      </figure>
+
+      <h3 id="s4-2">4.2 Alça de mão, arranque automático pelo LCD e estabilização B.O.SS</h3>
+      <ul>
+        <li><strong>Ajustar a alça de mão antes de começar:</strong> Passe a mão direita pela alça lateral, aperte o velcro até sentir firmeza confortável, apoie o polegar junto ao botão vermelho <strong>START/STOP</strong> (traseira) e o indicador sobre a alavanca de zoom <strong>W / T</strong> (topo).</li>
+        <li><strong>Ligar e desligar pelo ecrã tátil LCD 3,0&quot;:</strong> Basta <strong>abrir o ecrã LCD</strong> para a câmara ligar automaticamente, abrir as cortinas da objetiva ZEISS e ativar o estabilizador B.O.SS. Ao <strong>fechar o ecrã LCD</strong>, a câmara encerra a sessão e fecha as cortinas em segurança. <em>Nota:</em> a FDR-AX43A <strong>não possui visor eletrónico (EVF) nem anel manual na objetiva</strong> — todas as definições manuais fazem-se diretamente no ecrã tátil!</li>
+        <li><strong>Como funciona o Balanced Optical SteadyShot™ (B.O.SS):</strong> Em vez de compensar apenas um vidro interno ou cortar a imagem, todo o conjunto lente + sensor flutua num gimbal eletromagnético de 5 eixos.
+          <aside class="note ok"><strong>Sente a lente mexer-se suavemente ou ouve um leve «clac» com a câmara desligada?</strong> É <strong>100% normal</strong>! Sem alimentação elétrica, o bloco flutuante B.O.SS fica solto na sua suspensão. Mal abra o ecrã LCD, o gimbal centra-se de imediato. <strong>Nunca</strong> abane a câmara de propósito nem empurre o bloco da lente!</aside>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="s5">
+      <h2>5. Escolher XAVC S 4K vs. HD, Zoom 20×, Foco Tátil e Tripé</h2>
+
+      <h3 id="s5-1">5.1 Escolher o formato certo e confirmar cartão SDXC U3 / V30</h3>
+      <p>Em <strong>Menu &rarr; Qualidade Imagem/Tam. &rarr; Formato Ficheiro</strong>, escolha o modo adequado à aula:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Formato</th><th>Resolução / Taxa</th><th>Cartão Obrigatório</th><th>Quando Usar no CTE</th></tr></thead>
+          <tbody>
+            <tr><td><strong>XAVC S 4K (100 Mbps)</strong></td><td>3840 × 2160 · 25p / 30p</td><td><strong>SDXC UHS-I U3 / V30</strong> (&ge; 64 GB exFAT, ex.: <code>INV-132</code>)</td><td>Máxima nitidez, projetos de cinema/vídeo, pós-produção com recorte (<em>crop</em>) em 1080p.</td></tr>
+            <tr><td><strong>XAVC S 4K (60 Mbps)</strong></td><td>3840 × 2160 · 25p / 30p</td><td><strong>SDXC UHS-I U3 / V30</strong> (ou Classe 10 alta velocidade)</td><td>4K equilibrado para aulas longas com ficheiros ~40% mais leves.</td></tr>
+            <tr><td><strong>XAVC S HD (50 Mbps)</strong></td><td>1920 × 1080 · 50p / 25p</td><td><strong>SDXC</strong> Classe 10 / U3 (exFAT)</td><td>Movimento rápido (50 fps suaves), edição rápida em portáteis menos potentes e <em>Modo Ativo Inteligente</em> 5 eixos.</td></tr>
+            <tr><td><strong>Gravação Dupla MP4</strong></td><td>Cópia extra 1280 × 720 MP4</td><td>Ativar em paralelo com XAVC S</td><td>Cria automaticamente uma cópia leve pronta a enviar para telemóvel via Wi-Fi (<em>Imaging Edge Mobile</em>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note warn"><strong>Porque a câmara recusa XAVC S 4K com cartões antigos?</strong> Cartões SDHC (&le; 32 GB, FAT32) ou de classe lenta (U1 / Classe 10 básica) não conseguem gravar o fluxo contínuo de 100 Mbps. Use sempre cartões <strong>SDXC U3/V30 exFAT</strong> (como os Samsung PRO Ultimate 128 GB <code>INV-132</code>) e formate-os <strong>dentro da própria câmara</strong> (após guardar os ficheiros existentes!).</aside>
+
+      <h3 id="s5-2">5.2 Zoom ótico 20×, foco/exposição tátil e tripé 1/4&quot;</h3>
+      <ul>
+        <li><strong>Alavanca W / T suave:</strong> Empurre ligeiramente a alavanca para um zoom lento e cinematográfico; quanto mais empurrar, mais rápido o zoom se move. Mantenha-se dentro do <strong>zoom ótico 20×</strong> (ou até 30× 4K / 40× HD com <em>Clear Image Zoom</em>) e evite zoom digital puro para não perder definição.</li>
+        <li><strong>Travar foco e exposição no ecrã tátil (essencial em entrevistas):</strong> Em entrevistas ou demonstrações em bancada, o modo automático pode «bombear» o brilho quando alguém move as mãos. Aceda a <strong>Menu &rarr; Câmara/Microfone &rarr; Foco Pontual</strong> ou <strong>Exposição Manual / Medição Pontual</strong> e toque no rosto do entrevistado (ou objeto principal) no ecrã tátil para bloquear nitidez e luz constantes!</li>
+        <li><strong>Tripé com rosca 1/4&quot;:</strong> Em planos com zoom acima de 8×, entrevistas formais ou filmagens de auditório, aparafuse firmemente a sapata do tripé na rosca inferior de 1/4&quot; (alinhando o pino de vídeo), nivele o tripé e trave a cabeça antes de soltar a câmara. Em planos fixos em tripé, pode passar o <em>SteadyShot</em> para <em>Padrão</em> ou <em>Desligado</em> para evitar pequenos desvios ao iniciar panorâmicas lentas.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="s6">
+      <h2>6. Áudio — Microfone 5.1 vs. Microfone 3,5 mm, Auscultadores e MI Shoe</h2>
+      <p>Um bom vídeo depende em metade da qualidade do som. A FDR-AX43A oferece três formas profissionais de captar áudio e monitorização em tempo real:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Fonte de Áudio</th><th>Ligação na Câmara</th><th>Indicação de Utilização</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Microfone 5.1 Surround Integrado</strong></td><td>3 cápsulas no topo frontal (sem cabos)</td><td>Som ambiente, eventos escolares e planos rápidos. Não tape a grelha superior com os dedos! Ative <em>Redução Ruído Vento</em> no exterior.</td></tr>
+            <tr><td><strong>Microfone Externo 3,5 mm</strong></td><td>Entrada <strong>vermelha</strong> sob a alça de mão (<em>Plug-in Power</em> · ficha <strong>TRS</strong>)</td><td>Entrevistas (lapela), narrações e voz focada (microfone direcional <em>shotgun</em>). Microfones de telemóvel (TRRS, 3 anéis) requerem adaptador TRRS&rarr;TRS.</td></tr>
+            <tr><td><strong>Sapata <em>Multi Interface (MI) Shoe</em></strong></td><td>Topo central (deslizar a tampa protetora)</td><td>Microfones sem fios ou direcionais Sony MI compatíveis (transmitem áudio e energia pela sapata sem cabo 3,5 mm).</td></tr>
+            <tr><td><strong>Monitorização com Auscultadores</strong></td><td>Saída <strong>verde</strong> 3,5 mm sob a alça de mão</td><td><strong>Obrigatória</strong> com microfone externo: permite detetar na hora som mudo, ruído de vento, roçar de roupa ou distorção.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Ajustar o nível de gravação:</strong> Se o som estiver a saturar (picos a bater no topo do medidor no ecrã em salas com música ou auditórios), aceda a <strong>Menu &rarr; Câmara/Microfone &rarr; Nível Ref. Microfone &rarr; Baixo</strong> ou ative o ajuste manual em <strong>Nível Gravação Áudio</strong>.</li>
+        <li><strong><em>My Voice Canceling</em>:</strong> Se estiver a filmar uma apresentação e quiser reduzir a voz de quem segura a câmara atrás da lente, pode ativar <em>Anulação Minha Voz</em> no menu de microfone (lembre-se de desligar quando narrar!).</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="s7">
+      <h2>7. Transferir clipes (<code>M4ROOT/CLIP</code>), Micro-HDMI e <em>Imaging Edge Mobile</em></h2>
+      <ul>
+        <li><strong>Transferência mais rápida e segura (leitor de cartões SD):</strong>
+          <ol>
+            <li>Confirme que o <strong>LED ACCESS vermelho está completamente apagado</strong> e <strong>feche o ecrã LCD</strong> para desligar a câmara.</li>
+            <li>Retire o cartão SDXC e insira-o num leitor de cartões USB 3.0 do computador do Estúdio 4C.</li>
+            <li>Abra a pasta <strong><code>PRIVATE &rarr; M4ROOT &rarr; CLIP</code></strong> — é aí que se encontram os vídeos <strong>XAVC S 4K / HD</strong> (<code>.MP4</code>)! <em>(A pasta <code>DCIM</code> guarda apenas fotografias.)</em></li>
+            <li>Copie todos os ficheiros pretendidos para o computador/NAS antes de editar e <strong>ejete o cartão com segurança</strong> no Windows/macOS.</li>
+          </ol>
+        </li>
+        <li><strong>Ligação direta por cabo Multi/Micro-USB:</strong> Pode ligar a porta Multi/Micro-USB (atrás do ecrã LCD) ao PC e selecionar <em>Ligação USB</em> no ecrã da câmara para copiar a mesma pasta <code>PRIVATE/M4ROOT/CLIP</code>.</li>
+        <li><strong>Saída Micro-HDMI (Tipo D) em direto ou reprodução:</strong> Ligue um cabo <strong>Micro-HDMI para HDMI</strong> a um televisor, projetor ou placa de captura. Se o projetor for apenas Full HD e não mostrar imagem, defina <strong>Menu &rarr; Configuração &rarr; Ligação &rarr; Resolução HDMI &rarr; 1080p</strong> (ou <em>Auto</em>). Para usar a câmara como fonte de estúdio/streaming limpa, desative <strong>Info Exibição HDMI</strong> (<em>Clean HDMI</em>).</li>
+        <li><strong>Wi-Fi / NFC com <em>Imaging Edge Mobile</em>:</strong> Em <strong>Menu &rarr; Sem fios &rarr; Controlo c/ Smartphone</strong> (ou encostando um telemóvel Android com NFC ao símbolo NFC no topo), pode ver a imagem ao vivo e disparar gravação à distância. Para transferir clipes por Wi-Fi para o telemóvel, ative previamente <strong>Gravação Dupla MP4</strong> (os ficheiros 4K 100 Mbps originais copiam-se sempre pelo cartão SDXC).</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 8 -->
+    <section id="s8">
+      <h2>8. 5 Projetos práticos para a sala de aula</h2>
+      <p>Cinco propostas alinhadas com o Estúdio 4C e o currículo do CTE para dominar estabilização, áudio, planos telefoto e produção 4K:</p>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 1 — &laquo;Reportagem em Movimento com B.O.SS&raquo;</h3><div class="proj-badges"><span class="lvl">Iniciante · 30 min</span></div></div>
+        <p><strong>Configuração:</strong> <code>XAVC S HD 50p</code> (ou <code>4K 25p</code>) · <em>SteadyShot Ativo</em> · Alça de mão ajustada.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Filmar um percurso contínuo de 60 segundos pelos espaços da escola/CTE em plano-sequência caminhando suavemente (joelhos fletidos), comparando no ecrã a estabilidade do gimbal ótico interno B.O.SS em grande angular (26,8 mm) vs. zoom médio.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 2 — &laquo;Entrevista de Estúdio 4K com Microfone 3,5 mm&raquo;</h3><div class="proj-badges"><span class="lvl">Iniciante · 45 min</span></div></div>
+        <p><strong>Configuração:</strong> <code>XAVC S 4K 100 Mbps</code> · Tripé 1/4&quot; · Microfone de lapela/direcional 3,5 mm TRS + auscultadores.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Enquadrar o entrevistado segundo a regra dos terços, travar foco e exposição no rosto através do ecrã tátil, ajustar o nível de áudio ouvindo nos auscultadores e usar a resolução 4K na edição para criar dois planos (médio e grande plano) a partir de uma única câmara!</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 3 — &laquo;Cobertura de Evento ou Palestra Escolar (Zoom 20×)&raquo;</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 45 min</span></div></div>
+        <p><strong>Configuração:</strong> <code>XAVC S 4K 60 Mbps</code> ou <code>HD 50p</code> · Tripé nivelado · Adaptador AC em <code>DC IN</code>.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Posicionar a câmara no fundo do auditório/sala, testar transições suaves entre plano geral (26,8 mm) e grande plano do orador com o zoom ótico 20× usando a alavanca W/T devagar, garantindo gravação contínua sem trocar de bateria.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 4 — &laquo;Demonstração Técnica ou Laboratorial em 4K&raquo;</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 40 min</span></div></div>
+        <p><strong>Configuração:</strong> <code>XAVC S 4K 100 Mbps</code> · Tripé inclinado sobre bancada · Foco manual no ecrã tátil.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Gravar em detalhe extremo uma montagem eletrónica, experiência de Física/Química ou procedimento técnico, bloqueando o foco manual na zona da bancada para que a entrada e saída das mãos não façam a objetiva desfocar.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 5 — &laquo;Telejornal Escolar em Direto com Micro-HDMI + Dupla MP4&raquo;</h3><div class="proj-badges"><span class="lvl adv">Avançado · 60 min</span></div></div>
+        <p><strong>Configuração:</strong> <code>XAVC S HD 50p</code> + <em>Gravação Dupla MP4</em> · Micro-HDMI (<em>Clean HDMI</em>) ligado a OBS/monitor.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Montar um pequeno cenário de noticiário no Estúdio 4C, enviar o sinal limpo via Micro-HDMI para monitorização/OBS Studio enquanto grava no cartão SDXC em simultâneo, e partilhar rapidamente um clipe de bastidores via <em>Imaging Edge Mobile</em>.</p>
+      </div>
+
+      <h3 id="s8-inter">Ideias interdisciplinares para professores</h3>
+      <ul>
+        <li><strong>Multimédia, Comunicação e Artes:</strong> curtas-metragens 4K, entrevistas, documentários escolares e cobertura de exposições ou concertos.</li>
+        <li><strong>Ciências, Física, Química e Tecnologia:</strong> registo nítido de reações, protótipos de robótica e montagens de eletrónica para análise quadro a quadro na sala.</li>
+        <li><strong>Português, Línguas Estrangeiras e Cidadania:</strong> telejornais em português/inglês/francês, debates gravados e avaliação de expressão oral.</li>
+        <li><strong>Educação Física e Desporto Escolar:</strong> gravação em Full HD 50p com zoom ótico 20× e estabilização B.O.SS para análise técnica de gestos desportivos.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 9 -->
+    <section id="s9">
+      <h2>9. Arrumação em <code>D1.4C-MF-G03</code>, checklist e registo</h2>
+      <p>Nos últimos 3 minutos da aula, siga esta rotina obrigatória antes de guardar a Sony 4K Handycam FDR-AX43A no <strong>Estúdio 4C</strong>:</p>
+      <ol>
+        <li><strong>Copiar e verificar os clipes:</strong> Confirme no computador que todos os vídeos de <code>PRIVATE/M4ROOT/CLIP</code> abrem sem falhas antes de apagar o cartão.</li>
+        <li><strong>Aguardar LED ACCESS apagado e fechar o ecrã LCD:</strong> Verifique que as cortinas automáticas da objetiva ZEISS fecharam totalmente.</li>
+        <li><strong>Retirar cabos e acessórios externos:</strong> Desligue microfone 3,5 mm, auscultadores, cabo Micro-HDMI/USB e retire a sapata rápida do tripé da rosca inferior de 1/4&quot;.</li>
+        <li><strong>Conferir bateria e arrumar em <code>D1.4C-MF-G03</code>:</strong> Se a bateria <code>NP-FV70A</code> ficou abaixo de 30%, avise o docente/equipa CTE ou deixe-a a carregar com o adaptador AC (<code>DC IN</code>, LCD fechado). Guarde o conjunto limpo em <code>D1.4C-MF-G03</code>.</li>
+      </ol>
+
+      <h3 id="s9-1">9.1 Checklist interativa de utilização e devolução</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="ax43-u1"><span><strong>Início:</strong> Lente ZEISS limpa sem tocar, cartão <strong>SDXC U3/V30</strong> inserido e alça de mão ajustada (ou tripé 1/4&quot; travado).</span></label></li>
+        <li><label><input type="checkbox" id="ax43-u2"><span><strong>Áudio:</strong> Com microfone externo 3,5 mm ou MI Shoe, som testado e monitorizado com <strong>auscultadores 3,5 mm</strong>.</span></label></li>
+        <li><label><input type="checkbox" id="ax43-u3"><span><strong>Transferência segura:</strong> Vídeos copiados de <code>PRIVATE/M4ROOT/CLIP</code>; cartão retirado apenas com <strong>LED ACCESS apagado</strong>.</span></label></li>
+        <li><label><input type="checkbox" id="ax43-u4"><span><strong>Encerramento:</strong> Ecrã LCD 3,0&quot; fechado (câmara desligada) e cortinas automáticas da objetiva fechadas.</span></label></li>
+        <li><label><input type="checkbox" id="ax43-u5"><span><strong>Acessórios limpos:</strong> Tampa da sapata MI Shoe no lugar; sem cabos, microfones nem sapata de tripé presos.</span></label></li>
+        <li><label><input type="checkbox" id="ax43-u6"><span><strong>Arrumação:</strong> Kit completo (câmara + <code>NP-FV70A</code> + adaptador AC) devolvido à gaveta <code>D1.4C-MF-G03</code> (Estúdio 4C).</span></label></li>
+      </ul>
+      <button class="reset" type="button" id="resetChecklist">Limpar lista</button>
+      <button class="reset" type="button" onclick="window.print()">Imprimir manual / ficha</button>
+
+      <h3 id="s9-2">9.2 Registo de requisição (<code>INV-053</code> · Estúdio 4C · <code>D1.4C-MF-G03</code>)</h3>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Aluno / Professor</th><th>Cartão SDXC usado</th><th>Bateria / Kit Completo?</th><th>Estado da Lente / Observações</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual de Utilizador Sony 4K Handycam FDR-AX43A (<code>INV-053</code> · <code>D1.4C-MF-G03</code>) · <a href="index.html">&larr; Página da FDR-AX43A</a> · <a href="../index.html">Portal CTE</a>
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var KEY = "sony-fdr-ax43a-manual-check";
+  var TTL_MS = 4 * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("ul.check input"));
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+    });
+  });
+  var resetBtn = document.getElementById("resetChecklist");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      boxes.forEach(function(b) { b.checked = false; });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

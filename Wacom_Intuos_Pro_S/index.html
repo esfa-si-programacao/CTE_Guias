@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wacom Intuos Pro S — Ajuda Online (CTE Informático)</title>
+<meta name="description" content="Ajuda rápida para usar a Mesa Digitalizadora Wacom Intuos Pro S (INV-042 · Estúdio SC - LMAS): drivers Wacom, mapeamento para 1 ou 2 ecrãs, ExpressKeys, Touch Ring, Pro Pen 2 e substituição de pontas.">
+<meta property="og:title" content="Wacom Intuos Pro S — Desenhar e editar na aula (CTE)">
+<meta property="og:description" content="Ajuda rápida para operar as 5 mesas digitalizadoras Wacom Intuos Pro S (INV-042): USB-C/Bluetooth, Wacom Center, ExpressKeys, Pro Pen 2 (8192 níveis) e troca de pontas.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='9' y='16' width='46' height='32' rx='5' fill='%231F2A36' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='32' r='4.5' fill='none' stroke='%234CE0F5' stroke-width='2.2'/%3E%3Crect x='26' y='21' width='24' height='22' rx='2' fill='rgba(18,135,111,0.38)' stroke='%23CCCC65' stroke-width='1.6'/%3E%3Cpath d='M34 40 L52 14' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --blue: #1D63B8;
+  --blue-text: #18539B;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --purple: #6C3483;
+  --purple-text: #5B2C6F;
+  --purple-soft: #F4ECF7;
+  --amber: #B9770E;
+  --amber-soft: #FEF9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.88rem; padding: 8px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.topbar-in { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+
+header.hero { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; padding: 24px 20px 28px; border-bottom: 4px solid var(--acc); }
+.hero-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 24px; }
+.hero-media { width: 138px; height: 106px; border-radius: 14px; background: #fff; border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 6px; }
+.hero-media.svg-fallback { background: rgba(255,255,255,0.07); }
+.hero-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.hero-copy { flex: 1; min-width: 0; }
+.hero h1 { margin: 0; font-size: clamp(1.52rem, 3.5vw, 2.3rem); line-height: 1.14; }
+.hero .sub { color: #D4E1EE; font-size: 1.02rem; margin: 8px 0 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.btn-hero-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: var(--acc-btn); border: 2px solid var(--acc-btn); color: #fff; font-weight: 700; font-size: 0.96rem; padding: 10px 20px; border-radius: 9px; transition: background 0.15s ease, transform 0.15s ease; }
+.btn-hero-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); transform: translateY(-1px); }
+.btn-hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.55); color: #fff; font-weight: 700; font-size: 0.96rem; padding: 10px 18px; border-radius: 9px; transition: background 0.15s ease, border-color 0.15s ease; }
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.18); border-color: #fff; }
+.btn-hero-ai { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: rgba(108, 52, 131, 0.52); border: 1.5px solid rgba(226, 184, 248, 0.65); color: #F6E9FC; font-weight: 700; font-size: 0.96rem; padding: 10px 18px; border-radius: 9px; transition: background 0.15s ease, border-color 0.15s ease; }
+.btn-hero-ai:hover { background: rgba(108, 52, 131, 0.82); border-color: #F6E9FC; }
+.btn-hero-ai-soon { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 6px; background: rgba(108, 52, 131, 0.28); border: 1.5px dashed rgba(226, 184, 248, 0.65); color: #F0DAF9; font-weight: 700; font-size: 0.88rem; padding: 10px 15px; border-radius: 9px; cursor: default; }
+
+main.container { max-width: 1120px; width: 100%; margin: 18px auto 28px; padding: 0 20px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.card-section { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(31,42,54,0.05); }
+.sec-head { background: var(--light); border-bottom: 1px solid var(--line); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sec-head h2 { margin: 0; font-size: 1.14rem; color: var(--dark); }
+.sec-head p { margin: 2px 0 0; font-size: 0.88rem; color: var(--grey); }
+.sec-body { padding: 14px 18px; }
+
+.percurso-grid { display: grid; grid-template-columns: 278px 1fr; gap: 14px; align-items: stretch; }
+.steps-right { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.step-card { border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 11px; padding: 12px 14px; background: #FAFBFD; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.step-card.step-lead { border-top-color: var(--acc); background: #fff; }
+.step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--dark); color: #fff; font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-lead .step-num { background: var(--acc-btn); }
+.step-card h3 { margin: 0; font-size: 0.98rem; color: var(--dark); }
+.step-card p { margin: 3px 0 0; font-size: 0.88rem; color: var(--grey); }
+.step-links { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 7px; border-top: 1px solid var(--line); }
+.action-link { font-size: 0.88rem; font-weight: 700; color: var(--acc-text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.action-link:hover { text-decoration: underline; }
+.action-link.teal { color: var(--teal-text); }
+
+.quick-visual { background: var(--light); border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.qv-item { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font-size: 0.81rem; line-height: 1.3; }
+.qv-key { min-width: 82px; text-align: center; font-weight: 800; font-size: 0.7rem; padding: 3px 6px; border-radius: 5px; background: var(--dark); color: #fff; flex-shrink: 0; }
+.qv-key.acc { background: var(--acc-btn); }
+.qv-key.teal { background: var(--teal-text); }
+.qv-key.red { background: var(--red-text); }
+.qv-desc { color: var(--dark); font-weight: 600; }
+
+.shortcuts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.shortcut-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 12px; padding: 12px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-shadow: 0 3px 10px rgba(31,42,54,0.04); }
+.shortcut-card.red { border-top-color: var(--red); }
+.shortcut-card.purple { border-top-color: var(--purple); }
+.shortcut-card h3 { margin: 0 0 3px; font-size: 0.98rem; color: var(--dark); }
+.shortcut-card p { margin: 0; font-size: 0.88rem; color: var(--grey); }
+.shortcut-note { margin-top: 4px !important; font-size: 0.84rem !important; color: var(--dark) !important; font-weight: 600; }
+.soon-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 4px 10px; border-radius: 999px; background: var(--purple-soft); border: 1px solid #D7BDE2; color: var(--purple-text); font-size: 0.82rem; font-weight: 700; }
+.shortcut-alt { display: block; margin-top: 5px; font-size: 0.875rem; font-weight: 600; color: var(--teal-text); text-decoration: none; }
+.shortcut-alt:hover { text-decoration: underline; }
+
+.diag-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
+.diag-sub { margin: 0 0 8px; font-size: 0.94rem; color: var(--dark); }
+.led-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+.led-btn { font: inherit; font-size: 0.86rem; font-weight: 600; padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--light); color: var(--dark); cursor: pointer; display: flex; align-items: center; gap: 7px; text-align: left; transition: all 0.14s ease; }
+.led-btn:hover, .led-btn.active { border-color: var(--dark); background: #fff; box-shadow: 0 3px 8px rgba(31,42,54,0.08); }
+
+.diag-panel { border: 1.5px solid var(--line); border-left: 5px solid var(--teal); border-radius: 10px; padding: 13px 15px; background: var(--teal-soft); }
+.diag-panel.warn { border-left-color: var(--acc); background: var(--acc-soft); }
+.diag-panel.danger { border-left-color: var(--red); background: var(--red-soft); }
+.diag-panel.ok { border-left-color: var(--green); background: var(--green-soft); }
+.diag-panel h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--dark); }
+.diag-panel p { margin: 0 0 6px; font-size: 0.9rem; }
+.diag-panel p:last-child { margin-bottom: 0; }
+.diag-help-foot { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(31,42,54,0.22); font-size: 0.88rem; color: var(--dark); }
+.diag-help-foot a { color: var(--teal-text); font-weight: 700; text-decoration: none; }
+.diag-help-foot a:hover { text-decoration: underline; }
+
+.sym-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.sym-btn { font: inherit; font-size: 0.88rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--dark); cursor: pointer; transition: all 0.14s ease; }
+.sym-btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.sym-btn.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+.docs-list { list-style: none; margin: 0; padding: 0; }
+.doc-row { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; padding: 9px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.doc-row:first-child { padding-top: 0; }
+.doc-row:last-child { padding-bottom: 0; border-bottom: none; }
+.doc-title { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+.doc-formats { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fmt-link { font-size: 0.875rem; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--light); color: var(--dark); white-space: nowrap; transition: border-color 0.14s ease, background 0.14s ease; }
+.fmt-link:hover { border-color: var(--acc-btn); color: var(--acc-text); background: var(--acc-soft); }
+.fmt-link.web { background: var(--teal-soft); border-color: #B9DEE4; color: var(--teal-text); }
+.fmt-link.web:hover { background: #D7EEF2; }
+.fmt-link.quiz { background: var(--green-soft); border-color: #B7DEC8; color: var(--green-text); }
+.fmt-link.quiz:hover { background: #D6EFE1; }
+
+.check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; list-style: none; padding: 0; margin: 0; }
+.check-grid label { display: flex; gap: 9px; align-items: flex-start; background: var(--light); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 0.88rem; }
+.check-grid input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+.check-grid input:checked + span { color: var(--grey); text-decoration: line-through; }
+.return-ready { margin-top: 14px; padding: 12px 15px; border-radius: 9px; background: var(--green-soft); border: 1.5px solid var(--green); color: #124C2A; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: 0.94rem; }
+
+.btn { font: inherit; font-size: 0.88rem; font-weight: 700; border: 1.5px solid var(--line); background: #fff; color: var(--dark); padding: 7px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-green { background: var(--green-text); border-color: var(--green-text); color: #fff; }
+.btn-green:hover { background: #12542D; border-color: #12542D; color: #fff; }
+
+.details-stack { display: flex; flex-direction: column; gap: 10px; }
+details.fold-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(31,42,54,0.04); }
+details.fold-box summary { list-style: none; cursor: pointer; padding: 14px 20px; font-weight: 700; font-size: 1rem; color: var(--dark); background: var(--light); display: flex; align-items: center; gap: 10px; }
+details.fold-box summary::-webkit-details-marker { display: none; }
+details.fold-box summary::before { content: "▸"; display: inline-block; color: var(--acc-text); font-size: 1.05rem; transition: transform 0.15s ease; }
+details.fold-box[open] summary::before { transform: rotate(90deg); }
+details.fold-box[open] summary { border-bottom: 1px solid var(--line); }
+.fold-body { padding: 14px 20px; font-size: 0.92rem; }
+.fold-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.fold-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.specs-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+.specs-list li { font-size: 0.9rem; color: var(--text); }
+.specs-list strong { color: var(--dark); }
+
+.ext-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 20px; }
+.ext-list li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.ext-list a { font-size: 0.9rem; font-weight: 700; color: var(--teal-text); text-decoration: none; }
+.ext-list a:hover { text-decoration: underline; color: var(--acc-text); }
+.ext-list p { margin: 1px 0 0; font-size: 0.85rem; color: var(--grey); }
+
+footer { text-align: center; padding: 16px 20px 96px; font-size: 0.88rem; color: var(--grey); border-top: 1px solid var(--line); background: #fff; }
+footer a { color: var(--teal-text); font-weight: 700; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.footer-contact { margin: 0 0 8px; color: var(--dark); font-weight: 600; }
+
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); transition: transform 0.15s ease, background 0.15s ease; }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 960px) {
+  .percurso-grid { grid-template-columns: 1fr; }
+  .diag-grid, .shortcuts-grid, .ext-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  header.hero { padding: 16px 14px 18px; }
+  .hero-inner { gap: 12px; align-items: flex-start; }
+  .hero-media { width: 94px; height: 74px; padding: 4px; border-radius: 10px; }
+  .hero h1 { font-size: 1.36rem; }
+  .hero .sub { font-size: 0.92rem; }
+  .hero-actions { margin-top: 10px; gap: 8px; }
+  .btn-hero-primary, .btn-hero-secondary, .btn-hero-ai, .btn-hero-ai-soon { width: 100%; padding: 9px 16px; }
+  .fab-help { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 0.84rem; }
+  main.container { margin: 12px auto 20px; padding: 0 12px; gap: 11px; }
+  .sec-head { padding: 9px 14px; }
+  .sec-body { padding: 10px 14px; }
+  .steps-right { grid-template-columns: 1fr; gap: 8px; }
+  .step-card { padding: 10px 12px; gap: 6px; }
+  .shortcuts-grid { gap: 8px; }
+  .shortcut-card { padding: 10px 13px; gap: 6px; }
+  .diag-grid { gap: 12px; }
+  .diag-panel { padding: 10px 12px; }
+  .check-grid { grid-template-columns: 1fr; gap: 6px; }
+  .check-grid label { padding: 7px 10px; }
+  .led-buttons { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .led-btn { padding: 7px 8px; font-size: 0.82rem; }
+  .sym-btn { padding: 5px 10px; font-size: 0.84rem; }
+  .ext-list { gap: 4px; }
+  .ext-list li { padding: 4px 0; }
+  details.fold-box summary { padding: 11px 14px; }
+}
+@media print {
+  .fab-help { display: none !important; }
+  footer { padding-bottom: 20px; }
+}
+</style>
+<link rel="stylesheet" href="../cte-leds.css">
+<link rel="stylesheet" href="../cte-hub.css">
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">&larr; Portal CTE</a> &rsaquo; Wacom Intuos Pro S</nav>
+    <span>CTE Informático</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-media" id="heroMedia">
+      <!-- FASE 3 (P1): pode substituir wacom_intuos_pro_s.jpg por fotografia real de uma das 5 unidades PTH-460 do Estúdio SC - LMAS -->
+      <img src="wacom_intuos_pro_s.jpg" alt="Mesa Digitalizadora Wacom Intuos Pro S com caneta Wacom Pro Pen 2" id="heroImg">
+      <svg id="heroSvgFallback" hidden viewBox="0 0 140 96" width="110" height="76" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="12" width="124" height="72" rx="8" fill="rgba(18,135,111,0.38)" stroke="#fff"/>
+        <circle cx="28" cy="48" r="10" stroke="#4CE0F5"/>
+        <circle cx="28" cy="48" r="3" fill="#fff" stroke="none"/>
+        <rect x="46" y="20" width="76" height="56" rx="3" fill="rgba(255,255,255,0.08)" stroke="#CCCC65" stroke-width="1.5"/>
+        <line x1="68" y1="68" x2="112" y2="22" stroke="#fff" stroke-width="3.2"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <h1>Usar a Wacom Intuos Pro S na aula</h1>
+      <p class="sub">Da ligação USB-C/Bluetooth e mapeamento de ecrãs aos ExpressKeys, Touch Ring e Pro Pen 2, em 5 passos.</p>
+      <div class="hero-actions">
+        <a class="btn-hero-primary" href="#percurso">Começar aqui</a>
+        <a class="btn-hero-secondary" href="#diagnostico">Algo não funciona?</a>
+        <a class="btn-hero-ai" id="heroAiLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Perguntar à IA &#8599;</a>
+        <span class="btn-hero-ai-soon" id="heroAiSoon" title="O caderno NotebookLM está em preparação">Assistente IA · em preparação</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. PERCURSO EM 5 PASSOS -->
+  <section class="card-section" id="percurso">
+    <div class="sec-head">
+      <div>
+        <h2>Percurso recomendado (5 passos)</h2>
+        <p>Siga esta ordem antes de desenhar, retocar ou modelar numa das 5 mesas digitalizadoras Wacom Intuos Pro S (<code>INV-042</code> · Estúdio SC - LMAS).</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="percurso-grid">
+        <article class="step-card step-lead">
+          <div>
+            <div class="step-head"><span class="step-num">1</span><h3>Ver o essencial (1 min)</h3></div>
+            <p>4 regras vitais para proteger a superfície ativa, a Pro Pen 2 e as pontas.</p>
+          </div>
+          <!-- FASE 3 (Vídeo): quando gravar o vídeo curto (60-90 s), pode substituir .quick-visual por:
+          <div class="video-box">
+            <video controls preload="metadata" src="Como_Usar_a_Wacom_Intuos_Pro_S.mp4#t=0.5">
+              <track kind="captions" src="Como_Usar_a_Wacom_Intuos_Pro_S.vtt" srclang="pt" label="Português" default>
+            </video>
+          </div>
+          -->
+          <div class="quick-visual" aria-label="4 regras vitais da Wacom Intuos Pro S">
+            <div class="qv-item"><span class="qv-key red">SÓ PRO PEN 2</span><span class="qv-desc">Sem pilhas; NUNCA usar canetas comuns na mesa!</span></div>
+            <div class="qv-item"><span class="qv-key acc">1 ECRÃ + PROP.</span><span class="qv-desc">Mapear p/ 1 monitor e ativar «Forçar proporções»</span></div>
+            <div class="qv-item"><span class="qv-key teal">TOUCH OFF</span><span class="qv-desc">Desligar interruptor Touch lateral p/ evitar a palma</span></div>
+            <div class="qv-item"><span class="qv-key">PONTAS NOVAS</span><span class="qv-desc">Trocar ponta gasta c/ extrator da base do suporte</span></div>
+          </div>
+          <div class="step-links">
+            <a class="action-link" href="Wacom_Intuos_Pro_S_Infografico_Inicio_Rapido.html">Guia de Início Rápido &rarr;</a>
+          </div>
+        </article>
+
+        <div class="steps-right">
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">2</span><h3>Tirar a Carta de Operador</h3></div>
+              <p>8 perguntas sobre segurança da superfície, drivers, mapeamento de ecrãs, Touch ON/OFF e troca de pontas.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link" href="Wacom_Intuos_Pro_S_Quiz_Habilitacao.html">Fazer o quiz &rarr;</a>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">3</span><h3>Ligar (USB-C / BT) e Drivers</h3></div>
+              <p>Confirmar driver Wacom instalado, ligar por USB-C (ou Bluetooth com cabo desligado) e testar pressão.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link teal" href="Wacom_Intuos_Pro_S_Manual_Utilizador.html#s4">Ligação e drivers &rarr;</a>
+              <a class="action-link teal" href="Wacom_Intuos_Pro_S_Manual_Utilizador.html#s5">Mapeamento 1 ou 2 ecrãs &rarr;</a>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">4</span><h3>ExpressKeys, Touch Ring e Pontas</h3></div>
+              <p>Requisitar unidade, configurar os 6 ExpressKeys + 4 funções do Touch Ring e inspecionar a ponta da Pro Pen 2.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link" id="reqLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Requisitar &#8599;</a>
+              <a class="action-link teal" href="Wacom_Intuos_Pro_S_Manual_Utilizador.html#s6">ExpressKeys e Touch Ring &rarr;</a>
+              <a class="action-link teal" href="Wacom_Intuos_Pro_S_Manual_Utilizador.html#s7">Trocar pontas (10 un.) &rarr;</a>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">5</span><h3>Limpar e devolver o kit completo</h3></div>
+              <p>6 verificações: mesa limpa sem riscos, Pro Pen 2 no suporte com pontas, cabo USB-C e Bluetooth desligado.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link" href="#devolucao">Abrir checklist &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PRECISO DE... (3 ATALHOS) -->
+  <section aria-label="Atalhos rápidos">
+    <div class="shortcuts-grid">
+      <div class="shortcut-card red">
+        <div>
+          <h3>Algo não funciona</h3>
+          <p>Veja a causa e solução pelo LED de estado (USB/Bluetooth/bateria) ou pelo sintoma ao desenhar.</p>
+        </div>
+        <a class="action-link" href="#diagnostico">Abrir diagnóstico &rarr;</a>
+      </div>
+
+      <div class="shortcut-card">
+        <div>
+          <h3>Ideias para a aula</h3>
+          <p>5 projetos práticos: treino de pressão/inclinação, ilustração digital, retoque fotográfico, escultura 3D e quadro de explicações.</p>
+        </div>
+        <a class="action-link teal" href="Wacom_Intuos_Pro_S_Manual_Utilizador.html#s8">Ver projetos e aulas &rarr;</a>
+      </div>
+
+      <div class="shortcut-card purple">
+        <div>
+          <h3>Perguntar à IA</h3>
+          <p>Assistente NotebookLM baseado nos manuais e boas práticas da Wacom Intuos Pro S do CTE.</p>
+          <p class="shortcut-note" id="aiSoonText"><span class="soon-pill">Em preparação</span></p>
+          <p class="shortcut-note" id="aiAccountNote" hidden>Requer conta Google da escola.</p>
+        </div>
+        <div>
+          <a class="action-link" id="aiLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir assistente IA &#8599;</a>
+          <a class="shortcut-alt" href="#diagnostico">Entretanto, use o diagnóstico rápido &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DIAGNÓSTICO RÁPIDO -->
+  <section class="card-section" id="diagnostico">
+    <div class="sec-head">
+      <div>
+        <h2>Diagnóstico rápido</h2>
+        <p>Selecione o estado do LED junto ao Touch Ring / porta USB-C ou o problema observado no software.</p>
+      </div>
+      <a class="btn" href="Wacom_Intuos_Pro_S_Manual_Tecnico.html#t5">Tabela completa (10 casos) &rarr;</a>
+    </div>
+    <div class="sec-body">
+      <!-- FASE 3 (P1): locais previstos para fotografias reais de apoio no diagnóstico:
+           wacom_lateral_interruptores.jpg (lateral esquerda: USB-C, interruptor Touch ON/OFF, botão Power e orifício Reset)
+           wacom_suporte_pontas.jpg (suporte da Pro Pen 2 aberto mostrando as 10 pontas e o orifício extrator na base) -->
+      <div class="diag-grid">
+        <div>
+          <h3 class="diag-sub">1. LED de estado (USB / Bluetooth / Bateria)</h3>
+          <div class="led-buttons" id="ledButtons">
+            <button type="button" class="led-btn active" data-led="usb_white" data-led-desc="Branco fixo (ligada por USB-C, carregada)" aria-pressed="true"><span class="led-orb led-pat-solid-white"></span>Branco fixo (USB)</button>
+            <button type="button" class="led-btn" data-led="bt_solid" data-led-desc="Azul fixo (ligada via Bluetooth)" aria-pressed="false"><span class="led-orb led-pat-solid-blue"></span>Azul fixo (Bluetooth)</button>
+            <button type="button" class="led-btn" data-led="bt_pair" data-led-desc="Azul a piscar (emparelhamento ou reconexão BT)" aria-pressed="false"><span class="led-orb led-pat-flash-blue"></span>Azul a piscar (BT)</button>
+            <button type="button" class="led-btn" data-led="chg_amber" data-led-desc="Laranja fixo (a carregar bateria por USB-C)" aria-pressed="false"><span class="led-orb led-pat-solid-amber"></span>Laranja fixo (Carga)</button>
+            <button type="button" class="led-btn" data-led="bat_low" data-led-desc="Laranja a piscar (bateria fraca ≤ 10%)" aria-pressed="false"><span class="led-orb led-pat-blink-amber-fast"></span>Laranja a piscar</button>
+            <button type="button" class="led-btn" data-led="off" data-led-desc="LED apagado (desligada ou suspensa)" aria-pressed="false"><span class="led-orb led-pat-off"></span>Apagado (Sem luz)</button>
+          </div>
+          <div class="diag-panel" id="ledResult" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <h3 class="diag-sub">2. Problema ao desenhar ou configurar</h3>
+          <div class="sym-pills" id="symButtons">
+            <button type="button" class="sym-btn active" data-sym="nopressure" aria-pressed="true">Sem sensibilidade à pressão</button>
+            <button type="button" class="sym-btn" data-sym="twoscreens" aria-pressed="false">Cursor atravessa 2 ecrãs / distorce</button>
+            <button type="button" class="sym-btn" data-sym="palmtouch" aria-pressed="false">Palma da mão mexe no ecrã</button>
+            <button type="button" class="sym-btn" data-sym="nopen" aria-pressed="false">Pro Pen 2 não responde</button>
+            <button type="button" class="sym-btn" data-sym="btfail" aria-pressed="false">Bluetooth não emparelha</button>
+            <button type="button" class="sym-btn" data-sym="scratch" aria-pressed="false">Ponta gasta ou a arranhar</button>
+            <button type="button" class="sym-btn" data-sym="keys" aria-pressed="false">ExpressKeys / Touch Ring errados</button>
+            <button type="button" class="sym-btn" data-sym="lefthand" aria-pressed="false">Usar com a mão esquerda</button>
+          </div>
+          <div class="diag-panel warn" id="symResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DOCUMENTOS (LINHAS COMPACTAS) -->
+  <section class="card-section" id="documentos">
+    <div class="sec-head">
+      <div>
+        <h2>Documentos</h2>
+        <p>Versões web para consultar no ecrã e guia A4 pronto a imprimir e plastificar para o Estúdio SC - LMAS.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <ul class="docs-list">
+        <li class="doc-row">
+          <span class="doc-title">Guia de Início Rápido</span>
+          <div class="doc-formats">
+            <a class="fmt-link web" href="Wacom_Intuos_Pro_S_Infografico_Inicio_Rapido.html">Ver online (A4)</a>
+            <a class="fmt-link" href="Wacom_Intuos_Pro_S_Guia_Inicio_Rapido.pdf">PDF · 189 KB</a>
+          </div>
+        </li>
+        <li class="doc-row">
+          <span class="doc-title">Manual de Utilizador e Projetos Criativos</span>
+          <div class="doc-formats">
+            <a class="fmt-link web" href="Wacom_Intuos_Pro_S_Manual_Utilizador.html">Ver online</a>
+          </div>
+        </li>
+        <li class="doc-row">
+          <span class="doc-title">Carta de Operador (Quiz)</span>
+          <div class="doc-formats">
+            <a class="fmt-link quiz" href="Wacom_Intuos_Pro_S_Quiz_Habilitacao.html">Fazer o quiz</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. CHECKLIST DE DEVOLUÇÃO -->
+  <section class="card-section" id="devolucao">
+    <div class="sec-head">
+      <div>
+        <h2>Checklist de devolução do kit</h2>
+        <p>Confirme os 6 pontos antes de devolver a mesa ao Estúdio SC - LMAS (as marcações limpam-se automaticamente ao fim de 4 h).</p>
+      </div>
+      <button class="btn" type="button" id="hubResetCheck">Limpar marcações</button>
+    </div>
+    <div class="sec-body">
+      <!-- FASE 3 (P1): descomentar quando fornecer a fotografia real do kit completo arrumado (mesa + Pro Pen 2 + suporte + cabo USB-C)
+      <figure style="margin:0 0 14px">
+        <img src="wacom_kit_completo.jpg" alt="Kit Wacom Intuos Pro S arrumado com Pro Pen 2, suporte de pontas e cabo USB-C" loading="lazy" style="width:100%;max-width:680px;border-radius:10px;border:1px solid var(--line)">
+      </figure>
+      -->
+      <ul class="check-grid">
+        <li><label><input type="checkbox" id="wac-c1"><span><strong>1. Superfície limpa e seca:</strong> Sem pó, restos de borracha nem objetos pousados sobre a área ativa da mesa.</span></label></li>
+        <li><label><input type="checkbox" id="wac-c2"><span><strong>2. Pro Pen 2 completa:</strong> Caneta (sem quedas nem botões soltos) com a ponta intacta e sem desgaste excessivo.</span></label></li>
+        <li><label><input type="checkbox" id="wac-c3"><span><strong>3. Suporte e pontas sobresselentes:</strong> Base da caneta bem enroscada com as pontas padrão/feltro guardadas no interior.</span></label></li>
+        <li><label><input type="checkbox" id="wac-c4"><span><strong>4. Cabo USB-C enrolado sem vincos:</strong> Cabo original retirado pela ficha rígida e enrolado suavemente.</span></label></li>
+        <li><label><input type="checkbox" id="wac-c5"><span><strong>5. Energia e Bluetooth desligados:</strong> Se usou sem fios, desligue a mesa no botão lateral (LED apagado) para preservar bateria.</span></label></li>
+        <li><label><input type="checkbox" id="wac-c6"><span><strong>6. Confirmação do n.º de unidade e aviso ao CTE:</strong> Devolver na caixa/bolsa do Estúdio SC - LMAS e avisar se faltarem pontas ou falhar o driver.</span></label></li>
+      </ul>
+      <div class="return-ready" id="returnReadyBox" hidden>
+        <span>Tudo pronto! O kit Wacom Intuos Pro S está completo e pronto para devolução.</span>
+        <a class="btn btn-green" id="returnRegBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Registar devolução &#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECÇÕES RECOLHIDAS (DOCENTES/CTE + FICHA DO EQUIPAMENTO) -->
+  <div class="details-stack">
+    <details class="fold-box">
+      <summary>Para professores e equipa CTE</summary>
+      <div class="fold-body">
+        <ul class="fold-list">
+          <li>
+            <span><strong>Manual Técnico, Drivers, Perfis e Manutenção</strong> (instalação Windows/macOS, Windows Ink vs. WinTab, reinício do serviço Wacom, reset físico e 10 casos)</span>
+            <div class="doc-formats">
+              <a class="fmt-link web" href="Wacom_Intuos_Pro_S_Manual_Tecnico.html">Ver online</a>
+            </div>
+          </li>
+          <li>
+            <span><strong>Documento-fonte e prompts para o NotebookLM</strong> (base de conhecimento pronta a carregar quando criar o caderno)</span>
+            <div class="doc-formats">
+              <a class="fmt-link" href="Wacom_Intuos_Pro_S_Base_Conhecimento_NotebookLM.md">Markdown</a>
+            </div>
+          </li>
+          <li>
+            <span><strong>Ideias interdisciplinares</strong> (Design/Ilustração, Fotografia/Photoshop, Escultura 3D/Blender, Matemática/Quadro Digital e Edição Vídeo)</span>
+            <div class="doc-formats">
+              <a class="fmt-link web" href="Wacom_Intuos_Pro_S_Manual_Utilizador.html#s8-inter">Ver sugestões</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fold-box">
+      <summary>Ficha do equipamento</summary>
+      <div class="fold-body">
+        <!-- CONFIRMAR: confirmar nas 5 unidades do Estúdio SC - LMAS o código de modelo exato (PTH-460), numeração dos 5 kits e se o driver Wacom Center já está instalado nos postos -->
+        <ul class="specs-list">
+          <li><strong>Inventário:</strong> INV-042 · 5 unidades · Estúdio SC - LMAS (Família Audiovisual - Design)</li>
+          <li><strong>Modelo &amp; Dimensões:</strong> Wacom Intuos Pro Small (<code>PTH-460</code>) · 269 × 170 × 8,45 mm · 450 g</li>
+          <li><strong>Área Ativa &amp; Resolução:</strong> <strong>160 × 100 mm</strong> (6,3 × 3,9&quot;) · 5080 lpi · Multi-Touch c/ interruptor físico ON/OFF</li>
+          <li><strong>Caneta Incluída:</strong> <strong>Wacom Pro Pen 2</strong> (<code>KP-504E</code>) · EMR sem pilhas · <strong>8 192 níveis de pressão</strong> · inclinação &plusmn;60° · 2 botões + borracha</li>
+          <li><strong>Controlos Físicos:</strong> <strong>6 ExpressKeys</strong> personalizáveis por app + <strong>Touch Ring</strong> capacitivo com 4 funções (4 LEDs brancos) + botão central</li>
+          <li><strong>Ligações &amp; Acessórios:</strong> USB-C (cabo 2 m) + <strong>Bluetooth</strong> integrado · suporte de secretária c/ <strong>10 pontas</strong> (6 padrão + 4 feltro) e extrator na base</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- 7. SABER MAIS (LIGAÇÕES OFICIAIS) -->
+  <section class="card-section" id="saber-mais">
+    <div class="sec-head">
+      <h2>Saber mais (ligações oficiais)</h2>
+    </div>
+    <div class="sec-body">
+      <ul class="ext-list">
+        <li>
+          <a href="https://www.wacom.com/en-us/support/product-support/drivers" target="_blank" rel="noopener noreferrer">Wacom Drivers Oficiais (Windows e macOS) &#8599;</a>
+          <p>Transferência oficial do Wacom Center e drivers atualizados para a Intuos Pro S (<code>PTH-460</code>).</p>
+        </li>
+        <li>
+          <a href="https://101.wacom.com/UserHelp/en/TOC/PTH-460.html" target="_blank" rel="noopener noreferrer">Manual Oficial Interativo Wacom PTH-460 &#8599;</a>
+          <p>Guia oficial de ExpressKeys, Touch Ring, emparelhamento Bluetooth, mapeamento de ecrãs e substituição de pontas.</p>
+        </li>
+        <li>
+          <a href="https://www.wacom.com/en-us/support" target="_blank" rel="noopener noreferrer">Portal de Suporte Técnico Wacom &#8599;</a>
+          <p>Resolução de problemas de pressão, permissões macOS, Windows Ink e reset de hardware.</p>
+        </li>
+        <li>
+          <a href="https://www.wacom.com/en-us/products/pen-tablets/wacom-intuos-pro" target="_blank" rel="noopener noreferrer">Página Oficial da Linha Wacom Intuos Pro &#8599;</a>
+          <p>Características da linha Intuos Pro, acessórios compatíveis e folhas de textura.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-contact" id="footerContact" hidden></p>
+  <strong>CTE Informático</strong> · Ajuda Online Wacom Intuos Pro S (<code>INV-042</code>) · <a href="../index.html">&larr; Voltar ao Portal CTE</a>
+</footer>
+
+<a class="fab-help" href="#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script src="../cte-config.js"></script>
+<script>
+(function() {
+  var FALLBACK_CONFIG = {
+    contactoCTE: { nome: "", email: "", sala: "", horario: "" },
+    urlRequisicao: "",
+    urlRegistoDevolucao: "",
+    urlNotebookLM: "",
+    checklistValidadeHoras: 4
+  };
+  var CONFIG = (window.CTE_CONFIG && window.CTE_CONFIG.getEquipConfig)
+    ? window.CTE_CONFIG.getEquipConfig("wacom", FALLBACK_CONFIG)
+    : FALLBACK_CONFIG;
+
+  var heroImg = document.getElementById("heroImg");
+  var heroSvg = document.getElementById("heroSvgFallback");
+  var heroMedia = document.getElementById("heroMedia");
+  if (heroImg && heroSvg && heroMedia) {
+    heroImg.addEventListener("error", function() {
+      heroImg.hidden = true;
+      heroSvg.hidden = false;
+      heroMedia.classList.add("svg-fallback");
+    });
+  }
+
+  var reqLink = document.getElementById("reqLink");
+  if (reqLink && CONFIG.urlRequisicao) {
+    reqLink.href = CONFIG.urlRequisicao;
+    reqLink.hidden = false;
+  }
+
+  var aiLink = document.getElementById("aiLink");
+  var heroAiLink = document.getElementById("heroAiLink");
+  var heroAiSoon = document.getElementById("heroAiSoon");
+  var aiSoonText = document.getElementById("aiSoonText");
+  var aiAccountNote = document.getElementById("aiAccountNote");
+  if (CONFIG.urlNotebookLM) {
+    if (aiLink) { aiLink.href = CONFIG.urlNotebookLM; aiLink.hidden = false; }
+    if (heroAiLink) { heroAiLink.href = CONFIG.urlNotebookLM; heroAiLink.hidden = false; }
+    if (heroAiSoon) heroAiSoon.hidden = true;
+    if (aiSoonText) aiSoonText.hidden = true;
+    if (aiAccountNote) aiAccountNote.hidden = false;
+  } else {
+    if (aiLink) aiLink.hidden = true;
+    if (heroAiLink) heroAiLink.hidden = true;
+    if (heroAiSoon) heroAiSoon.hidden = false;
+    if (aiSoonText) aiSoonText.hidden = false;
+    if (aiAccountNote) aiAccountNote.hidden = true;
+  }
+
+  function formatContacto(includeHorario) {
+    var c = CONFIG.contactoCTE || {};
+    var parts = [];
+    if (c.nome) parts.push(c.nome);
+    if (c.email) parts.push(c.email);
+    if (c.sala) parts.push(c.sala);
+    if (includeHorario && c.horario) parts.push(c.horario);
+    return parts.join(" · ");
+  }
+
+  var footerContact = document.getElementById("footerContact");
+  var contactFull = formatContacto(true);
+  if (footerContact && contactFull) {
+    footerContact.textContent = "Contacto CTE: " + contactFull;
+    footerContact.hidden = false;
+  }
+
+  var LED_INFO = {
+    usb_white: {
+      cls: "ok",
+      title: "LED Branco fixo — Ligada por cabo USB-C e carregada",
+      meaning: "A Wacom Intuos Pro S está ligada ao computador por cabo USB-C, com a bateria carregada e pronta a desenhar sem latência.",
+      action: "O LED aumenta ligeiramente de brilho ao aproximar a Pro Pen 2 ou tocar nos botões. Se não tiver pressão no desenho, verifique o driver no Wacom Center."
+    },
+    bt_solid: {
+      cls: "ok",
+      title: "LED Azul fixo — Ligada sem fios por Bluetooth",
+      meaning: "A mesa está emparelhada e ligada via Bluetooth ao computador atual.",
+      action: "Para poupar bateria no final da aula, desligue a mesa no botão lateral de Energia. Se notar atraso em sala com muitos dispositivos, ligue o cabo USB-C."
+    },
+    bt_pair: {
+      cls: "",
+      title: "LED Azul a piscar — Emparelhamento ou reconexão Bluetooth",
+      meaning: "A piscar lento: visível para emparelhar com um novo PC («IntuosPro S»). A piscar rápido: a tentar reconectar-se ao último computador emparelhado.",
+      action: "1) Confirme que o cabo USB-C está DESLIGADO; 2) Para novo emparelhamento, mantenha premido o botão central do Touch Ring ~3 segundos até piscar azul lento; 3) Emparelhe em Definições > Bluetooth do PC."
+    },
+    chg_amber: {
+      cls: "",
+      title: "LED Laranja fixo — A carregar bateria via USB-C",
+      meaning: "A mesa está ligada por cabo USB-C e a recarregar a bateria interna (pode continuar a trabalhar normalmente enquanto carrega).",
+      action: "Quando o carregamento terminar, o LED passa a branco fixo (se ligada ao computador) ou apaga-se (se ligada a um carregador de tomada)."
+    },
+    bat_low: {
+      cls: "warn",
+      title: "LED Laranja a piscar — Bateria fraca (≤ 10%)",
+      meaning: "Em modo Bluetooth, resta menos de 10% de bateria e a ligação sem fios poderá cair em breve.",
+      action: "Ligue o cabo USB-C original ao computador: a mesa passa imediatamente para modo com fios e começa a carregar em simultâneo."
+    },
+    off: {
+      cls: "danger",
+      title: "LED completamente apagado — Desligada, suspensa ou sem bateria",
+      meaning: "A mesa está desligada, entrou em suspensão automática por inatividade (modo Bluetooth) ou está totalmente descarregada.",
+      action: "Prima o botão central do Touch Ring para acordar, ou prima o botão lateral de Energia. Se continuar apagada, ligue o cabo USB-C diretamente a uma porta USB do computador (não num hub sem energia)."
+    }
+  };
+
+  var SYM_INFO = {
+    nopressure: {
+      cls: "warn",
+      title: "A caneta move o cursor, mas desenha sem variação de pressão (traço sempre igual)",
+      cause: "Driver oficial Wacom não instalado ou parado, opção «Windows Ink» em conflito com o programa (Photoshop/Krita/Illustrator), ou pincel escolhido sem dinâmica de pressão.",
+      action: "1) Abra o Wacom Center e confirme que a Intuos Pro S aparece ligada; 2) Teste a pressão no menu Diagnóstico do driver; 3) No Wacom Center > Mapeamento, experimente ativar (ou desativar, em apps antigas) «Usar Tinta do Windows» (Windows Ink) e reinicie o programa de desenho; 4) Confirme no pincel que a variação por pressão está ligada."
+    },
+    twoscreens: {
+      cls: "warn",
+      title: "O cursor atravessa os 2 monitores e os círculos saem ovalizados",
+      cause: "Por omissão, com dois ecrãs ligados, a área ativa de 160 × 100 mm fica esticada pelos dois monitores em simultâneo, distorcendo as proporções do desenho.",
+      action: "1) Abra Wacom Center > Propriedades da Mesa > separador Mapeamento; 2) Em Área do Ecrã, escolha apenas o Monitor 1 (ou Monitor 2) em vez de «Todos os ecrãs»; 3) Marque a caixa «Forçar proporções» para que um círculo desenhado na mesa saia perfeitamente circular no ecrã!"
+    },
+    palmtouch: {
+      cls: "ok",
+      title: "A palma da mão faz zoom, roda a tela ou cria riscos acidentais",
+      cause: "A função Multi-Touch capacitiva está ativada no interruptor físico lateral da mesa.",
+      action: "Deslize o interruptor físico lateral «Touch ON/OFF» para a posição OFF. A caneta Pro Pen 2 continua a funcionar com os 8 192 níveis de pressão e inclinação, ignorando completamente a palma da mão!"
+    },
+    nopen: {
+      cls: "warn",
+      title: "A Pro Pen 2 não mexe o cursor (a mesa tem luz acesa)",
+      cause: "O serviço do driver Wacom bloqueou após suspensão do PC, falta permissão de Acessibilidade/Monitorização de Entrada no macOS, ou a ponta está gasta/mal encaixada.",
+      action: "1) Desligue e volte a ligar o cabo USB-C; 2) No Wacom Center > Definições > Reiniciar driver (ou no Windows: Serviços > reiniciar «Wacom Professional Service»); 3) Em macOS, confirme permissões da Wacom em Definições do Sistema > Privacidade e Segurança > Acessibilidade e Monitorização de Entrada; 4) Verifique se a ponta está firme."
+    },
+    btfail: {
+      cls: "warn",
+      title: "O computador não encontra a mesa por Bluetooth ou recusa emparelhar",
+      cause: "O cabo USB-C ainda está ligado ao computador (desativa o emparelhamento Bluetooth), ou a memória Bluetooth da mesa ficou presa num PC anterior.",
+      action: "1) DESLIGUE o cabo USB-C da mesa; 2) Ligue a mesa no botão lateral e mantenha premido o botão central do Touch Ring ~3 segundos até o LED piscar azul lento; 3) No PC, remova registos antigos «IntuosPro S» e emparelhe de novo; 4) Se recusar entrar em modo azul, faça Reset pressionando 10 s o pequeno orifício Reset junto ao botão de energia com um clipe."
+    },
+    scratch: {
+      cls: "danger",
+      title: "A ponta da Pro Pen 2 está muito curta, inclinada ou raspa na superfície",
+      cause: "Desgaste normal da ponta de plástico ou feltro — uma ponta gasta cria uma aresta afiada que pode riscar permanentemente a folha de textura da mesa!",
+      action: "PARE de desenhar com uma ponta gasta! Desenrosque a base do suporte metálico da caneta, use o pequeno orifício extrator na base para puxar a ponta velha a direito e encaixe uma ponta nova (6 padrão pretas ou 4 de feltro cinzentas lá dentro) até assentar suavemente."
+    },
+    keys: {
+      cls: "",
+      title: "Os botões ExpressKeys ou o Touch Ring fazem ações inesperadas",
+      cause: "O Touch Ring mudou de modo (um dos 4 LEDs brancos à volta do anel) ou existe um perfil personalizado de outro aluno/app no Wacom Center.",
+      action: "1) Prima o botão central do Touch Ring para alternar entre as 4 funções (Zoom, Tamanho do Pincel, Rodar, Scroll — observe qual dos 4 LEDs brancos acende); 2) No Wacom Center, verifique os atalhos definidos para a aplicação aberta ou clique em «Repor predefinições»."
+    },
+    lefthand: {
+      cls: "ok",
+      title: "Sou esquerdino e os 6 ExpressKeys ficam debaixo do meu pulso",
+      cause: "A mesa vem configurada de fábrica para destros (ExpressKeys à esquerda), mas é 100% ambidestra!",
+      action: "1) Rode fisicamente a mesa 180° (com os ExpressKeys e o Touch Ring à direita); 2) Abra Wacom Center > Mapeamento > Orientação e selecione «ExpressKeys à Direita». O mapeamento do ecrã inverte-se automaticamente!"
+    }
+  };
+
+  function diagFooterHtml() {
+    var contactShort = formatContacto(false);
+    var html = '<div class="diag-help-foot"><strong>Não resolveu?</strong> <a href="Wacom_Intuos_Pro_S_Manual_Tecnico.html#t5">Veja a tabela completa (10 casos) &rarr;</a>';
+    if (contactShort) { html += ' · Contacte o CTE: ' + contactShort; }
+    html += '</div>';
+    return html;
+  }
+
+  var ledRes = document.getElementById("ledResult");
+  var symRes = document.getElementById("symResult");
+
+  function renderLed(key) {
+    var d = LED_INFO[key];
+    ledRes.className = "diag-panel " + d.cls;
+    ledRes.innerHTML = "<h3>" + d.title + "</h3><p><strong>Significado:</strong> " + d.meaning + "</p><p><strong>O que fazer:</strong> " + d.action + "</p>" + diagFooterHtml();
+  }
+  function renderSym(key) {
+    var d = SYM_INFO[key];
+    symRes.className = "diag-panel " + d.cls;
+    symRes.innerHTML = "<h3>" + d.title + "</h3><p><strong>Causa provável:</strong> " + d.cause + "</p><p><strong>Solução:</strong> " + d.action + "</p>" + diagFooterHtml();
+  }
+
+  var ledBtns = Array.prototype.slice.call(document.querySelectorAll("#ledButtons .led-btn"));
+  ledBtns.forEach(function(b) {
+    b.addEventListener("click", function() {
+      ledBtns.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+      renderLed(b.getAttribute("data-led"));
+    });
+  });
+
+  var symBtns = Array.prototype.slice.call(document.querySelectorAll("#symButtons .sym-btn"));
+  symBtns.forEach(function(b) {
+    b.addEventListener("click", function() {
+      symBtns.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+      renderSym(b.getAttribute("data-sym"));
+    });
+  });
+
+  renderLed("usb_white");
+  renderSym("nopressure");
+
+  var KEY = "wacom-intuos-pro-s-hub-checklist";
+  var TTL_MS = (CONFIG.checklistValidadeHoras || 4) * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".check-grid input"));
+  var returnReadyBox = document.getElementById("returnReadyBox");
+  var returnRegBtn = document.getElementById("returnRegBtn");
+  var saved = {};
+
+  if (returnRegBtn && CONFIG.urlRegistoDevolucao) {
+    returnRegBtn.href = CONFIG.urlRegistoDevolucao;
+    returnRegBtn.hidden = false;
+  }
+
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+
+  function syncReturnState() {
+    var allDone = boxes.length > 0 && boxes.every(function(b) { return b.checked; });
+    if (returnReadyBox) returnReadyBox.hidden = !allDone;
+  }
+
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+      syncReturnState();
+    });
+  });
+  syncReturnState();
+
+  document.getElementById("hubResetCheck").addEventListener("click", function() {
+    boxes.forEach(function(b) { b.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    syncReturnState();
+  });
+})();
+</script>
+<script src="../cte-diag.js"></script>
+</body>
+</html>

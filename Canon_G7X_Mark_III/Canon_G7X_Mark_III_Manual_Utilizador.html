@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon PowerShot G7 X Mark III — Manual de Utilizador e Projetos Audiovisuais (CTE · INV-052)</title>
+<meta name="description" content="Manual completo de utilização da Canon PowerShot G7 X Mark III (INV-052 · Origem LED 2 · 2 unidades): objetiva retrátil 4,2× f/1.8–2.8, anel de controlo, modos M/Av/Tv/Vídeo, filtro ND interno, vídeo 4K/120 fps, ecrã 180°, microfone 3,5 mm, USB-C PD, Wi-Fi/Live e 5 projetos de aula.">
+<meta property="og:title" content="Canon PowerShot G7 X Mark III — Manual de Utilizador (CTE)">
+<meta property="og:description" content="Guia completo para professores e alunos usarem as 2 câmaras Canon PowerShot G7 X Mark III (INV-052) em fotografia, vídeo 4K, vlogging e entrevistas.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='13' y='13' width='12' height='5' rx='2' fill='%23E8711C'/%3E%3Crect x='28' y='14' width='8' height='4' rx='2' fill='%23fff'/%3E%3Crect x='8' y='18' width='48' height='34' rx='6' fill='%231F2A36' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='13' fill='%2310322B' stroke='%23CCCC65' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='7.5' fill='%23166874' stroke='%234CE0F5' stroke-width='1.8'/%3E%3Ccircle cx='31.5' cy='32.5' r='2.2' fill='%23fff'/%3E%3Ccircle cx='16' cy='25' r='2.2' fill='%23F59E0B'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --bg: #fff;
+  --text: #1F2A36;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 40px 24px 36px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  justify-content: space-between;
+}
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.8rem); line-height: 1.1; }
+.hero .sub { color: #FFB37B; font-size: 1.2rem; font-weight: 600; margin: 6px 0 12px; }
+.hero .kit { color: #C2D1E0; margin: 0; font-size: 0.96rem; }
+.hero .ver { color: #8FA3B5; font-size: 0.85rem; margin: 6px 0 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.hero-art { width: 132px; flex-shrink: 0; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  margin: 0 0 8px;
+}
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a {
+  color: var(--text);
+  text-decoration: none;
+  display: block;
+  padding: 3px 7px;
+  border-radius: 5px;
+}
+nav.toc a:hover, nav.toc a.on { background: var(--light); color: var(--acc-text); }
+
+main { min-width: 0; max-width: 840px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.6rem;
+  margin: 0 0 12px;
+  padding-top: 8px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.18rem; color: var(--acc-text); margin: 26px 0 8px; }
+h4 { font-size: 1rem; color: var(--teal-text); margin: 16px 0 6px; }
+main a { color: var(--teal-text); font-weight: 600; }
+main a:hover { color: var(--acc-text); }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+.note.ok { background: var(--green-soft); border-color: var(--green); }
+.note.ok strong { color: var(--green-text); }
+
+.doc-fig {
+  margin: 14px 0 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FAFBFD;
+}
+.doc-fig img, .doc-fig svg { display: block; width: 100%; max-width: 840px; height: auto; }
+.doc-fig figcaption { padding: 8px 12px; font-size: 0.86rem; color: var(--grey); border-top: 1px solid var(--line); }
+
+.proj-card {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 14px 0 18px;
+  background: #FAFBFD;
+}
+.proj-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.proj-head h3 { margin: 0; font-size: 1.06rem; color: var(--dark); }
+.proj-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lvl {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+}
+.lvl.inter { background: var(--acc-soft); color: var(--acc-text); }
+.lvl.adv { background: #F4ECF7; color: #5B2C6F; }
+
+ul.check {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+ul.check li { margin: 0; }
+ul.check label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--light);
+  border-radius: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  height: 100%;
+  border: 1px solid var(--line);
+}
+ul.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+ul.check input:checked + span { color: var(--grey); text-decoration: line-through; }
+
+button.reset {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 7px 13px;
+  cursor: pointer;
+  margin: 6px 8px 14px 0;
+}
+button.reset:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+footer a { color: var(--teal-text); font-weight: 600; }
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+  .hero-art { width: 96px; }
+  ul.check { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .hero-art { display: none; } }
+@media print {
+  .topbar, nav.toc, button.reset, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--acc-text); }
+  .hero .kit, .hero .ver { color: var(--grey); }
+  .layout { display: block; padding: 12px 0 0; }
+  main { max-width: none; }
+  section { break-inside: auto; }
+  h2, h3 { break-after: avoid; }
+  tr, .note, .proj-card { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Canon PowerShot G7 X Mark III</a> &rsaquo; Manual de Utilizador</nav>
+    <div class="topbar-links">
+      <a href="Canon_G7X_Mark_III_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Canon_G7X_Mark_III_Quiz_Habilitacao.html">Carta de Operador</a>
+      <a href="Canon_G7X_Mark_III_Manual_Tecnico.html">Manual Técnico</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Canon PowerShot G7 X Mark III</h1>
+      <p class="sub">Manual de Utilizador, Vídeo 4K e Projetos Audiovisuais</p>
+      <p class="kit">Inventário CTE: <code>INV-052</code> · 2 unidades · Origem <code>LED 2</code> · Sensor 1.0&quot; 20,1 MP · 4,2× f/1.8–2.8 IS · 4K 30p &amp; 120 fps</p>
+      <p class="ver">Versão 1.0 · Novembro de 2026 · Centro Tecnológico Especializado (CTE) — Escolas de Mangualde</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 140 96" width="122" height="84" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="24" y="12" width="24" height="9" rx="3" fill="#E8711C" stroke="none"/>
+        <rect x="54" y="15" width="16" height="6" rx="2" fill="#fff" stroke="none"/>
+        <rect x="14" y="21" width="112" height="62" rx="10" fill="rgba(18,135,111,0.38)"/>
+        <circle cx="74" cy="52" r="23" fill="#1F2A36" stroke="#CCCC65" stroke-width="2.6"/>
+        <circle cx="74" cy="52" r="13.5" fill="#166874" stroke="#4CE0F5" stroke-width="2"/>
+        <circle cx="69" cy="47" r="3" fill="#fff" stroke="none"/>
+        <circle cx="32" cy="34" r="3.5" fill="#F59E0B" stroke="none"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual">
+    <h2>Índice</h2>
+    <ul>
+      <li><a href="#s1">1. O que é a Canon G7 X Mark III</a></li>
+      <li><a href="#s2">2. Conteúdo de cada kit (2 un.)</a></li>
+      <li><a href="#s3">3. Regras de ouro (cuidados)</a></li>
+      <li><a href="#s4">4. Controlos, modos e filtro ND</a>
+        <ul>
+          <li><a href="#s4-1">4.1 Anatomia e controlos físicos</a></li>
+          <li><a href="#s4-2">4.2 Disco duplo, anel e filtro ND</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">5. Vídeo 4K, 120p, vertical e 180°</a>
+        <ul>
+          <li><a href="#s5-1">5.1 4K 30p sem crop vs. Full HD</a></li>
+          <li><a href="#s5-2">5.2 120 fps, vídeo vertical e vlog</a></li>
+        </ul>
+      </li>
+      <li><a href="#s6">6. Áudio 3,5 mm, USB-C e cartão SD</a>
+        <ul>
+          <li><a href="#s6-1">6.1 Microfone externo 3,5 mm</a></li>
+          <li><a href="#s6-2">6.2 USB-C PD, CB-2LHE e SD</a></li>
+        </ul>
+      </li>
+      <li><a href="#s7">7. Wi-Fi, Webcam/HDMI e Live</a></li>
+      <li><a href="#s8">8. 5 Projetos práticos de aula</a>
+        <ul>
+          <li><a href="#s8-inter">Ideias interdisciplinares</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">9. Devolução e registo (2 un.)</a>
+        <ul>
+          <li><a href="#s9-1">9.1 Checklist de utilização</a></li>
+          <li><a href="#s9-2">9.2 Registo das 2 unidades</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="s1">
+      <h2>1. O que é a Canon PowerShot G7 X Mark III?</h2>
+      <p>A <strong>Canon PowerShot G7 X Mark III</strong> (<code>INV-052</code> · 2 unidades · Origem <code>LED 2</code>) é uma câmara compacta avançada de <strong>304 g</strong> desenhada para unir qualidade de imagem próxima de uma câmara de lentes intermutáveis à portabilidade de bolso.</p>
+      <p>O seu <strong>sensor CMOS empilhado tipo 1.0&quot; de 20,1 MP</strong> com processador <strong>DIGIC 8</strong> e objetiva luminosa <strong>4,2× (24–100 mm eq.) f/1.8–2.8</strong> com estabilizador ótico IS e <strong>filtro ND interno</strong> tornam-na excelente para fotografia criativa, entrevistas com microfone externo de 3,5 mm, vlogging com ecrã articulado a 180°, vídeo <strong>4K UHD 30p sem crop</strong>, câmara lenta <strong>Full HD 120 fps</strong> e transmissão em direto.</p>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="s2">
+      <h2>2. Conteúdo de cada kit (2 unidades · Origem <code>LED 2</code>)</h2>
+      <!-- CONFIRMAR: confirmar a sala/armário exato de guarda das 2 unidades e a capacidade/marca exata dos cartões SD e bolsas presentes nos 2 kits -->
+      <p>Antes de iniciar a aula e no momento da devolução, confirme todos os componentes do kit:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Elemento</th><th>Descrição</th><th>Cuidado Principal</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Câmara G7 X Mark III</strong></td><td>Corpo compacto 304 g · objetiva retrátil 4,2× f/1.8–2.8 IS · ecrã tátil 3,0&quot; 180°</td><td><strong>NUNCA</strong> obstruir a objetiva ao ligar/desligar; confirmar cortinas fechadas antes de arrumar.</td></tr>
+            <tr><td><strong>2. Correia de pulso</strong></td><td>Correia de segurança fixa na argola lateral da câmara</td><td>Passar sempre no pulso antes de fotografar, filmar ou passar a câmara a outro aluno.</td></tr>
+            <tr><td><strong>3. Bateria <code>NB-13L</code></strong></td><td>Bateria de iões de lítio Canon (~265–320 fotos por carga)</td><td>Inserir na orientação correta até ao clique do patilho; fechar bem a tampa inferior.</td></tr>
+            <tr><td><strong>4. Carregador <code>CB-2LHE</code></strong></td><td>Carregador externo de parede para bateria <code>NB-13L</code> (~2 h 10 min)</td><td>Laranja fixo = a carregar · Verde fixo = 100% carregada (não deixar &gt;24 h ligado).</td></tr>
+            <tr><td><strong>5. Cartão SD UHS-I</strong></td><td>Cartão SD/SDHC/SDXC (recomendado classe <strong>U3 / V30</strong> para 4K UHD)</td><td>Formatar sempre <strong>dentro da câmara</strong> após copiar os ficheiros dos alunos!</td></tr>
+            <tr><td><strong>6. Cabo USB-C e bolsa</strong></td><td>Cabo USB-C de dados/carga PD e bolsa almofadada de transporte</td><td>Só guardar na bolsa com a câmara desligada, objetiva recolhida e ecrã fechado.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="s3">
+      <h2>3. Regras de ouro (obrigatórias)</h2>
+      <ol>
+        <li><strong>Proteja a objetiva retrátil automática:</strong> Ao premir <code>ON/OFF</code>, o cilindro motorizado avança e recolhe automaticamente. <strong>NUNCA segure, trave nem empurre a lente</strong> — deixe espaço livre à frente da câmara para evitar o erro mecânico <em>«Erro objetiva»</em>.</li>
+        <li><strong>Desligue e confirme a lente recolhida ANTES de pôr na bolsa:</strong> Aguarde ~2 segundos até a objetiva recolher totalmente e as cortinas frontais fecharem por completo. Nunca enfie a câmara ligada numa bolsa ou bolso!</li>
+        <li><strong>Use sempre a correia de pulso:</strong> A câmara pesa apenas 304 g e tem corpo compacto — passe a correia no pulso sempre que a segurar fora de um tripé.</li>
+        <li><strong>Nunca toque nas cortinas frontais nem no vidro da lente:</strong> As lâminas de proteção são delicadas e encravam com pressão dos dedos. Remova pó apenas com soprador de ar e pano de microfibra ótico limpo.</li>
+        <li><strong>Formate o cartão SD dentro da câmara:</strong> Depois de transferir os trabalhos dos alunos, formate o cartão no menu da G7 X Mark III (nunca pelo computador) para evitar paragens de escrita em 4K.</li>
+        <li><strong>Gerir o calor em 4K e usar carga correta:</strong> Em <strong>4K 30p</strong> cada clipe tem limite de <strong>~9 min 59 s</strong> e o corpo aquece — prefira <strong>Full HD 1080p</strong> para entrevistas longas (&gt;10 min). Para carregar por <strong>USB-C</strong>, use apenas carregador <strong>USB-PD</strong>; caso contrário use o carregador externo <code>CB-2LHE</code>.</li>
+      </ol>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="s4">
+      <h2>4. Controlos físicos, anel frontal, modos e filtro ND interno</h2>
+
+      <h3 id="s4-1">4.1 Anatomia funcional da Canon PowerShot G7 X Mark III</h3>
+      <figure class="doc-fig">
+        <svg viewBox="0 0 760 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Esquema funcional da Canon PowerShot G7 X Mark III: vista frontal e controlos principais">
+          <rect width="760" height="286" fill="#F6FAF9"/>
+          <!-- Corpo principal -->
+          <rect x="220" y="64" width="316" height="174" rx="18" fill="#1F2A36" stroke="#10322B" stroke-width="2.5"/>
+          <!-- Textura grip esquerdo -->
+          <rect x="228" y="88" width="54" height="136" rx="10" fill="#273443" stroke="#3B4D61" stroke-width="1.2"/>
+          <!-- Disco duplo superior (esquerda na vista frontal = direita do utilizador) -->
+          <rect x="242" y="42" width="56" height="14" rx="4" fill="#334155" stroke="#94A3B8" stroke-width="1.4"/>
+          <rect x="240" y="54" width="60" height="9" rx="2" fill="#B4530F" stroke="#E8711C" stroke-width="1.2"/>
+          <!-- Disparador + alavanca Zoom W/T -->
+          <rect x="310" y="50" width="34" height="14" rx="6" fill="#475569" stroke="#CBD5E1" stroke-width="1.4"/>
+          <circle cx="327" cy="57" r="4" fill="#E2E8F0"/>
+          <!-- Botão ON/OFF -->
+          <rect x="354" y="56" width="22" height="8" rx="3" fill="#64748B"/>
+          <!-- Flash pop-up embutido (topo direito na vista frontal) -->
+          <rect x="444" y="56" width="70" height="8" rx="2" fill="#334155" stroke="#64748B"/>
+          <!-- Alavanca flash lateral -->
+          <rect x="536" y="88" width="5" height="24" rx="2" fill="#E8711C"/>
+          <!-- Portas laterais (mic 3.5 / USB-C / Micro-HDMI) -->
+          <rect x="215" y="112" width="5" height="44" rx="2" fill="#1E7E8C"/>
+          <!-- Lâmpada AF assist / temporizador -->
+          <circle cx="305" cy="94" r="6" fill="#F59E0B" stroke="#FEF3C7" stroke-width="1.5"/>
+          <!-- Objetiva retrátil + Anel de controlo -->
+          <circle cx="394" cy="154" r="70" fill="#131B24" stroke="#CCCC65" stroke-width="3.5" stroke-dasharray="5 3"/>
+          <circle cx="394" cy="154" r="56" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+          <circle cx="394" cy="154" r="40" fill="#0F2A33" stroke="#4CE0F5" stroke-width="2"/>
+          <circle cx="394" cy="154" r="24" fill="#166874" opacity="0.65"/>
+          <circle cx="382" cy="142" r="7" fill="#E0F7FA" opacity="0.75"/>
+          <text x="394" y="206" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9.5" fill="#CBD5E1" font-weight="700">4,2× (24–100 mm) f/1.8–2.8 IS</text>
+          <!-- Tampa inferior bateria/SD -->
+          <rect x="256" y="238" width="96" height="8" rx="3" fill="#475569"/>
+          <!-- Legendas Esquerda -->
+          <g font-family="system-ui,sans-serif" font-size="12.5" fill="#1F2A36">
+            <line x1="176" y1="52" x2="240" y2="52" stroke="#E8711C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="14" y="48" font-weight="700">1. Disco Duplo Superior</text>
+            <text x="14" y="63" font-size="11" fill="#5A6663">Modos (M/Av/Tv/Vídeo) + EV (±3)</text>
+
+            <line x1="176" y1="134" x2="215" y2="134" stroke="#1E7E8C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="14" y="130" font-weight="700">2. Portas Laterais</text>
+            <text x="14" y="145" font-size="11" fill="#5A6663">Mic 3,5 mm · USB-C PD · Micro-HDMI</text>
+
+            <line x1="176" y1="242" x2="256" y2="242" stroke="#1F2A36" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="14" y="238" font-weight="700">3. Tampa Inferior (Bateria/SD)</text>
+            <text x="14" y="253" font-size="11" fill="#5A6663">NB-13L + SD UHS-I U3/V30</text>
+          </g>
+          <!-- Legendas Direita -->
+          <g font-family="system-ui,sans-serif" font-size="12.5" fill="#1F2A36">
+            <line x1="514" y1="60" x2="572" y2="60" stroke="#E8711C" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="578" y="56" font-weight="700">4. Flash Pop-Up + Alavanca</text>
+            <text x="578" y="71" font-size="11" fill="#5A6663">Levanta mecanicamente na lateral</text>
+
+            <line x1="464" y1="146" x2="572" y2="146" stroke="#12876F" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="578" y="142" font-weight="700">5. Anel de Controlo + Objetiva</text>
+            <text x="578" y="157" font-size="11" fill="#5A6663">Retrátil automática + Filtro ND interno</text>
+
+            <line x1="536" y1="214" x2="572" y2="214" stroke="#1D63B8" stroke-width="1.5" stroke-dasharray="3 3"/>
+            <text x="578" y="210" font-weight="700">6. Traseira: Ecrã Tátil 180°</text>
+            <text x="578" y="225" font-size="11" fill="#5A6663">LCD 3,0&quot; vlog + botão REC + LED</text>
+          </g>
+        </svg>
+        <figcaption>Anatomia funcional da Canon PowerShot G7 X Mark III (<code>INV-052</code> · 2 unidades · Origem <code>LED 2</code>).</figcaption>
+      </figure>
+
+      <h3 id="s4-2">4.2 Disco duplo superior, Anel de Controlo e Filtro ND interno</h3>
+      <p>A G7 X Mark III destaca-se pelos controlos táteis rápidos que permitem fotografar e filmar sem entrar constantemente nos menus:</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Modo / Controlo</th><th>Para que serve e quando usar na aula</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>Av</code> (Prioridade à Abertura)</strong></td><td>Modo favorito para fotografia: rode o anel frontal para escolher <code>f/1.8–2.8</code> (retratos com fundo desfocado) ou <code>f/5.6–8</code> (paisagem/arquitetura nítida).</td></tr>
+            <tr><td><strong><code>Tv</code> (Prioridade à Velocidade)</strong></td><td>Escolha <code>1/500 s</code> ou mais rápido para congelar desporto/água, ou velocidades lentas em tripé para efeito de movimento.</td></tr>
+            <tr><td><strong><code>M</code> (Manual) &amp; <code>P</code> (Programa)</strong></td><td><code>M</code> oferece controlo total (estúdio/luz fixa); <code>P</code> escolhe abertura e velocidade automaticamente mas deixa ajustar ISO, Filtro ND e EV.</td></tr>
+            <tr><td><strong><code>Auto</code> (Verde) &amp; <code>Vídeo</code></strong></td><td><code>Auto</code> para registo imediato; <strong>ícone de câmara de filmar (Vídeo)</strong> para configurar 4K 30p, 120 fps, som manual e estabilização IS.</td></tr>
+            <tr><td><strong>Disco de Compensação (<code>±3 EV</code>)</strong></td><td>Disco inferior com friso vermelho: escurece (<code>-1 EV</code>) ou aclara (<code>+1 EV</code>) rapidamente a imagem. <strong>Confirme que volta ao «0»</strong> no final!</td></tr>
+            <tr><td><strong>Anel de Controlo Frontal</strong></td><td>Anel serrilhado à volta da objetiva; prima <code>RING FUNC.</code> na traseira para escolher se controla Abertura, ISO, Zoom por passos ou Foco Manual.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note ok"><strong>Arma secreta ao sol forte — Filtro ND interno (3 pontos / ND8):</strong> Quando fotografar em <code>Av f/1.8</code> ou filmar ao ar livre com sol direto e a imagem ficar demasiado clara, prima <code>Q/SET</code> &rarr; selecione <strong>Filtro ND</strong> &rarr; escolha <strong>Ativado</strong> (ou <strong>Auto</strong>). Funciona como uns «óculos de sol» óticos dentro da objetiva, cortando 8× a luz sem alterar as cores!</aside>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="s5">
+      <h2>5. Gravar vídeo 4K 30p, Full HD 120 fps, vídeo vertical e ecrã 180°</h2>
+
+      <h3 id="s5-1">5.1 Vídeo 4K UHD 30p sem crop vs. Full HD 1080p (gestão térmica)</h3>
+      <p>Ao contrário de muitas compactas que cortam a imagem em 4K, a G7 X Mark III grava <strong>4K UHD (3840 × 2160) a 30p / 25p sem recorte (sem crop)</strong>, aproveitando os 24 mm completos da objetiva — perfeito para planos amplos de sala ou exteriores.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Formato de Vídeo</th><th>Duração Máx. / Clipe</th><th>Melhor Utilização na Escola</th></tr></thead>
+          <tbody>
+            <tr><td><strong>4K UHD 25p / 30p (sem crop)</strong></td><td><strong>~9 min 59 s</strong> (aquece mais)</td><td>Planos curtos (B-roll), detalhes de produto, exteriores, demonstrações breves.</td></tr>
+            <tr><td><strong>Full HD 1080p 25p / 30p / 50p / 60p</strong></td><td><strong>~29 min 59 s</strong> (estável)</td><td><strong>Entrevistas, palestras, reportagens longas e aulas</strong> (&gt;10 min) — muito menos aquecimento!</td></tr>
+            <tr><td><strong>Full HD 120p / 100p (Alta Taxa)</strong></td><td><strong>~7 min 29 s</strong> (sem som!)</td><td>Câmara lenta cinematográfica 4×/5× (desporto, experiências científicas, água, movimento).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note warn"><strong>Atenção ao aquecimento em 4K:</strong> Em 4K 30p, o corpo de 304 g aquece progressivamente. Se surgir o ícone de temperatura no ecrã, pare a gravação, desligue a câmara 5–10 minutos à sombra e abra o ecrã articulado para libertar calor. Para entrevistas longas, escolha sempre <strong>Full HD 1080p</strong>!</aside>
+
+      <h3 id="s5-2">5.2 Câmara lenta 120 fps, vídeo vertical e modo Vlog (ecrã 180°)</h3>
+      <ul>
+        <li><strong>Câmara lenta (Full HD 120p / 100p):</strong> Coloque o disco superior em <strong>Vídeo</strong> &rarr; <em>Menu &rarr; Qualidade de gravação de filme &rarr; Alta Taxa de Fotogramas: Ativar</em>. <strong>Nota:</strong> neste modo a câmara <strong>não grava som</strong> e bloqueia a focagem no início do plano!</li>
+        <li><strong>Vídeo vertical nativo:</strong> Em <em>Menu Vídeo &rarr; Adicionar info. rotação</em> deixe <strong>Ativar</strong>. Basta rodar a câmara 90° na vertical (em tripé ou à mão com correia) — o ficheiro MP4 é reproduzido automaticamente na vertical em telemóveis e editores!</li>
+        <li><strong>Ecrã LCD tátil de 3,0&quot; articulado a 180°:</strong> Incline o ecrã para cima até apontar para a frente da objetiva para enquadrar vlogs, tutoriais individuais ou apresentações. Toque no rosto no ecrã tátil para garantir que o <strong>AF Servo Vídeo (Rosto + Rastreio)</strong> acompanha o orador, e ative <strong>IS Dinâmico</strong> ao filmar a caminhar.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="s6">
+      <h2>6. Áudio externo 3,5 mm, carregamento USB-C PD e cartão SD</h2>
+
+      <h3 id="s6-1">6.1 Ligar microfone externo de 3,5 mm e verificar níveis</h3>
+      <ol>
+        <li>Abra a tampa lateral esquerda e ligue um microfone de lapela, direcional (*shotgun*) ou recetor sem fios com ficha <strong>TRS de 3,5 mm (2 anéis pretos)</strong> na entrada <code>MIC</code>. <em>(Atenção: microfones de telemóvel TRRS de 3 anéis precisam de adaptador TRRS&rarr;TRS!)</em></li>
+        <li>Com o disco em <strong>Vídeo</strong>, entre em <em>Menu &rarr; Gravação de som</em>: escolha <strong>Manual</strong> (recomendado em entrevistas) e ajuste o nível para que a voz normal atinja entre <strong>-12 dB e -6 dB</strong> sem bater na zona vermelha (0 dB).</li>
+        <li>Em exteriores com brisa, ative o <strong>Filtro de Vento</strong> (ou coloque esponja/*deadcat* no microfone).</li>
+        <li><strong>Regra de ouro sem auscultadores:</strong> A G7 X Mark III não tem saída de auscultadores — faça sempre um <strong>teste de 5 segundos</strong> e confirme no ecrã que as barras de áudio se mexem (e reproduza o clipe no altifalante interno) antes de gravar a entrevista!</li>
+      </ol>
+
+      <h3 id="s6-2">6.2 Carregamento USB-C PD vs. carregador CB-2LHE e formatação SD</h3>
+      <ul>
+        <li><strong>Carregamento via USB-C na câmara:</strong> A porta <strong>USB-C</strong> aceita carregamento da bateria <code>NB-13L</code> (câmara desligada) e alimentação contínua em estúdio, <strong>MAS exige obrigatoriamente um carregador compatível com USB Power Delivery (USB-PD)</strong> e cabo <strong>USB-C &harr; USB-C</strong> (ex.: carregador USB-C de portátil ou Canon PD-E1). Carregadores de telemóvel USB-A antigos de 5 V não carregam a câmara!</li>
+        <li><strong>Carregador externo <code>CB-2LHE</code> (sempre fiável):</strong> Retire a bateria <code>NB-13L</code> pela tampa inferior e encaixe no carregador de parede <code>CB-2LHE</code> — <strong>laranja fixo</strong> indica carregamento em curso; <strong>verde fixo</strong> indica 100% carregada (~2 h 10 min).</li>
+        <li><strong>Formatar cartão SD na câmara (nunca no PC):</strong> Após transferir todas as fotos e vídeos para o computador, vá a <em>Menu amarelo (Chave inglesa) &rarr; Formatar cartão</em> e confirme. Para cartões muito usados em 4K, marque também <strong>Formatação de baixo nível</strong>.</li>
+      </ul>
+      <aside class="note danger"><strong>Nunca abra a tampa inferior enquanto o indicador de acesso ao cartão estiver a piscar!</strong> Retirar o cartão SD ou a bateria durante a escrita corrompe irremediavelmente os vídeos gravados.</aside>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="s7">
+      <h2>7. Wi-Fi (Canon Camera Connect), Webcam / HDMI e YouTube Live</h2>
+      <ul>
+        <li><strong>Transferir para telemóvel/tablet (<em>Canon Camera Connect</em>):</strong>
+          <ol>
+            <li>Instale a aplicação gratuita <strong>Canon Camera Connect</strong> (Android/iOS).</li>
+            <li>Na câmara: <em>Menu &rarr; Definições de comunicação sem fios &rarr; Ligação Wi-Fi/Bluetooth &rarr; Ligar a smartphone</em>.</li>
+            <li>Emparelhe primeiro por <strong>Bluetooth</strong> para ligação instantânea; ao transferir fotos/vídeos ou usar o disparo remoto com visor ao vivo, a câmara cria o seu próprio ponto de acesso Wi-Fi direto (desative temporariamente VPN/dados móveis se a ligação falhar na escola).</li>
+          </ol>
+        </li>
+        <li><strong>Usar como Webcam em Zoom / Teams / OBS:</strong>
+          <ul>
+            <li><strong>Via USB-C (simples):</strong> Instale o software oficial <strong>Canon EOS Webcam Utility</strong> no PC/Mac, ligue a câmara por cabo USB-C e selecione «EOS Webcam Utility» como câmara na app (ative o modo Vídeo na G7 X Mark III).</li>
+            <li><strong>Via Micro-HDMI limpo (qualidade máxima 1080p60):</strong> Ative <em>Visualização HDMI &rarr; Saída limpa</em> (sem ícones de menu no ecrã) e ligue um cabo Micro-HDMI a uma placa de captura HDMI&rarr;USB ou mesa de mistura de vídeo.</li>
+          </ul>
+        </li>
+        <li><strong>Transmissão direta YouTube Live (<em>image.canon</em>):</strong> A G7 X Mark III permite transmitir diretamente via Wi-Fi para o YouTube através de uma conta gratuita associada em <a href="https://image.canon/" target="_blank" rel="noopener noreferrer">image.canon &#8599;</a> (exige Wi-Fi estável e conta YouTube com transmissões em direto habilitadas).</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 8 -->
+    <section id="s8">
+      <h2>8. 5 Projetos práticos para a sala de aula</h2>
+      <p>Cinco propostas prontas a usar em turma com as 2 câmaras Canon PowerShot G7 X Mark III (<code>INV-052</code>):</p>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 1 — "Retrato com Fundo Desfocado (f/1.8) + Filtro ND ao Sol"</h3><div class="proj-badges"><span class="lvl">Iniciante · 25 min</span></div></div>
+        <p><strong>Modo:</strong> <code>Av</code> (Prioridade à Abertura) · Zoom 50–85 mm eq. · <strong>Filtro ND: Ativado</strong> no exterior.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Fotografar um colega no pátio da escola primeiro sem Filtro ND e depois com Filtro ND ativo em <code>f/1.8–2.8</code>, comparando o recorte nítido do rosto, a suavidade do fundo (<em>bokeh</em>) do sensor 1.0&quot; e o controlo de altas luzes sem queimar o céu.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 2 — "Entrevista Escolar com Som Profissional (1080p + Mic 3,5 mm)"</h3><div class="proj-badges"><span class="lvl">Iniciante · 40 min</span></div></div>
+        <p><strong>Modo:</strong> <code>Vídeo</code> Full HD <strong>1080p 25p</strong> · Microfone de lapela/direcional <strong>TRS 3,5 mm</strong> · Tripé.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Montar um plano médio em tripé sem contraluz, configurar gravação de áudio em <strong>Manual (-12 a -6 dB)</strong>, gravar um teste de 5 segundos e realizar uma entrevista contínua de 12–15 minutos sem risco de aquecimento 4K.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 3 — "Mini-Vlog ou Noticiário Vertical com Ecrã 180°"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 40 min</span></div></div>
+        <p><strong>Modo:</strong> <code>Vídeo</code> 4K 30p (clipes curtos 15–30 s) · <strong>Vídeo vertical</strong> · Ecrã 180° + IS Dinâmico.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Produzir um resumo vertical de 60 segundos sobre um projeto ou evento da escola, alternando planos de apresentação em <em>selfie</em> (ecrã articulado a 180° e <em>Rosto + Rastreio</em>) com planos de detalhe (B-roll) em 4K sem crop, transferindo depois os clipes via <em>Canon Camera Connect</em>.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 4 — "Estudo de Movimento em Câmara Lenta 120 fps"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 35 min</span></div></div>
+        <p><strong>Modo:</strong> <code>Vídeo</code> &rarr; <strong>Alta Taxa de Fotogramas (Full HD 120p / 100p)</strong> · Boa luz natural ou LED.</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Captar um gesto técnico desportivo, o rebentar de um balão de água, uma reação química ou a queda de um objeto em 120 fps (recordando que não grava som e fixa o foco inicial) e analisar a trajetória fotograma a fotograma em edição.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 5 — "Estúdio Multicâmara / Transmissão Escolar (Micro-HDMI Limpo)"</h3><div class="proj-badges"><span class="lvl adv">Avançado · 45 min</span></div></div>
+        <p><strong>Equipamento:</strong> G7 X Mark III (alimentação <strong>USB-C PD</strong>) + <strong>Micro-HDMI limpo</strong> + OBS Studio (ou <em>EOS Webcam Utility</em>).</p>
+        <p style="margin:0"><strong>Como fazer:</strong> Configurar as 2 câmaras <code>INV-052</code> em tripés com enquadramentos complementares (plano geral + plano fechado), ligar saída Micro-HDMI limpa a placas de captura/OBS e realizar uma emissão de demonstração ou videoconferência com imagem nítida.</p>
+      </div>
+
+      <h3 id="s8-inter">Ideias interdisciplinares para professores</h3>
+      <ul>
+        <li><strong>Multimédia, Comunicação e Artes Visuais:</strong> fotografia de retrato e reportagem com controlo manual (triângulo de exposição + filtro ND), edição RAW, curtas-metragens e jornalismo escolar.</li>
+        <li><strong>Física, Química e Educação Física:</strong> análise biomecânica de saltos/lançamentos e experiências laboratoriais em câmara lenta <strong>Full HD 120 fps</strong> sem distorção.</li>
+        <li><strong>Línguas, História e Cidadania:</strong> entrevistas gravadas com microfone externo 3,5 mm, documentários sobre o património local de Mangualde e apresentações orais em formato vlog.</li>
+        <li><strong>Clubes, Eventos e Divulgação Escolar:</strong> cobertura ágil de feiras tecnológicas, palestras e transmissões em direto via Micro-HDMI / OBS ou <em>YouTube Live</em>.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 9 -->
+    <section id="s9">
+      <h2>9. Arrumação, devolução e registo das 2 unidades</h2>
+      <p>Nos últimos 2 minutos da aula, cumpra esta sequência antes de guardar o kit na bolsa:</p>
+      <ol>
+        <li><strong>Desligar e confirmar objetiva recolhida:</strong> Prima <code>ON/OFF</code> e aguarde até a lente recolher totalmente e as cortinas frontais fecharem por completo.</li>
+        <li><strong>Fechar ecrã 180° e flash pop-up:</strong> Encoste suavemente o ecrã tátil ao corpo e baixe o flash caso tenha sido levantado.</li>
+        <li><strong>Transferir ficheiros dos alunos e verificar SD:</strong> Copie fotos/vídeos para o computador ou nuvem e confirme que o cartão SD UHS-I fica dentro da câmara (nunca esquecido no leitor do PC!).</li>
+        <li><strong>Confirmar bateria <code>NB-13L</code> e acessórios:</strong> Se a bateria estiver abaixo de 30%, avise o docente/CTE ou coloque a carregar no <code>CB-2LHE</code> / <code>USB-C PD</code>; devolva correia, carregador e cabo na bolsa.</li>
+      </ol>
+
+      <h3 id="s9-1">9.1 Checklist interativa de utilização e devolução</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="g7x-u1"><span><strong>Segurança inicial:</strong> Correia no pulso, espaço livre à frente da objetiva retrátil e disco EV em «0».</span></label></li>
+        <li><label><input type="checkbox" id="g7x-u2"><span><strong>Cartão &amp; Vídeo:</strong> Cartão SD UHS-I U3 formatado na câmara; <strong>Full HD 1080p</strong> escolhido para gravações &gt;10 min.</span></label></li>
+        <li><label><input type="checkbox" id="g7x-u3"><span><strong>Objetiva recolhida:</strong> Câmara desligada com lente totalmente recolhida e cortinas frontais fechadas antes da bolsa.</span></label></li>
+        <li><label><input type="checkbox" id="g7x-u4"><span><strong>Ecrã e flash:</strong> Ecrã LCD 180° encostado ao corpo e flash pop-up fechado.</span></label></li>
+        <li><label><input type="checkbox" id="g7x-u5"><span><strong>Ficheiros &amp; SD:</strong> Trabalhos copiados para o PC/nuvem e cartão SD de volta dentro da câmara.</span></label></li>
+        <li><label><input type="checkbox" id="g7x-u6"><span><strong>Kit completo:</strong> Bateria <code>NB-13L</code>, carregador <code>CB-2LHE</code>, correia e cabo USB-C entregues (Origem <code>LED 2</code>).</span></label></li>
+      </ul>
+      <button class="reset" type="button" id="resetChecklist">Limpar lista</button>
+      <button class="reset" type="button" onclick="window.print()">Imprimir manual / ficha</button>
+
+      <h3 id="s9-2">9.2 Registo de requisição das 2 unidades (<code>INV-052</code> · Origem <code>LED 2</code>)</h3>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Unidade (1 ou 2)</th><th>Aluno / Professor</th><th>Kit Completo + SD?</th><th>Bateria / Estado da Objetiva</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual de Utilizador Canon PowerShot G7 X Mark III (<code>INV-052</code>) · <a href="index.html">&larr; Página da Canon G7 X Mark III</a> · <a href="../index.html">Portal CTE</a>
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var KEY = "canon-g7x-mark-iii-manual-check";
+  var TTL_MS = 4 * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("ul.check input"));
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+    });
+  });
+  var resetBtn = document.getElementById("resetChecklist");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      boxes.forEach(function(b) { b.checked = false; });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

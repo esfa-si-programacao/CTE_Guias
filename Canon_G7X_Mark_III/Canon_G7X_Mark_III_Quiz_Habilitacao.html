@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Operador da Canon PowerShot G7 X Mark III — Quiz de Habilitação (CTE)</title>
+<meta name="description" content="Verificação rápida de 8 perguntas sobre proteção da objetiva retrátil, gestão térmica 4K, filtro ND, microfone 3,5 mm, formatação SD e carga USB-C PD da Canon PowerShot G7 X Mark III (INV-052), com cartão imprimível e código de verificação.">
+<meta property="og:title" content="Carta de Operador — Canon PowerShot G7 X Mark III (CTE Informático)">
+<meta property="og:description" content="Quiz interativo de 8 perguntas sobre a câmara compacta Canon PowerShot G7 X Mark III (INV-052 · Origem LED 2).">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='13' y='13' width='12' height='5' rx='2' fill='%23E8711C'/%3E%3Crect x='28' y='14' width='8' height='4' rx='2' fill='%23fff'/%3E%3Crect x='8' y='18' width='48' height='34' rx='6' fill='%231F2A36' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='13' fill='%2310322B' stroke='%23CCCC65' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='7.5' fill='%23166874' stroke='%234CE0F5' stroke-width='1.8'/%3E%3Ccircle cx='31.5' cy='32.5' r='2.2' fill='%23fff'/%3E%3Ccircle cx='16' cy='25' r='2.2' fill='%23F59E0B'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 26px 24px 24px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.crumb {
+  font-size: 0.88rem;
+  color: #C7D6E5;
+  margin-bottom: 6px;
+}
+.crumb a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.crumb a:hover { text-decoration: underline; }
+.hero h1 { margin: 0; font-size: clamp(1.45rem, 3.4vw, 2.05rem); }
+.hero p { margin: 6px 0 0; color: #D4E1EE; font-size: 0.96rem; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.nav-btn {
+  text-decoration: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nav-btn:hover { background: var(--acc-btn); border-color: var(--acc-btn); }
+
+main {
+  max-width: 880px;
+  width: 100%;
+  margin: 24px auto 40px;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.progress-card, .q-card, .result-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(31, 42, 54, 0.06);
+  margin-bottom: 18px;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+.bar-bg {
+  height: 10px;
+  background: var(--light);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--acc));
+  transition: width 0.25s ease;
+}
+
+.q-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.q-title {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt-btn {
+  text-align: left;
+  font: inherit;
+  font-size: 0.96rem;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--light);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.15s ease;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--acc-btn);
+  background: var(--acc-soft);
+}
+.opt-btn:disabled { cursor: default; }
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.opt-btn.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #124C2A;
+}
+.opt-btn.correct .opt-letter { background: var(--green-text); color: #fff; border-color: var(--green-text); }
+.opt-btn.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: #6B2119;
+}
+.opt-btn.wrong .opt-letter { background: var(--red-text); color: #fff; border-color: var(--red-text); }
+
+.feedback {
+  display: none;
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  border: 1px solid;
+}
+.feedback.ok { background: var(--green-soft); border-color: #A9DFBF; color: #124C2A; }
+.feedback.err { background: var(--red-soft); border-color: #F5B7B1; color: #6B2119; }
+
+.q-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary {
+  background: var(--acc-btn);
+  border-color: var(--acc-btn);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+.btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.result-card { display: none; text-align: center; }
+.score-big {
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin: 8px 0 4px;
+}
+.score-big.pass { color: var(--green-text); }
+.score-big.fail { color: var(--red-text); }
+
+.crit-alert {
+  display: none;
+  max-width: 640px;
+  margin: 16px auto;
+  text-align: left;
+  background: var(--red-soft);
+  border: 1.5px solid #E5B4AE;
+  border-left: 5px solid var(--red);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #5D1B14;
+  font-size: 0.92rem;
+}
+.crit-alert h3 { margin: 0 0 8px; font-size: 1rem; color: var(--red-text); }
+.crit-alert ul { margin: 0; padding-left: 20px; }
+.crit-alert li { margin-bottom: 8px; }
+.crit-alert li:last-child { margin-bottom: 0; }
+
+.cert-form {
+  max-width: 520px;
+  margin: 18px auto 14px;
+  display: grid;
+  grid-template-columns: 1fr 165px;
+  gap: 12px;
+  text-align: left;
+}
+.cert-form label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dark);
+  display: block;
+  margin-bottom: 4px;
+}
+.cert-form .req { color: var(--red-text); }
+.cert-form input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+.cert-form input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.cert-form input.invalid { border-color: var(--red); background: #FFF8F7; }
+.field-err {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--red-text);
+  margin-top: 4px;
+}
+.field-err.show { display: block; }
+
+.certificate {
+  display: none;
+  margin: 22px auto 10px;
+  max-width: 660px;
+  border: 3px double var(--dark);
+  border-radius: 12px;
+  padding: 24px 28px;
+  background: linear-gradient(180deg, #fff 0%, #F7FAFC 100%);
+  text-align: center;
+  position: relative;
+}
+.certificate::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--dark), var(--acc), var(--teal));
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.cert-tag { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-text); }
+.certificate h2 { margin: 6px 0 4px; font-size: 1.5rem; color: var(--dark); }
+.cert-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--acc-text);
+  margin: 12px 0 4px;
+  border-bottom: 2px solid var(--line);
+  display: inline-block;
+  padding: 0 24px 4px;
+}
+.cert-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+.cert-code-box code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--dark);
+}
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--grey);
+}
+
+footer {
+  text-align: center;
+  padding: 20px 24px 96px;
+  font-size: 0.86rem;
+  color: var(--grey);
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media print {
+  header.hero, .progress-card, .q-card, .no-print, footer, .fab-help { display: none !important; }
+  body { background: #fff; padding: 0; }
+  main { margin: 0; max-width: none; padding: 0; }
+  .result-card { display: block !important; border: none; box-shadow: none; padding: 0; }
+  .certificate { display: block !important; max-width: none; }
+}
+@media (max-width: 600px) {
+  .cert-form { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumb" aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Canon PowerShot G7 X Mark III</a> &rsaquo; Carta de Operador</nav>
+      <h1>Carta de Operador — Canon G7 X Mark III</h1>
+      <p>Valide em 2 minutos os cuidados com a objetiva retrátil, vídeo 4K, filtro ND, microfone 3,5 mm e carga USB-C PD (<code>INV-052</code>).</p>
+    </div>
+    <a class="nav-btn" href="index.html">&larr; Voltar à Câmara</a>
+  </div>
+</header>
+
+<main>
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span id="qCounter">Pergunta 1 de 8</span>
+      <span id="scoreLive">Pontuação: 0</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <section class="q-card" id="quizCard">
+    <span class="q-badge" id="qCat">Proteção da Objetiva</span>
+    <h2 class="q-title" id="qText"></h2>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+    <div class="q-actions">
+      <button class="btn btn-primary" type="button" id="nextBtn" disabled>Próxima pergunta &rarr;</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="no-print">
+      <h2 id="resTitle" style="margin:0;color:var(--dark)">Resultado Final</h2>
+      <div class="score-big" id="resScore">0 / 8</div>
+      <p id="resMsg" style="color:var(--grey);max-width:580px;margin:0 auto 14px"></p>
+
+      <div class="crit-alert" id="critAlert">
+        <h3>Não aprovado — regras de segurança críticas a rever:</h3>
+        <ul id="critList"></ul>
+      </div>
+
+      <div id="passControls" style="display:none">
+        <div class="cert-form">
+          <div>
+            <label for="studentName">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentName" required placeholder="Ex.: Ana Silva" autocomplete="name">
+            <div class="field-err" id="errName">Indique o nome antes de imprimir o cartão.</div>
+          </div>
+          <div>
+            <label for="studentClass">Turma / Grupo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentClass" required placeholder="Ex.: 11.º Multimédia">
+            <div class="field-err" id="errClass">Indique a turma ou grupo.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-primary" type="button" id="printCertBtn">Imprimir Cartão de Habilitação</button>
+          <button class="btn" type="button" id="retryBtnPass">Repetir quiz</button>
+        </div>
+      </div>
+
+      <div id="failControls" style="display:none;margin-top:14px">
+        <a class="btn" href="Canon_G7X_Mark_III_Infografico_Inicio_Rapido.html" style="margin-right:8px">Rever Guia de Início Rápido</a>
+        <button class="btn btn-primary" type="button" id="retryBtnFail">Tentar de novo</button>
+      </div>
+    </div>
+
+    <div class="certificate" id="certificateBox">
+      <div class="cert-tag">CTE Informático · Equipamento INV-052 (2 unidades · Origem LED 2)</div>
+      <h2>Cartão de Habilitação — Canon G7 X Mark III</h2>
+      <p style="margin:6px 0;color:var(--grey);font-size:0.92rem">Certifica-se que o utilizador abaixo concluiu com aproveitamento a verificação de operação segura da câmara compacta Canon PowerShot G7 X Mark III.</p>
+      <div class="cert-name" id="certNamePreview">Preencha o seu nome</div>
+      <div style="font-size:0.92rem;color:var(--dark);margin-top:4px">Turma / Grupo: <strong id="certClassPreview">—</strong></div>
+      <div style="margin-top:10px;font-size:0.9rem;color:var(--green-text);font-weight:700" id="certScorePreview">Aprovado com 8/8 (100%) · 5/5 regras críticas</div>
+      <div class="cert-code-box">Código de verificação: <code id="certCodePreview">------</code></div>
+      <div class="cert-meta">
+        <span>Data: <strong id="certDate"></strong></span>
+        <span>Visto do Professor: _______________________</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>CTE Informático</strong> · Carta de Operador Canon PowerShot G7 X Mark III (<code>INV-052</code>) · Aprovação: <strong>5/5 regras críticas</strong> e mínimo <strong>7 em 8</strong>.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var QUESTIONS = [
+    {
+      cat: "Objetiva retrátil",
+      critica: true,
+      q: "Ao ligar ou desligar a Canon G7 X Mark III, que cuidado é obrigatório ter com a objetiva retrátil automática?",
+      opts: [
+        "Ajudar a lente a sair ou entrar empurrando-a suavemente com os dedos.",
+        "Nunca segurar, travar nem obstruir a objetiva, deixando espaço livre à frente.",
+        "Segurar sempre pelo cilindro central da lente para ela não vibrar.",
+        "Puxar o anel frontal para fora antes de premir o botão ON/OFF."
+      ],
+      ans: 1,
+      exp: "A objetiva avança e recolhe por motor interno. Obstruí-la ou empurrá-la à mão provoca «Erro objetiva» e pode partir as engrenagens mecânicas!"
+    },
+    {
+      cat: "Guardar na bolsa",
+      critica: true,
+      q: "O que deve confirmar obrigatoriamente ANTES de colocar a Canon G7 X Mark III na bolsa ou mochila?",
+      opts: [
+        "Deixá-la ligada em modo de suspensão para fotografar mais depressa.",
+        "Colocá-la na bolsa com o ecrã a 180° aberto para proteger a lente.",
+        "Desligar em ON/OFF e aguardar que a objetiva recolha totalmente e as cortinas fechem.",
+        "Retirar a bateria NB-13L enquanto a objetiva ainda está estendida."
+      ],
+      ans: 2,
+      exp: "Desligue sempre a câmara e confirme que a objetiva recolheu por completo e as cortinas de proteção fecharam antes de guardar na bolsa."
+    },
+    {
+      cat: "Correia e cortinas",
+      critica: true,
+      q: "Qual é o procedimento correto ao segurar a câmara fora do tripé e ao lidar com as cortinas frontais da lente?",
+      opts: [
+        "Passar sempre a correia no pulso e nunca tocar nas cortinas nem no vidro com os dedos.",
+        "Limpar as cortinas fechadas carregando com o dedo ou um lenço de papel seco.",
+        "Abrir as cortinas com a unha quando a bateria estiver descarregada.",
+        "Dispensa-se a correia de pulso porque a câmara pesa apenas 304 g."
+      ],
+      ans: 0,
+      exp: "Use sempre a correia de pulso para evitar quedas e nunca pressione as finas lâminas da cortina nem o vidro ótico com os dedos."
+    },
+    {
+      cat: "Acesso ao cartão SD",
+      critica: true,
+      q: "Acabou de gravar um vídeo 4K e o indicador de acesso ao cartão SD ainda está a piscar. O que deve fazer?",
+      opts: [
+        "Abrir logo a tampa inferior e retirar o cartão SD para poupar bateria.",
+        "Desligar imediatamente em ON/OFF para terminar o ficheiro mais depressa.",
+        "Aguardar que o indicador pare completamente de piscar antes de desligar ou abrir a tampa.",
+        "Retirar a bateria NB-13L se a gravação demorar mais de 2 segundos a fechar."
+      ],
+      ans: 2,
+      exp: "Interromper a escrita no cartão SD desligando a câmara ou abrindo a tampa inferior enquanto o indicador pisca corrompe o vídeo e pode danificar o cartão."
+    },
+    {
+      cat: "Formatação e devolução",
+      critica: true,
+      q: "Onde deve formatar o cartão SD (após copiar os trabalhos) e o que verificar na devolução do kit?",
+      opts: [
+        "Formatar sempre no Windows em NTFS e devolver sem o cartão SD.",
+        "Formatar dentro do menu da própria câmara e devolver o kit completo com objetiva e ecrã fechados.",
+        "Apagar a pasta DCIM no computador e deixar a bateria a 0% sem avisar.",
+        "Nunca formatar o cartão SD e guardar o cabo USB-C dobrado dentro da tampa da bateria."
+      ],
+      ans: 1,
+      exp: "Formate sempre o cartão SD no menu da própria Canon G7 X Mark III (após copiar os ficheiros!) e devolva o kit completo com lente, ecrã 180° e flash recolhidos."
+    },
+    {
+      cat: "Gestão térmica 4K",
+      critica: false,
+      q: "Vai gravar uma entrevista escolar contínua de 20 minutos. Que resolução deve escolher na G7 X Mark III?",
+      opts: [
+        "Full HD 1080p (25p/30p), pois evita o limite de ~9m59s e o aquecimento do 4K.",
+        "4K UHD 30p com o ecrã fechado encostado ao corpo ao sol direto.",
+        "Full HD 120 fps (Alta Taxa de Fotogramas) para captar melhor a voz.",
+        "Modo RAW Burst 30 fps durante 20 minutos seguidos."
+      ],
+      ans: 0,
+      exp: "O vídeo 4K 30p está limitado a ~9 min 59 s por clipe e aquece o corpo compacto. Para entrevistas e gravações longas (>10 min), escolha Full HD 1080p!"
+    },
+    {
+      cat: "Filtro ND interno",
+      critica: false,
+      q: "Ao fotografar retratos a f/1.8 no pátio com sol forte, as imagens saem quase brancas (queimadas). Que função interna resolve isto?",
+      opts: [
+        "Ativar o Flash pop-up na alavanca lateral.",
+        "Ativar o Filtro ND interno (3 pontos) no menu rápido Q/SET e confirmar EV em 0.",
+        "Subir o ISO manualmente para 12 800.",
+        "Desligar o estabilizador ótico de imagem (IS)."
+      ],
+      ans: 1,
+      exp: "A G7 X Mark III integra um Filtro ND ótico de 3 pontos (ND8) que corta 8× a luz sem alterar as cores — perfeito para f/1.8 ou vídeo sob sol intenso!"
+    },
+    {
+      cat: "Carregamento USB-C",
+      critica: false,
+      q: "Ligou a câmara por cabo USB-C a um carregador antigo de telemóvel (USB-A 5 V) e não carrega. Porquê?",
+      opts: [
+        "A porta USB-C da câmara serve apenas para ligar microfones externos.",
+        "O carregamento via USB-C exige um carregador USB Power Delivery (USB-PD) com cabo C↔C (ou usar o CB-2LHE).",
+        "A bateria NB-13L só carrega quando a câmara está a gravar vídeo 4K.",
+        "É necessário levantar o flash pop-up para ativar o carregamento USB."
+      ],
+      ans: 1,
+      exp: "Para carregar na câmara por USB-C é obrigatório um carregador compatível com USB-PD e cabo USB-C ↔ USB-C (câmara desligada). Na dúvida, use o carregador externo Canon CB-2LHE!"
+    },
+    {
+      cat: "Microfone externo 3,5 mm",
+      critica: false,
+      q: "Ligou um microfone externo de 3,5 mm mas o vídeo saiu sem som. Qual destas causas é típica na G7 X Mark III?",
+      opts: [
+        "Usar cabo TRRS de telemóvel (3 anéis) sem adaptador TRS, ou estar em modo 120 fps (que não grava som!).",
+        "Ter o Filtro ND interno ativado no menu Q/SET.",
+        "Ter o ecrã LCD articulado a 180° para a frente.",
+        "Estar a gravar em Full HD 1080p 25p em vez de 4K."
+      ],
+      ans: 0,
+      exp: "A entrada MIC exige ficha TRS (2 anéis) — cabos TRRS precisam de adaptador — e o modo câmara lenta 120 fps não grava áudio. Confirme sempre as barras de som no ecrã e grave um teste de 5 s!"
+    },
+    {
+      cat: "Câmara lenta 120 fps",
+      critica: false,
+      q: "O que deve saber antes de gravar em modo Alta Taxa de Fotogramas (Full HD 120 fps) para câmara lenta?",
+      opts: [
+        "Grava som estéreo em 4 canais e segue rostos automaticamente a 4K.",
+        "Não grava som e bloqueia a focagem automática no início da gravação.",
+        "Só funciona se o carregador CB-2LHE estiver ligado à tomada.",
+        "Exige que o flash pop-up permaneça aberto durante todo o plano."
+      ],
+      ans: 1,
+      exp: "O modo Full HD 120p/100p cria câmara lenta muito suave (4×/5×), mas não grava áudio e fixa a focagem no momento em que inicia o clipe."
+    },
+    {
+      cat: "Cartão SD para 4K",
+      critica: false,
+      q: "A gravação 4K para automaticamente ao fim de poucos segundos. Que classificação mínima de cartão SD é recomendada?",
+      opts: [
+        "Qualquer cartão antigo de 2 GB Classe 4.",
+        "Cartão SD/SDHC/SDXC UHS-I com classificação U3 ou V30 (alta velocidade).",
+        "Cartão microSD inserido sem adaptador na entrada Micro-HDMI.",
+        "A G7 X Mark III grava 4K apenas na memória interna sem cartão."
+      ],
+      ans: 1,
+      exp: "O vídeo 4K UHD (~120 Mbps) requer cartões SDXC UHS-I classe U3 ou V30 (escrita sustentada ≥30 MB/s), formatados dentro da própria câmara."
+    },
+    {
+      cat: "Focagem em vídeo",
+      critica: false,
+      q: "Durante um vlog com o ecrã a 180°, a focagem automática perde o rosto. Que definição ajuda a manter o foco?",
+      opts: [
+        "Ativar «AF Servo Vídeo» + «Rosto + Rastreio», evitar contraluz forte e tocar no rosto no ecrã.",
+        "Rodar o disco de Compensação de Exposição para +3 EV.",
+        "Mudar o disco de modos para disparo RAW Burst.",
+        "Desligar o ecrã LCD enquanto grava o vlog."
+      ],
+      ans: 0,
+      exp: "Ative «AF Servo Vídeo» com método «Rosto + Rastreio», evite janelas muito fortes atrás de si e respeite a distância mínima de focagem (5 cm em 24 mm / 40 cm em 100 mm)."
+    },
+    {
+      cat: "Flash pop-up",
+      critica: false,
+      q: "Quer usar o flash embutido em modo Av numa sala escura, mas ele não dispara automaticamente. O que falta fazer?",
+      opts: [
+        "Ligar um cabo USB-C PD para alimentar o flash.",
+        "Deslizar manualmente a pequena alavanca lateral esquerda para levantar o flash pop-up.",
+        "Rodar o anel de controlo frontal três voltas completas.",
+        "Mudar o cartão SD para modo só de leitura (LOCK)."
+      ],
+      ans: 1,
+      exp: "O flash da G7 X Mark III é de abertura mecânica: deslize a alavanca na lateral esquerda para o levantar (e lembre-se de o baixar antes de guardar na bolsa!)."
+    },
+    {
+      cat: "Disco duplo superior",
+      critica: false,
+      q: "Para que serve o disco fino com friso vermelho situado mesmo por baixo do disco de modos (M/Av/Tv/P)?",
+      opts: [
+        "Controlar o volume do altifalante interno da câmara.",
+        "Ajustar rapidamente a Compensação de Exposição (±3 EV) — devendo voltar a 0 quando não for usada.",
+        "Selecionar entre carregamento USB-C e Bluetooth.",
+        "Alternar entre 4K 30p e câmara lenta 120 fps."
+      ],
+      ans: 1,
+      exp: "O disco inferior com friso vermelho ajusta a Compensação de Exposição (±3 EV). Se ficar rodado por engano para +2 ou -2, todas as fotos sairão demasiado claras ou escuras!"
+    },
+    {
+      cat: "Wi-Fi e Micro-HDMI",
+      critica: false,
+      q: "Na escola, a app Canon Camera Connect não consegue ligar-se à câmara através do Wi-Fi institucional. Qual é a solução?",
+      opts: [
+        "Ligar o telemóvel diretamente ao ponto de acesso Wi-Fi criado pela própria câmara (pausando VPN/dados móveis).",
+        "Formatar o cartão SD antes de transferir as fotografias.",
+        "Usar a saída Micro-HDMI ligada à tomada de auriculares do telemóvel.",
+        "Desligar a bateria NB-13L enquanto transfere por Bluetooth."
+      ],
+      ans: 0,
+      exp: "As redes escolares costumam isolar dispositivos; ligue o telemóvel diretamente ao Wi-Fi criado pela G7 X Mark III (ou use cabo USB-C / leitor de cartões SD para vídeos 4K grandes)."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var attempt = [];
+  var idx = 0, score = 0, answered = false;
+  var failedCriticals = [];
+  var certDateStr = "";
+
+  var qCounter = document.getElementById("qCounter");
+  var scoreLive = document.getElementById("scoreLive");
+  var barFill = document.getElementById("barFill");
+  var qCat = document.getElementById("qCat");
+  var qText = document.getElementById("qText");
+  var optionsBox = document.getElementById("optionsBox");
+  var feedbackBox = document.getElementById("feedbackBox");
+  var nextBtn = document.getElementById("nextBtn");
+  var quizCard = document.getElementById("quizCard");
+  var progressCard = document.getElementById("progressCard");
+  var resultCard = document.getElementById("resultCard");
+  var sName = document.getElementById("studentName");
+  var sClass = document.getElementById("studentClass");
+  var errName = document.getElementById("errName");
+  var errClass = document.getElementById("errClass");
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildAttempt() {
+    var crit = QUESTIONS.filter(function(q) { return q.critica; });
+    var rest = shuffle(QUESTIONS.filter(function(q) { return !q.critica; })).slice(0, 3);
+    var selected = shuffle(crit.concat(rest));
+
+    return selected.map(function(q) {
+      var indexed = q.opts.map(function(text, i) {
+        return { text: text, isCorrect: i === q.ans };
+      });
+      var shuffledOpts = shuffle(indexed);
+      var newAns = 0;
+      for (var k = 0; k < shuffledOpts.length; k++) {
+        if (shuffledOpts[k].isCorrect) { newAns = k; break; }
+      }
+      return {
+        cat: q.cat,
+        critica: q.critica,
+        q: q.q,
+        opts: shuffledOpts.map(function(o) { return o.text; }),
+        ans: newAns,
+        exp: q.exp
+      };
+    });
+  }
+
+  function makeVerifyCode(name, turma, dateStr) {
+    var raw = (name + "|" + turma + "|" + dateStr + "|G7X3-INV052").toUpperCase().replace(/\s+/g, " ").trim();
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var code = ((h >>> 0).toString(36)).toUpperCase();
+    while (code.length < 6) code = "0" + code;
+    return code.slice(-6);
+  }
+
+  function updateCertificatePreview() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    document.getElementById("certNamePreview").textContent = n || "Preencha o seu nome";
+    document.getElementById("certClassPreview").textContent = c || "—";
+    document.getElementById("certCodePreview").textContent = (n && c) ? makeVerifyCode(n, c, certDateStr) : "------";
+    if (n) { sName.classList.remove("invalid"); sName.removeAttribute("aria-invalid"); errName.classList.remove("show"); }
+    if (c) { sClass.classList.remove("invalid"); sClass.removeAttribute("aria-invalid"); errClass.classList.remove("show"); }
+  }
+
+  function renderQuestion() {
+    answered = false;
+    var item = attempt[idx];
+    qCounter.textContent = "Pergunta " + (idx + 1) + " de " + attempt.length;
+    scoreLive.textContent = "Pontuação: " + score;
+    barFill.style.width = ((idx / attempt.length) * 100) + "%";
+    qCat.textContent = item.cat;
+    qText.textContent = item.q;
+    feedbackBox.style.display = "none";
+    feedbackBox.className = "feedback";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (idx === attempt.length - 1) ? "Ver resultado final →" : "Próxima pergunta →";
+
+    optionsBox.innerHTML = "";
+    item.opts.forEach(function(txt, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      var letterSpan = document.createElement("span");
+      letterSpan.className = "opt-letter";
+      letterSpan.textContent = LETTERS[i];
+      var textSpan = document.createElement("span");
+      textSpan.textContent = txt;
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", function() { selectOption(i); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function selectOption(choice) {
+    if (answered) return;
+    answered = true;
+    var item = attempt[idx];
+    var btns = Array.prototype.slice.call(optionsBox.querySelectorAll(".opt-btn"));
+    btns.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add("correct");
+      else if (i === choice) b.classList.add("wrong");
+    });
+
+    if (choice === item.ans) {
+      score++;
+      scoreLive.textContent = "Pontuação: " + score;
+      feedbackBox.className = "feedback ok";
+      feedbackBox.innerHTML = "<strong>Correto!</strong> " + item.exp;
+    } else {
+      if (item.critica) {
+        failedCriticals.push(item);
+      }
+      feedbackBox.className = "feedback err";
+      feedbackBox.innerHTML = "<strong>Atenção:</strong> " + item.exp;
+    }
+    feedbackBox.style.display = "block";
+    nextBtn.disabled = false;
+  }
+
+  function showResults() {
+    barFill.style.width = "100%";
+    quizCard.style.display = "none";
+    progressCard.style.display = "none";
+    resultCard.style.display = "block";
+
+    var pct = Math.round((score / attempt.length) * 100);
+    var passed = (failedCriticals.length === 0) && (score >= 7);
+    var resScore = document.getElementById("resScore");
+    var resMsg = document.getElementById("resMsg");
+    var critAlert = document.getElementById("critAlert");
+    var critList = document.getElementById("critList");
+
+    resScore.textContent = score + " / " + attempt.length + " (" + pct + "%)";
+    resScore.className = "score-big " + (passed ? "pass" : "fail");
+    critAlert.style.display = "none";
+    critList.innerHTML = "";
+
+    if (passed) {
+      certDateStr = new Date().toLocaleDateString("pt-PT");
+      document.getElementById("certDate").textContent = certDateStr;
+      resMsg.textContent = "Excelente! Acertou todas as regras críticas de segurança e alcançou a pontuação mínima (7/8). Preencha o seu nome e turma abaixo para emitir o cartão de habilitação.";
+      document.getElementById("passControls").style.display = "block";
+      document.getElementById("failControls").style.display = "none";
+      document.getElementById("certificateBox").style.display = "block";
+      document.getElementById("certScorePreview").textContent = "Aprovado com " + score + "/" + attempt.length + " (" + pct + "%) · 5/5 regras críticas";
+      updateCertificatePreview();
+    } else {
+      document.getElementById("passControls").style.display = "none";
+      document.getElementById("failControls").style.display = "block";
+      document.getElementById("certificateBox").style.display = "none";
+
+      if (failedCriticals.length > 0) {
+        var firstCat = failedCriticals[0].cat;
+        resMsg.textContent = "Não aprovado: reveja a regra crítica «" + firstCat + "»" + (failedCriticals.length > 1 ? " e as restantes regras abaixo" : "") + " antes de utilizar a câmara.";
+        failedCriticals.forEach(function(item) {
+          var li = document.createElement("li");
+          li.innerHTML = "<strong>" + item.cat + ":</strong> " + item.exp;
+          critList.appendChild(li);
+        });
+        critAlert.style.display = "block";
+      } else {
+        resMsg.textContent = "Acertou todas as regras críticas, mas precisa de pelo menos 7 em 8 respostas certas para aprovação. Reveja o Guia de Início Rápido e tente de novo.";
+      }
+    }
+  }
+
+  function restart() {
+    attempt = buildAttempt();
+    idx = 0;
+    score = 0;
+    failedCriticals = [];
+    resultCard.style.display = "none";
+    quizCard.style.display = "block";
+    progressCard.style.display = "block";
+    renderQuestion();
+  }
+
+  nextBtn.addEventListener("click", function() {
+    if (idx < attempt.length - 1) { idx++; renderQuestion(); }
+    else showResults();
+  });
+
+  document.getElementById("retryBtnPass").addEventListener("click", restart);
+  document.getElementById("retryBtnFail").addEventListener("click", restart);
+
+  document.getElementById("printCertBtn").addEventListener("click", function() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    var ok = true;
+    if (!n) {
+      sName.classList.add("invalid");
+      sName.setAttribute("aria-invalid", "true");
+      errName.classList.add("show");
+      ok = false;
+    }
+    if (!c) {
+      sClass.classList.add("invalid");
+      sClass.setAttribute("aria-invalid", "true");
+      errClass.classList.add("show");
+      ok = false;
+    }
+    if (!ok) {
+      if (!n) sName.focus();
+      else sClass.focus();
+      return;
+    }
+    updateCertificatePreview();
+    window.print();
+  });
+
+  sName.addEventListener("input", updateCertificatePreview);
+  sClass.addEventListener("input", updateCertificatePreview);
+
+  restart();
+})();
+</script>
+</body>
+</html>

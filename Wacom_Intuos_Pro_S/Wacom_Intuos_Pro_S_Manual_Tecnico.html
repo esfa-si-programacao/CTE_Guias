@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wacom Intuos Pro S — Manual Técnico, Drivers e Manutenção (CTE · INV-042)</title>
+<meta name="description" content="Manual técnico das 5 mesas digitalizadoras Wacom Intuos Pro S (PTH-460 · INV-042) no Estúdio SC - LMAS: especificações, instalação de drivers Windows/macOS, Windows Ink vs. WinTab, gestão de perfis, reset físico e 10 casos de troubleshooting.">
+<meta property="og:title" content="Wacom Intuos Pro S — Manual Técnico e Manutenção (CTE)">
+<meta property="og:description" content="Administração de drivers Wacom Center, conflitos Windows Ink/WinTab, permissões macOS, Bluetooth em sala, consumíveis (pontas) e matriz de 10 avarias.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='9' y='16' width='46' height='32' rx='5' fill='%231F2A36' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='32' r='4.5' fill='none' stroke='%234CE0F5' stroke-width='2.2'/%3E%3Crect x='26' y='21' width='24' height='22' rx='2' fill='rgba(18,135,111,0.38)' stroke='%23CCCC65' stroke-width='1.6'/%3E%3Cpath d='M34 40 L52 14' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, #16222E 0%, #1F3A4D 100%);
+  color: #fff;
+  padding: 38px 24px 34px;
+  border-bottom: 4px solid var(--teal);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.badge-tech {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(30, 126, 140, 0.35);
+  border: 1px solid rgba(114, 217, 232, 0.4);
+  color: #9EEAF5;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.75rem); line-height: 1.12; }
+.hero .sub { color: #9EEAF5; font-size: 1.14rem; margin: 6px 0 10px; font-weight: 600; }
+.hero .meta { color: #B8CAD9; font-size: 0.92rem; margin: 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--teal-soft); color: var(--teal-text); }
+
+main { min-width: 0; max-width: 850px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.55rem;
+  margin: 0 0 12px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.14rem; color: var(--teal-text); margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+
+.filter-input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: var(--light);
+}
+.filter-input:focus { outline: none; border-color: var(--teal); background: #fff; }
+
+.btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+}
+@media print {
+  .topbar, nav.toc, .filter-input, .no-print, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--teal-text); }
+  .hero .meta { color: var(--grey); }
+  .layout { display: block; padding: 10px 0 0; }
+  main { max-width: none; }
+  tr, .note { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Wacom Intuos Pro S</a> &rsaquo; Manual Técnico</nav>
+    <div class="topbar-links">
+      <a href="Wacom_Intuos_Pro_S_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Wacom_Intuos_Pro_S_Manual_Utilizador.html">Manual de Utilizador</a>
+      <a href="Wacom_Intuos_Pro_S_Quiz_Habilitacao.html">Carta de Operador</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge-tech">Documentação Técnica · Docentes &amp; Equipa CTE</span>
+      <h1>Wacom Intuos Pro S (<code>PTH-460</code>)</h1>
+      <p class="sub">Drivers, Windows Ink, Gestão de 5 Kits, Reset de Hardware e Manutenção</p>
+      <p class="meta">Inventário: <code>INV-042</code> · 5 unidades · Estúdio SC - LMAS · Versão 1.0 (novembro de 2026)</p>
+    </div>
+    <button class="btn no-print" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual técnico">
+    <h2>Índice Técnico</h2>
+    <ul>
+      <li><a href="#t1">1. Especificações de hardware</a></li>
+      <li><a href="#t2">2. Drivers, macOS e Windows Ink</a>
+        <ul>
+          <li><a href="#t2-1">2.1 Instalação e serviço Wacom</a></li>
+          <li><a href="#t2-2">2.2 Windows Ink vs. WinTab</a></li>
+        </ul>
+      </li>
+      <li><a href="#t3">3. Gestão em sala (5 kits) e Reset</a></li>
+      <li><a href="#t4">4. Limpeza, textura e pontas</a></li>
+      <li><a href="#t5">5. Troubleshooting (10 casos)</a></li>
+      <li><a href="#t6">6. Suspensão imediata e avarias</a></li>
+      <li><a href="#t7">7. Inspeção periódica (5 kits)</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="t1">
+      <h2>1. Especificações técnicas de hardware (<code>INV-042</code>)</h2>
+      <!-- CONFIRMAR: confirmar nas 5 unidades físicas do Estúdio SC - LMAS a etiqueta de modelo exata (PTH-460), se os 5 kits estão numerados de 1 a 5 e se os drivers Wacom Center já constam da imagem de disco dos PCs da sala. -->
+      <div class="tw">
+        <table>
+          <thead><tr><th>Parâmetro</th><th>Especificação Oficial — Wacom Intuos Pro Small (<code>PTH-460</code>)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inventário &amp; Localização</strong></td><td><code>INV-042</code> · <strong>5 unidades completas</strong> · Estúdio SC - LMAS (Audiovisual - Design)</td></tr>
+            <tr><td><strong>Dimensões &amp; Peso</strong></td><td>269 × 170 × 8,45 mm · 450 g · perfil ultracompacto em alumínio anodizado e resina</td></tr>
+            <tr><td><strong>Área ativa &amp; Resolução</strong></td><td><strong>160 × 100 mm</strong> (6,3 × 3,9&quot;) · 5080 lpi · Multi-Touch capacitivo c/ interruptor físico ON/OFF</td></tr>
+            <tr><td><strong>Caneta (EMR sem pilhas)</strong></td><td><strong>Wacom Pro Pen 2</strong> (<code>KP-504E</code>) · <strong>8 192 níveis de pressão</strong> (ponta + borracha) · inclinação &plusmn;60° · 2 botões laterais</td></tr>
+            <tr><td><strong>ExpressKeys &amp; Touch Ring</strong></td><td>6 ExpressKeys personalizáveis por aplicação + Touch Ring capacitivo (4 funções c/ 4 LEDs brancos + botão central)</td></tr>
+            <tr><td><strong>Conectividade &amp; Bateria</strong></td><td>USB-C (cabo 2 m incluído) · Bluetooth Classic (PC/Mac) e Bluetooth LE · bateria Li-Ion recarregável interna</td></tr>
+            <tr><td><strong>Consumíveis incluídos</strong></td><td>Suporte de secretária c/ 10 pontas internas (<strong>6 padrão pretas</strong> <code>ACK22211</code> + <strong>4 feltro cinzentas</strong> <code>ACK22213</code>) e extrator integrado</td></tr>
+            <tr><td><strong>Requisitos de Sistema</strong></td><td>Windows 7/10/11 (64-bit) ou superior · macOS 10.12 ou superior · porta USB ou Bluetooth</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note warn"><strong>Nota de inventário (<code>INV-042</code>):</strong> O registo de auditoria do Excel assinalou que o URL antigo apontava para o modelo Medium (<code>PTH-660</code>). Confirmar na próxima conferência no Estúdio SC - LMAS que todas as 5 unidades físicas correspondem ao modelo Small (<code>PTH-460</code>, 6 ExpressKeys) e numerar externamente as caixas, suportes e cabos de 1 a 5.</aside>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="t2">
+      <h2>2. Drivers, permissões macOS e conflitos Windows Ink</h2>
+
+      <h3 id="t2-1">2.1 Instalação e reinício rápido do serviço Wacom</h3>
+      <ul>
+        <li><strong>Instalação centralizada:</strong> Transferir o instalador oficial (<strong>Wacom Center</strong>) em <a href="https://www.wacom.com/en-us/support/product-support/drivers" target="_blank" rel="noopener noreferrer">wacom.com/drivers &#8599;</a>. Evitar misturar drivers antigos com versões recentes — desinstalar versões legadas antes de atualizar.</li>
+        <li><strong>Reiniciar driver sem reiniciar o PC (Windows):</strong> Abrir <em>Wacom Center &rarr; Definições &rarr; Reiniciar driver</em>, ou abrir <code>services.msc</code> e reiniciar o serviço <strong><code>Wacom Professional Service</code></strong>. Resolve 90% dos casos em que a caneta deixa de responder após suspensão do computador.</li>
+        <li><strong>Permissões obrigatórias em macOS (Ventura / Sonoma / Sequoia):</strong> Em <em>Definições do Sistema &rarr; Privacidade e Segurança</em>, ativar os processos Wacom (<code>WacomTabletDriver</code> / <code>WacomTouchDriver</code>) em <strong>Acessibilidade</strong> e em <strong>Monitorização de Entrada</strong>. Sem isto, o cursor não se move apesar de o driver detetar a mesa!</li>
+      </ul>
+
+      <h3 id="t2-2">2.2 Resolução de conflitos <em>Windows Ink</em> vs. <em>WinTab</em></h3>
+      <ul>
+        <li><strong>Photoshop CC, Illustrator CC, OneNote, Edge:</strong> Funcionam por omissão com <strong>Usar Tinta do Windows (<em>Windows Ink</em>) ATIVO</strong> no separador <em>Mapeamento</em> do Wacom Center. Se a pressão falhar no Photoshop, confirmar que <em>Windows Ink</em> está ligado e que não existe um ficheiro <code>PSUserConfig.txt</code> antigo a forçar <code>UseSystemStylus 0</code>.</li>
+        <li><strong>Krita, GIMP, Blender e apps clássicas:</strong> No <strong>Krita</strong> (<em>Configurar Krita &rarr; Definições da Mesa Digitalizadora</em>), alinhar a API selecionada (<em>Windows 8+ Pointer Input / Windows Ink</em> ou <em>WinTab</em>) com o estado da caixa <em>Windows Ink</em> no Wacom Center e reiniciar o Krita.</li>
+        <li><strong>Anéis de clique e atraso ao pressionar no Windows:</strong> Caso o Windows mostre círculos brancos ao manter a caneta parada, desativar «Premir sem soltar = clique direito» em <em>Painel de Controlo &rarr; Caneta e Toque</em>.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="t3">
+      <h2>3. Gestão em sala com 5 kits, Bluetooth e Reset físico</h2>
+      <ul>
+        <li><strong>Política de ligação recomendada no Estúdio SC - LMAS:</strong> Utilizar <strong>cabo USB-C</strong> como padrão em aula. Quando 5 mesas ficam emparelhadas por Bluetooth a vários portáteis diferentes, alunos acabam por controlar inadvertidamente o PC do colega ao lado!</li>
+        <li><strong>Rotulagem de 1 a 5:</strong> Etiquetar discretamente a traseira de cada mesa, a base do suporte da caneta e o cabo USB-C (<code>WACOM-1</code> a <code>WACOM-5</code>) para facilitar o controlo de empréstimos e evitar trocas de peças.</li>
+        <li><strong>Cópia e reposição de perfis escolares:</strong> O Wacom Center permite exportar um ficheiro de cópia de segurança (<code>.wacomprefs</code>) com mapeamento padrão para 1 monitor + <em>Forçar proporções</em> + atalhos base, facilitando a reposição rápida após cada turma.</li>
+        <li><strong>Reset físico de hardware (Bluetooth bloqueado ou mesa sem resposta):</strong>
+          <ol>
+            <li>Desligue o cabo USB-C.</li>
+            <li>Localize o pequeno <strong>orifício de Reset</strong> na lateral junto ao botão de energia.</li>
+            <li>Introduza a ponta romba de um clipe (ou a extremidade de uma ponta de caneta) e mantenha premido <strong>10 a 15 segundos</strong> até o LED apagar completamente.</li>
+            <li>Solte, volte a ligar a mesa e teste por USB-C ou novo emparelhamento Bluetooth.</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="t4">
+      <h2>4. Limpeza, superfície de textura e gestão de pontas</h2>
+      <ul>
+        <li><strong>Limpeza da mesa e da Pro Pen 2:</strong> Usar pano de microfibra seco ou muito ligeiramente humedecido em água pura (ou solução antiestática suave própria para ecrãs). <strong>Proibido:</strong> álcool isopropílico concentrado repetido na borracha da caneta (degrada o revestimento aderente), acetona, limpa-vidros com amoníaco ou diluentes.</li>
+        <li><strong>Controlo de pontas (consumíveis oficiais):</strong> Inspecionar mensalmente a ponta instalada em cada Pro Pen 2 e o stock no interior dos 5 suportes. Quando necessário repor stock no CTE, as referências oficiais Wacom para a Pro Pen 2 são:
+          <ul>
+            <li><strong>Pontas padrão (pretas):</strong> <code>ACK22211</code> (embalagem de 10 un.);</li>
+            <li><strong>Pontas de feltro (cinzentas):</strong> <code>ACK22213</code> (embalagem de 10 un.);</li>
+            <li><strong>Folha de textura de substituição (Small):</strong> compatível com <code>PTH-460</code> (apenas caso a superfície original apresente riscos profundos).</li>
+          </ul>
+        </li>
+        <li><strong>Bateria Li-Ion:</strong> Evitar armazenar as 5 mesas completamente descarregadas (0%) durante férias de verão; dar uma carga intermédia (~50–70%) por USB-C antes de arrumações longas.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="t5">
+      <h2>5. Matriz de resolução de problemas (Troubleshooting)</h2>
+      <p>Filtre rapidamente pelo sintoma observado no Estúdio SC - LMAS:</p>
+      <input type="search" class="filter-input" id="tsFilter" placeholder="Pesquisar sintoma (ex.: pressão, Windows Ink, 2 ecrãs, Bluetooth, palma, Touch, macOS, ponta, Reset)...">
+      <div class="tw">
+        <table id="tsTable">
+          <colgroup><col style="width:5%"><col style="width:23%"><col style="width:27%"><col style="width:45%"></colgroup>
+          <thead><tr><th>#</th><th>Sintoma</th><th>Causas Prováveis</th><th>Solução Passo a Passo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>Sem sensibilidade à pressão no software</strong></td><td>Driver Wacom em falta/parado, conflito <em>Windows Ink</em> vs. <em>WinTab</em> ou pincel sem dinâmica de pressão.</td><td>1) Confirmar mesa ligada no Wacom Center e testar no Diagnóstico; 2) Alternar <em>Usar Tinta do Windows</em> em Mapeamento e reiniciar Photoshop/Krita; 3) Confirmar dinâmica de pressão ativa no pincel.</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Cursor atravessa 2 ecrãs e deforma círculos</strong></td><td>Mapeamento em «Todos os ecrãs» e caixa «Forçar proporções» desmarcada.</td><td>No Wacom Center &rarr; Mapeamento, definir <em>Área do Ecrã</em> para apenas 1 monitor e ativar <strong>Forçar proporções</strong>.</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Palma da mão gera zoom ou riscos acidentais</strong></td><td>Interruptor físico lateral <strong>Touch ON/OFF</strong> ligado.</td><td>Deslizar o interruptor lateral <strong>Touch</strong> para <strong>OFF</strong> (a caneta continua a funcionar normalmente).</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Pro Pen 2 não move o cursor (LED aceso)</strong></td><td>Serviço <code>Wacom Professional Service</code> parado ou permissões macOS em falta.</td><td>1) Reencaixar USB-C; 2) Reiniciar driver no Wacom Center (ou em <code>services.msc</code>); 3) Em macOS, ativar Acessibilidade + Monitorização de Entrada para processos Wacom.</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Bluetooth não emparelha / não aparece</strong></td><td>Cabo USB-C ainda ligado ao PC ou cache Bluetooth presa.</td><td>1) Desligar cabo USB-C; 2) Manter botão central do Touch Ring ~3 s até piscar azul lento; 3) Remover registos antigos <code>IntuosPro S</code> no PC; 4) Se persistir, fazer <strong>Reset físico de 10–15 s</strong> no orifício lateral.</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Ponta curta, áspera ou risca a superfície</strong></td><td>Desgaste avançado da ponta de plástico ou feltro (aresta viva).</td><td>Retirar a ponta imediatamente com o <strong>extrator metálico na base do suporte</strong> (a direito) e encaixar uma ponta nova (<code>ACK22211</code> ou <code>ACK22213</code>).</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>ExpressKeys ou Touch Ring fazem ações erradas</strong></td><td>Modo errado selecionado no Touch Ring (4 LEDs brancos) ou perfil personalizado de outra turma.</td><td>Premir botão central do Touch Ring para escolher o modo certo ou clicar em <em>Repor predefinições</em> no Wacom Center.</td></tr>
+            <tr><td><strong>8</strong></td><td><strong>Caneta desenha antes de tocar na mesa</strong></td><td>Ponta encravada, sujidade no interior do colar da ponta ou dano por queda no sensor de pressão.</td><td>Retirar a ponta com o extrator, soprar suavemente o orifício (sem objetos metálicos!) e colocar ponta nova; se continuar a ativar no ar, a Pro Pen 2 sofreu dano interno — suspender e reportar ao CTE.</td></tr>
+            <tr><td><strong>9</strong></td><td><strong>Orientação invertida (esquerdinos/destros)</strong></td><td>Mesa rodada 180° sem atualizar a definição de orientação no software.</td><td>Abrir Wacom Center &rarr; Mapeamento &rarr; Orientação e selecionar «ExpressKeys à Esquerda» (destros) ou «ExpressKeys à Direita» (esquerdinos).</td></tr>
+            <tr><td><strong>10</strong></td><td><strong>LED apagado e mesa não liga</strong></td><td>Bateria descarregada (0%), hub USB sem energia ou cabo USB-C defeituoso.</td><td>Ligar o cabo USB-C original diretamente a uma porta USB da motherboard/portátil, carregar 15 min (deve acender LED laranja) e premir o botão lateral de Energia.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="t6">
+      <h2>6. Critérios de suspensão imediata e protocolo de avarias</h2>
+      <aside class="note danger"><strong>Suspender a utilização do kit e comunicar à equipa CTE se ocorrer:</strong>
+        <ul style="margin:6px 0 0">
+          <li>Queda da Pro Pen 2 com falha permanente de pressão, traço fantasma no ar ou ponta partida dentro da caneta;</li>
+          <li>Porta USB-C lateral solta, partida ou a sobreaquecer durante o carregamento;</li>
+          <li>Inchaço na carcaça traseira (alerta de bateria Li-Ion — não voltar a carregar!);</li>
+          <li>Riscos profundos ou descolamento da superfície ativa que prendam a ponta da caneta.</li>
+        </ul>
+      </aside>
+      <p><strong>Ao abrir pedido de suporte Wacom / fornecedor:</strong> registe o n.º do kit (1 a 5), inventário <code>INV-042</code>, modelo <code>PTH-460</code>, n.º de série gravado na traseira da mesa, versão do sistema operativo e do driver Wacom Center.</p>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="t7">
+      <h2>7. Ficha de inspeção periódica das 5 unidades (<code>INV-042</code>)</h2>
+      <p>Verificação recomendada no Estúdio SC - LMAS no final de cada período letivo:</p>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Unidade</th><th>N.º Série</th><th>Pro Pen 2 + Ponta OK</th><th>Suporte + Stock Pontas</th><th>USB-C + BT + Touch</th><th>Superfície / Observações</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Wacom Kit 1</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Wacom Kit 2</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Wacom Kit 3</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Wacom Kit 4</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Wacom Kit 5</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual Técnico Wacom Intuos Pro S (<code>INV-042</code>) · Uso interno para docentes responsáveis e apoio técnico.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var inp = document.getElementById("tsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tsTable tbody tr"));
+  if (inp) {
+    inp.addEventListener("input", function() {
+      var q = (inp.value || "").trim().toLowerCase();
+      rows.forEach(function(r) {
+        r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
+      });
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

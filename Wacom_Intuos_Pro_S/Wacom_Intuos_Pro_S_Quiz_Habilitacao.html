@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Operador da Wacom Intuos Pro S — Quiz de Habilitação (CTE)</title>
+<meta name="description" content="Verificação rápida de 8 perguntas de segurança da superfície, drivers, mapeamento de ecrãs, ExpressKeys e troca de pontas da Wacom Intuos Pro S (INV-042), com cartão imprimível e código de verificação.">
+<meta property="og:title" content="Carta de Operador — Wacom Intuos Pro S (CTE Informático)">
+<meta property="og:description" content="Quiz interativo de 8 perguntas sobre a Mesa Digitalizadora Wacom Intuos Pro S (INV-042 · Estúdio SC - LMAS).">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='9' y='16' width='46' height='32' rx='5' fill='%231F2A36' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='18' cy='32' r='4.5' fill='none' stroke='%234CE0F5' stroke-width='2.2'/%3E%3Crect x='26' y='21' width='24' height='22' rx='2' fill='rgba(18,135,111,0.38)' stroke='%23CCCC65' stroke-width='1.6'/%3E%3Cpath d='M34 40 L52 14' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 26px 24px 24px;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.crumb {
+  font-size: 0.88rem;
+  color: #C7D6E5;
+  margin-bottom: 6px;
+}
+.crumb a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.crumb a:hover { text-decoration: underline; }
+.hero h1 { margin: 0; font-size: clamp(1.45rem, 3.4vw, 2.05rem); }
+.hero p { margin: 6px 0 0; color: #D4E1EE; font-size: 0.96rem; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.nav-btn {
+  text-decoration: none;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 9px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.nav-btn:hover { background: var(--acc-btn); border-color: var(--acc-btn); }
+
+main {
+  max-width: 880px;
+  width: 100%;
+  margin: 24px auto 40px;
+  padding: 0 20px;
+  flex: 1;
+}
+
+.progress-card, .q-card, .result-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 16px rgba(31, 42, 54, 0.06);
+  margin-bottom: 18px;
+}
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--grey);
+  margin-bottom: 8px;
+}
+.bar-bg {
+  height: 10px;
+  background: var(--light);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--acc));
+  transition: width 0.25s ease;
+}
+
+.q-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--teal-soft);
+  color: var(--teal-text);
+  padding: 3px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.q-title {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  color: var(--dark);
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.opt-btn {
+  text-align: left;
+  font: inherit;
+  font-size: 0.96rem;
+  padding: 13px 16px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--light);
+  color: var(--text);
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  transition: all 0.15s ease;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: var(--acc-btn);
+  background: var(--acc-soft);
+}
+.opt-btn:disabled { cursor: default; }
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.opt-btn.correct {
+  background: var(--green-soft);
+  border-color: var(--green);
+  color: #124C2A;
+}
+.opt-btn.correct .opt-letter { background: var(--green-text); color: #fff; border-color: var(--green-text); }
+.opt-btn.wrong {
+  background: var(--red-soft);
+  border-color: var(--red);
+  color: #6B2119;
+}
+.opt-btn.wrong .opt-letter { background: var(--red-text); color: #fff; border-color: var(--red-text); }
+
+.feedback {
+  display: none;
+  margin-top: 16px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  font-size: 0.94rem;
+  border: 1px solid;
+}
+.feedback.ok { background: var(--green-soft); border-color: #A9DFBF; color: #124C2A; }
+.feedback.err { background: var(--red-soft); border-color: #F5B7B1; color: #6B2119; }
+
+.q-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.btn {
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary {
+  background: var(--acc-btn);
+  border-color: var(--acc-btn);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+.btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+
+.result-card { display: none; text-align: center; }
+.score-big {
+  font-size: 2.6rem;
+  font-weight: 900;
+  margin: 8px 0 4px;
+}
+.score-big.pass { color: var(--green-text); }
+.score-big.fail { color: var(--red-text); }
+
+.crit-alert {
+  display: none;
+  max-width: 640px;
+  margin: 16px auto;
+  text-align: left;
+  background: var(--red-soft);
+  border: 1.5px solid #E5B4AE;
+  border-left: 5px solid var(--red);
+  border-radius: 10px;
+  padding: 14px 16px;
+  color: #5D1B14;
+  font-size: 0.92rem;
+}
+.crit-alert h3 { margin: 0 0 8px; font-size: 1rem; color: var(--red-text); }
+.crit-alert ul { margin: 0; padding-left: 20px; }
+.crit-alert li { margin-bottom: 8px; }
+.crit-alert li:last-child { margin-bottom: 0; }
+
+.cert-form {
+  max-width: 520px;
+  margin: 18px auto 14px;
+  display: grid;
+  grid-template-columns: 1fr 165px;
+  gap: 12px;
+  text-align: left;
+}
+.cert-form label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--dark);
+  display: block;
+  margin-bottom: 4px;
+}
+.cert-form .req { color: var(--red-text); }
+.cert-form input {
+  width: 100%;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 9px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+.cert-form input:focus { outline: 2px solid var(--teal); outline-offset: 1px; border-color: var(--teal); }
+.cert-form input.invalid { border-color: var(--red); background: #FFF8F7; }
+.field-err {
+  display: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--red-text);
+  margin-top: 4px;
+}
+.field-err.show { display: block; }
+
+.certificate {
+  display: none;
+  margin: 22px auto 10px;
+  max-width: 660px;
+  border: 3px double var(--dark);
+  border-radius: 12px;
+  padding: 24px 28px;
+  background: linear-gradient(180deg, #fff 0%, #F7FAFC 100%);
+  text-align: center;
+  position: relative;
+}
+.certificate::before {
+  content: "";
+  display: block;
+  height: 6px;
+  background: linear-gradient(90deg, var(--dark), var(--acc), var(--teal));
+  border-radius: 4px;
+  margin-bottom: 16px;
+}
+.cert-tag { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-text); }
+.certificate h2 { margin: 6px 0 4px; font-size: 1.5rem; color: var(--dark); }
+.cert-name {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--acc-text);
+  margin: 12px 0 4px;
+  border-bottom: 2px solid var(--line);
+  display: inline-block;
+  padding: 0 24px 4px;
+}
+.cert-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--light);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--dark);
+}
+.cert-code-box code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--dark);
+}
+.cert-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+  font-size: 0.86rem;
+  color: var(--grey);
+}
+
+footer {
+  text-align: center;
+  padding: 20px 24px 96px;
+  font-size: 0.86rem;
+  color: var(--grey);
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media print {
+  header.hero, .progress-card, .q-card, .no-print, footer, .fab-help { display: none !important; }
+  body { background: #fff; padding: 0; }
+  main { margin: 0; max-width: none; padding: 0; }
+  .result-card { display: block !important; border: none; box-shadow: none; padding: 0; }
+  .certificate { display: block !important; max-width: none; }
+}
+@media (max-width: 600px) {
+  .cert-form { grid-template-columns: 1fr; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumb" aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Wacom Intuos Pro S</a> &rsaquo; Carta de Operador</nav>
+      <h1>Carta de Operador — Wacom Intuos Pro S</h1>
+      <p>Valide em 2 minutos os cuidados de superfície, drivers, mapeamento de ecrãs e troca de pontas (<code>INV-042</code>).</p>
+    </div>
+    <a class="nav-btn" href="index.html">&larr; Voltar à Wacom</a>
+  </div>
+</header>
+
+<main>
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span id="qCounter">Pergunta 1 de 8</span>
+      <span id="scoreLive">Pontuação: 0</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <section class="q-card" id="quizCard">
+    <span class="q-badge" id="qCat">Proteção da Mesa</span>
+    <h2 class="q-title" id="qText"></h2>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+    <div class="q-actions">
+      <button class="btn btn-primary" type="button" id="nextBtn" disabled>Próxima pergunta &rarr;</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="no-print">
+      <h2 id="resTitle" style="margin:0;color:var(--dark)">Resultado Final</h2>
+      <div class="score-big" id="resScore">0 / 8</div>
+      <p id="resMsg" style="color:var(--grey);max-width:580px;margin:0 auto 14px"></p>
+
+      <div class="crit-alert" id="critAlert">
+        <h3>Não aprovado — regras de segurança críticas a rever:</h3>
+        <ul id="critList"></ul>
+      </div>
+
+      <div id="passControls" style="display:none">
+        <div class="cert-form">
+          <div>
+            <label for="studentName">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentName" required placeholder="Ex.: Ana Silva" autocomplete="name">
+            <div class="field-err" id="errName">Indique o nome antes de imprimir o cartão.</div>
+          </div>
+          <div>
+            <label for="studentClass">Turma / Grupo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentClass" required placeholder="Ex.: 11.º Multimédia">
+            <div class="field-err" id="errClass">Indique a turma ou grupo.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-primary" type="button" id="printCertBtn">Imprimir Cartão de Habilitação</button>
+          <button class="btn" type="button" id="retryBtnPass">Repetir quiz</button>
+        </div>
+      </div>
+
+      <div id="failControls" style="display:none;margin-top:14px">
+        <a class="btn" href="Wacom_Intuos_Pro_S_Infografico_Inicio_Rapido.html" style="margin-right:8px">Rever Guia de Início Rápido</a>
+        <button class="btn btn-primary" type="button" id="retryBtnFail">Tentar de novo</button>
+      </div>
+    </div>
+
+    <div class="certificate" id="certificateBox">
+      <div class="cert-tag">CTE Informático · Equipamento INV-042 (5 unidades)</div>
+      <h2>Cartão de Habilitação — Wacom Intuos Pro S</h2>
+      <p style="margin:6px 0;color:var(--grey);font-size:0.92rem">Certifica-se que o utilizador abaixo concluiu com aproveitamento a verificação de operação e cuidados da Mesa Digitalizadora Wacom Intuos Pro S (<code>PTH-460</code>).</p>
+      <div class="cert-name" id="certNamePreview">Preencha o seu nome</div>
+      <div style="font-size:0.92rem;color:var(--dark);margin-top:4px">Turma / Grupo: <strong id="certClassPreview">—</strong></div>
+      <div style="margin-top:10px;font-size:0.9rem;color:var(--green-text);font-weight:700" id="certScorePreview">Aprovado com 8/8 (100%) · 5/5 regras críticas</div>
+      <div class="cert-code-box">Código de verificação: <code id="certCodePreview">------</code></div>
+      <div class="cert-meta">
+        <span>Data: <strong id="certDate"></strong></span>
+        <span>Visto do Professor: _______________________</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>CTE Informático</strong> · Carta de Operador Wacom Intuos Pro S (<code>INV-042</code>) · Aprovação: <strong>5/5 regras críticas</strong> e mínimo <strong>7 em 8</strong>.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var QUESTIONS = [
+    {
+      cat: "Proteção da superfície",
+      critica: true,
+      q: "Que instrumento pode usar para desenhar sobre a área ativa da Wacom Intuos Pro S?",
+      opts: [
+        "Qualquer esferográfica com a ponta recolhida.",
+        "Um lápis de grafite fino com uma folha por cima.",
+        "Exclusivamente a caneta Wacom Pro Pen 2 (sem pilhas).",
+        "Qualquer ponta metálica ou estilete de tablet antigo."
+      ],
+      ans: 2,
+      exp: "Use apenas a Wacom Pro Pen 2 (ou o dedo quando o Touch está ligado). Objetos comuns ou metálicos riscam permanentemente a folha de textura da área ativa."
+    },
+    {
+      cat: "Substituição de pontas",
+      critica: true,
+      q: "A ponta da Pro Pen 2 ficou muito curta e áspera. Como deve retirá-la com segurança?",
+      opts: [
+        "Puxar a direito usando o orifício extrator na base do suporte.",
+        "Usar um alicate de pontas para torcer e puxar com força.",
+        "Continuar a desenhar até a ponta desaparecer para dentro.",
+        "Puxar com uma tesoura ou cortá-la à face da caneta."
+      ],
+      ans: 0,
+      exp: "Troque imediatamente uma ponta gasta antes que risque a mesa! Use sempre o extrator metálico integrado na base do suporte da caneta, puxando a direito sem dobrar."
+    },
+    {
+      cat: "Cuidado com a Pro Pen 2",
+      critica: true,
+      q: "Porque deve pousar sempre a Wacom Pro Pen 2 no suporte entre pausas e evitar quedas?",
+      opts: [
+        "Porque o suporte carrega a bateria interna da caneta.",
+        "Porque quedas danificam o núcleo interno do sensor de pressão.",
+        "Porque a caneta perde o emparelhamento Bluetooth se sair do suporte.",
+        "Porque as pilhas AAA dentro da caneta podem soltar-se."
+      ],
+      ans: 1,
+      exp: "A Pro Pen 2 não usa pilhas nem carrega (tecnologia EMR), mas tem um núcleo de ferrite e sensor de 8 192 níveis muito sensível a impactos de ponta."
+    },
+    {
+      cat: "Limpeza segura",
+      critica: true,
+      q: "Qual é a forma correta de limpar marcas de dedos ou poeira da superfície da mesa digitalizadora?",
+      opts: [
+        "Pulverizar acetona ou álcool forte diretamente na mesa.",
+        "Esfregar com limpa-vidros com amoníaco e papel de cozinha.",
+        "Passar pano de microfibra seco (ou ligeiramente húmido em água).",
+        "Lavar a área ativa debaixo da torneira com a mesa desligada."
+      ],
+      ans: 2,
+      exp: "Limpe apenas com pano de microfibra seco ou muito ligeiramente humedecido em água. Solventes agressivos degradam a textura da superfície e a borracha da caneta."
+    },
+    {
+      cat: "Devolução do kit",
+      critica: true,
+      q: "O que deve confirmar antes de devolver o kit Wacom Intuos Pro S ao Estúdio SC - LMAS?",
+      opts: [
+        "Deixar o cabo USB-C dobrado em ângulo reto ligado à mesa.",
+        "Confirmar mesa limpa, Pro Pen 2, suporte fechado c/ pontas, cabo USB-C e Bluetooth desligado.",
+        "Retirar a ponta da caneta para guardar fora do suporte.",
+        "Deixar o LED azul a piscar para a turma seguinte emparelhar depressa."
+      ],
+      ans: 1,
+      exp: "Devolva os 4 itens completos (mesa limpa, Pro Pen 2, suporte bem fechado com as pontas, cabo USB-C retirado pela ficha) e desligue a mesa (LED apagado) se usou Bluetooth."
+    },
+    {
+      cat: "Mapeamento de 2 ecrãs",
+      critica: false,
+      q: "Está num posto com 2 monitores e os círculos saem ovalizados. O que deve ativar no Wacom Center?",
+      opts: [
+        "Mapear para apenas 1 monitor e marcar «Forçar proporções».",
+        "Aumentar a velocidade do rato nas definições do Windows.",
+        "Desligar o segundo monitor na tomada elétrica.",
+        "Trocar a ponta preta por uma ponta de feltro cinzenta."
+      ],
+      ans: 0,
+      exp: "No Wacom Center → Mapeamento, limitar a área ativa a 1 monitor e marcar «Forçar proporções» garante correspondência geométrica 1:1 sem distorção."
+    },
+    {
+      cat: "Palma da mão",
+      critica: false,
+      q: "Ao apoiar a mão para desenhar, o ecrã faz zoom ou roda sozinho. Qual é a solução mais rápida?",
+      opts: [
+        "Desinstalar o Photoshop e instalar de novo.",
+        "Deslizar o interruptor físico lateral Touch ON/OFF para OFF.",
+        "Pressionar o orifício de Reset durante 30 segundos.",
+        "Virar a caneta ao contrário e desenhar com a borracha."
+      ],
+      ans: 1,
+      exp: "A Intuos Pro S tem um interruptor físico lateral «Touch ON/OFF». Deslizá-lo para OFF desativa toques acidentais da palma mantendo os 8 192 níveis da caneta."
+    },
+    {
+      cat: "Emparelhamento Bluetooth",
+      critica: false,
+      q: "Quer emparelhar a mesa por Bluetooth, mas ela não entra no modo azul a piscar. O que está provavelmente a bloquear?",
+      opts: [
+        "O cabo USB-C ainda está ligado ao computador.",
+        "O interruptor Touch lateral está na posição OFF.",
+        "A caneta Pro Pen 2 não está em cima da área ativa.",
+        "Os 4 LEDs brancos do Touch Ring estão apagados."
+      ],
+      ans: 0,
+      exp: "Enquanto o cabo USB-C estiver ligado ao computador, o emparelhamento Bluetooth fica inativo. Desligue o cabo e mantenha o botão central do Touch Ring premido ~3 s até piscar azul lento."
+    },
+    {
+      cat: "Sensibilidade à pressão",
+      critica: false,
+      q: "A caneta move o cursor no Photoshop/Krita, mas o traço sai sempre da mesma espessura (sem pressão). O que verifica?",
+      opts: [
+        "Se as pilhas da Pro Pen 2 estão descarregadas.",
+        "Se o driver Wacom está ativo e o estado de «Windows Ink» em Mapeamento.",
+        "Se o monitor tem cabo HDMI 2.1 em vez de DisplayPort.",
+        "Se o Touch Ring está no modo 4 (Scroll)."
+      ],
+      ans: 1,
+      exp: "Confirme o driver no Wacom Center (teste no Diagnóstico), verifique a opção «Usar Tinta do Windows (Windows Ink)» em Mapeamento e confirme que o pincel usa pressão."
+    },
+    {
+      cat: "Indicadores LED",
+      critica: false,
+      q: "O LED de estado da mesa está a piscar rapidamente a LARANJA em modo Bluetooth. O que significa?",
+      opts: [
+        "A mesa está pronta a emparelhar com um novo computador.",
+        "A bateria interna está fraca (≤ 10%) — ligue o cabo USB-C.",
+        "O Touch Ring mudou para o modo de rotação de tela.",
+        "O driver Wacom precisa de atualização imediata."
+      ],
+      ans: 1,
+      exp: "Laranja a piscar indica bateria baixa (≤ 10%) em Bluetooth. Ligue o cabo USB-C para continuar a trabalhar sem fios interrompidos e recarregar em simultâneo."
+    },
+    {
+      cat: "Modo esquerdino",
+      critica: false,
+      q: "Um aluno esquerdino sente os 6 ExpressKeys debaixo do pulso. Como adapta a Intuos Pro S?",
+      opts: [
+        "Não é possível adaptar; a mesa serve apenas para destros.",
+        "Roda a mesa 180° e escolhe «ExpressKeys à Direita» no Wacom Center.",
+        "Cola uma fita-cola sobre os 6 botões laterais.",
+        "Usa a mesa apenas em modo Bluetooth sem drivers."
+      ],
+      ans: 1,
+      exp: "A Wacom Intuos Pro S é 100% ambidestra: basta rodá-la 180° e selecionar «ExpressKeys à Direita» em Mapeamento → Orientação no Wacom Center."
+    },
+    {
+      cat: "Touch Ring",
+      critica: false,
+      q: "Para que serve o botão redondo situado mesmo no centro do Touch Ring?",
+      opts: [
+        "Alternar entre as 4 funções do Touch Ring (indicadas pelos 4 LEDs brancos).",
+        "Apagar permanentemente todos os perfis guardados no PC.",
+        "Ligar e desligar a sensibilidade à inclinação da Pro Pen 2.",
+        "Ejetar automaticamente a ponta gasta da caneta."
+      ],
+      ans: 0,
+      exp: "Premir o botão central alterna entre as 4 funções configuradas no Touch Ring (ex.: Zoom, Tamanho do pincel, Rodar tela, Scroll), indicadas pelos 4 LEDs brancos."
+    },
+    {
+      cat: "Pontas padrão vs. feltro",
+      critica: false,
+      q: "Qual é a diferença entre as 6 pontas pretas (padrão) e as 4 pontas cinzentas (feltro) guardadas no suporte?",
+      opts: [
+        "As pretas funcionam por USB e as cinzentas só por Bluetooth.",
+        "As pretas deslizam suavemente; as de feltro oferecem mais atrito tipo papel.",
+        "As cinzentas têm 8 192 níveis de pressão e as pretas só 1 024.",
+        "As cinzentas servem apenas para limpar a borracha traseira."
+      ],
+      ans: 1,
+      exp: "As pontas padrão pretas oferecem deslizamento suave e maior duração; as de feltro cinzentas dão uma sensação táctil mais próxima do lápis no papel."
+    },
+    {
+      cat: "Ligação em sala de aula",
+      critica: false,
+      q: "Com 5 mesas Wacom no Estúdio SC - LMAS, qual é a ligação recomendada durante uma aula prática?",
+      opts: [
+        "Cabo USB-C direto ao PC (zero latência e evita cruzamentos Bluetooth).",
+        "Emparelhar as 5 mesas ao mesmo computador simultaneamente.",
+        "Usar sempre um hub USB passivo sem energia de 3 metros.",
+        "Ligar apenas por Bluetooth sem nunca carregar por USB."
+      ],
+      ans: 0,
+      exp: "Em sala com várias mesas, ligar por cabo USB-C garante zero atraso, carregamento contínuo e evita que alunos controlem por engano o PC de outro colega via Bluetooth."
+    },
+    {
+      cat: "Reset de hardware",
+      critica: false,
+      q: "A mesa bloqueou e não entra em emparelhamento nem responde. Como fazer um Reset físico seguro?",
+      opts: [
+        "Abrir os parafusos traseiros para retirar a bateria.",
+        "Premir 10–15 s o pequeno orifício Reset junto ao botão Power com um clipe.",
+        "Mergulhar a ponta da Pro Pen 2 em água morna.",
+        "Premir todos os 6 ExpressKeys ao mesmo tempo durante 1 minuto."
+      ],
+      ans: 1,
+      exp: "Desligue o cabo USB-C e pressione suavemente o pequeno orifício Reset junto ao botão de energia durante 10–15 s até o LED apagar, sem perder as definições no PC."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var attempt = [];
+  var idx = 0, score = 0, answered = false;
+  var failedCriticals = [];
+  var certDateStr = "";
+
+  var qCounter = document.getElementById("qCounter");
+  var scoreLive = document.getElementById("scoreLive");
+  var barFill = document.getElementById("barFill");
+  var qCat = document.getElementById("qCat");
+  var qText = document.getElementById("qText");
+  var optionsBox = document.getElementById("optionsBox");
+  var feedbackBox = document.getElementById("feedbackBox");
+  var nextBtn = document.getElementById("nextBtn");
+  var quizCard = document.getElementById("quizCard");
+  var progressCard = document.getElementById("progressCard");
+  var resultCard = document.getElementById("resultCard");
+  var sName = document.getElementById("studentName");
+  var sClass = document.getElementById("studentClass");
+  var errName = document.getElementById("errName");
+  var errClass = document.getElementById("errClass");
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function buildAttempt() {
+    var crit = QUESTIONS.filter(function(q) { return q.critica; });
+    var rest = shuffle(QUESTIONS.filter(function(q) { return !q.critica; })).slice(0, 3);
+    var selected = shuffle(crit.concat(rest));
+
+    return selected.map(function(q) {
+      var indexed = q.opts.map(function(text, i) {
+        return { text: text, isCorrect: i === q.ans };
+      });
+      var shuffledOpts = shuffle(indexed);
+      var newAns = 0;
+      for (var k = 0; k < shuffledOpts.length; k++) {
+        if (shuffledOpts[k].isCorrect) { newAns = k; break; }
+      }
+      return {
+        cat: q.cat,
+        critica: q.critica,
+        q: q.q,
+        opts: shuffledOpts.map(function(o) { return o.text; }),
+        ans: newAns,
+        exp: q.exp
+      };
+    });
+  }
+
+  function makeVerifyCode(name, turma, dateStr) {
+    var raw = (name + "|" + turma + "|" + dateStr + "|WACOM-INV042").toUpperCase().replace(/\s+/g, " ").trim();
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) {
+      h ^= raw.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    var code = ((h >>> 0).toString(36)).toUpperCase();
+    while (code.length < 6) code = "0" + code;
+    return code.slice(-6);
+  }
+
+  function updateCertificatePreview() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    document.getElementById("certNamePreview").textContent = n || "Preencha o seu nome";
+    document.getElementById("certClassPreview").textContent = c || "—";
+    document.getElementById("certCodePreview").textContent = (n && c) ? makeVerifyCode(n, c, certDateStr) : "------";
+    if (n) { sName.classList.remove("invalid"); sName.removeAttribute("aria-invalid"); errName.classList.remove("show"); }
+    if (c) { sClass.classList.remove("invalid"); sClass.removeAttribute("aria-invalid"); errClass.classList.remove("show"); }
+  }
+
+  function renderQuestion() {
+    answered = false;
+    var item = attempt[idx];
+    qCounter.textContent = "Pergunta " + (idx + 1) + " de " + attempt.length;
+    scoreLive.textContent = "Pontuação: " + score;
+    barFill.style.width = ((idx / attempt.length) * 100) + "%";
+    qCat.textContent = item.cat;
+    qText.textContent = item.q;
+    feedbackBox.style.display = "none";
+    feedbackBox.className = "feedback";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (idx === attempt.length - 1) ? "Ver resultado final →" : "Próxima pergunta →";
+
+    optionsBox.innerHTML = "";
+    item.opts.forEach(function(txt, i) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      var letterSpan = document.createElement("span");
+      letterSpan.className = "opt-letter";
+      letterSpan.textContent = LETTERS[i];
+      var textSpan = document.createElement("span");
+      textSpan.textContent = txt;
+      btn.appendChild(letterSpan);
+      btn.appendChild(textSpan);
+      btn.addEventListener("click", function() { selectOption(i); });
+      optionsBox.appendChild(btn);
+    });
+  }
+
+  function selectOption(choice) {
+    if (answered) return;
+    answered = true;
+    var item = attempt[idx];
+    var btns = Array.prototype.slice.call(optionsBox.querySelectorAll(".opt-btn"));
+    btns.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add("correct");
+      else if (i === choice) b.classList.add("wrong");
+    });
+
+    if (choice === item.ans) {
+      score++;
+      scoreLive.textContent = "Pontuação: " + score;
+      feedbackBox.className = "feedback ok";
+      feedbackBox.innerHTML = "<strong>Correto!</strong> " + item.exp;
+    } else {
+      if (item.critica) {
+        failedCriticals.push(item);
+      }
+      feedbackBox.className = "feedback err";
+      feedbackBox.innerHTML = "<strong>Atenção:</strong> " + item.exp;
+    }
+    feedbackBox.style.display = "block";
+    nextBtn.disabled = false;
+  }
+
+  function showResults() {
+    barFill.style.width = "100%";
+    quizCard.style.display = "none";
+    progressCard.style.display = "none";
+    resultCard.style.display = "block";
+
+    var pct = Math.round((score / attempt.length) * 100);
+    var passed = (failedCriticals.length === 0) && (score >= 7);
+    var resScore = document.getElementById("resScore");
+    var resMsg = document.getElementById("resMsg");
+    var critAlert = document.getElementById("critAlert");
+    var critList = document.getElementById("critList");
+
+    resScore.textContent = score + " / " + attempt.length + " (" + pct + "%)";
+    resScore.className = "score-big " + (passed ? "pass" : "fail");
+    critAlert.style.display = "none";
+    critList.innerHTML = "";
+
+    if (passed) {
+      certDateStr = new Date().toLocaleDateString("pt-PT");
+      document.getElementById("certDate").textContent = certDateStr;
+      resMsg.textContent = "Excelente! Acertou todas as regras críticas de segurança e alcançou a pontuação mínima (7/8). Preencha o seu nome e turma abaixo para emitir o cartão de habilitação.";
+      document.getElementById("passControls").style.display = "block";
+      document.getElementById("failControls").style.display = "none";
+      document.getElementById("certificateBox").style.display = "block";
+      document.getElementById("certScorePreview").textContent = "Aprovado com " + score + "/" + attempt.length + " (" + pct + "%) · 5/5 regras críticas";
+      updateCertificatePreview();
+    } else {
+      document.getElementById("passControls").style.display = "none";
+      document.getElementById("failControls").style.display = "block";
+      document.getElementById("certificateBox").style.display = "none";
+
+      if (failedCriticals.length > 0) {
+        var firstCat = failedCriticals[0].cat;
+        resMsg.textContent = "Não aprovado: reveja a regra crítica «" + firstCat + "»" + (failedCriticals.length > 1 ? " e as restantes regras abaixo" : "") + " antes de utilizar a mesa digitalizadora.";
+        failedCriticals.forEach(function(item) {
+          var li = document.createElement("li");
+          li.innerHTML = "<strong>" + item.cat + ":</strong> " + item.exp;
+          critList.appendChild(li);
+        });
+        critAlert.style.display = "block";
+      } else {
+        resMsg.textContent = "Acertou todas as regras críticas, mas precisa de pelo menos 7 em 8 respostas certas para aprovação. Reveja o Guia de Início Rápido e tente de novo.";
+      }
+    }
+  }
+
+  function restart() {
+    attempt = buildAttempt();
+    idx = 0;
+    score = 0;
+    failedCriticals = [];
+    resultCard.style.display = "none";
+    quizCard.style.display = "block";
+    progressCard.style.display = "block";
+    renderQuestion();
+  }
+
+  nextBtn.addEventListener("click", function() {
+    if (idx < attempt.length - 1) { idx++; renderQuestion(); }
+    else showResults();
+  });
+
+  document.getElementById("retryBtnPass").addEventListener("click", restart);
+  document.getElementById("retryBtnFail").addEventListener("click", restart);
+
+  document.getElementById("printCertBtn").addEventListener("click", function() {
+    var n = sName.value.trim();
+    var c = sClass.value.trim();
+    var ok = true;
+    if (!n) {
+      sName.classList.add("invalid");
+      sName.setAttribute("aria-invalid", "true");
+      errName.classList.add("show");
+      ok = false;
+    }
+    if (!c) {
+      sClass.classList.add("invalid");
+      sClass.setAttribute("aria-invalid", "true");
+      errClass.classList.add("show");
+      ok = false;
+    }
+    if (!ok) {
+      if (!n) sName.focus();
+      else sClass.focus();
+      return;
+    }
+    updateCertificatePreview();
+    window.print();
+  });
+
+  sName.addEventListener("input", updateCertificatePreview);
+  sClass.addEventListener("input", updateCertificatePreview);
+
+  restart();
+})();
+</script>
+</body>
+</html>

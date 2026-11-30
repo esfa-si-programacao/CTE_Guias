@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon PowerShot G7 X Mark III — Guia de Início Rápido (CTE · INV-052)</title>
+<meta name="description" content="Folha visual A4 da Canon PowerShot G7 X Mark III (INV-052 · Origem LED 2 · 2 unidades) pronta a imprimir e plastificar: 6 passos, anatomia, modos e LEDs, 5 regras de ouro, vídeo/áudio/USB-C e checklist de devolução.">
+<meta property="og:title" content="Canon PowerShot G7 X Mark III — Guia de Início Rápido (Infográfico A4)">
+<meta property="og:description" content="Guia A4 pronto a imprimir para as 2 câmaras Canon PowerShot G7 X Mark III (INV-052): objetiva retrátil, filtro ND, vídeo 4K/120p, mic 3,5 mm e USB-C PD.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='13' y='13' width='12' height='5' rx='2' fill='%23E8711C'/%3E%3Crect x='28' y='14' width='8' height='4' rx='2' fill='%23fff'/%3E%3Crect x='8' y='18' width='48' height='34' rx='6' fill='%231F2A36' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='13' fill='%2310322B' stroke='%23CCCC65' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='7.5' fill='%23166874' stroke='%234CE0F5' stroke-width='1.8'/%3E%3Ccircle cx='31.5' cy='32.5' r='2.2' fill='%23fff'/%3E%3Ccircle cx='16' cy='25' r='2.2' fill='%23F59E0B'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --amber: #B9770E;
+  --amber-soft: #FEF9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #E4E9EF;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.38;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body { padding-bottom: 96px; }
+
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.86rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1020px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+
+.toolbar {
+  max-width: 1020px;
+  margin: 14px auto 0;
+  padding: 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.toolbar-info {
+  font-size: 0.85rem;
+  color: var(--grey);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn {
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 6px;
+  padding: 7px 13px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  transition: all 0.15s ease;
+}
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary { background: var(--acc-btn); color: #fff; border-color: var(--acc-btn); }
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+
+.sheet {
+  max-width: 1020px;
+  margin: 12px auto 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(31, 42, 54, 0.12);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+header.hero {
+  background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%);
+  color: #fff;
+  padding: 18px 24px 14px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+  border-bottom: 4px solid var(--acc);
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFD2B3;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 6px;
+}
+.hero h1 {
+  margin: 0;
+  font-size: 1.72rem;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+.hero p.sub {
+  margin: 4px 0 0;
+  color: #C7D6E5;
+  font-size: 0.87rem;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(105px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+.kpi {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 6px 8px;
+  text-align: center;
+}
+.kpi strong {
+  display: block;
+  font-size: 0.94rem;
+  color: #FFB37B;
+  line-height: 1.15;
+}
+.kpi span {
+  font-size: 0.68rem;
+  color: #D2DFEC;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.hero-art {
+  width: 112px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 10px;
+  padding: 6px;
+}
+
+.content {
+  padding: 15px 22px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--dark);
+  margin: 0 0 7px;
+  padding-bottom: 4px;
+  border-bottom: 2px solid var(--light);
+}
+.section-title .tag {
+  background: var(--dark);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.section-title.red .tag { background: var(--red-text); }
+.section-title.teal .tag { background: var(--teal-text); }
+.section-title.acc .tag { background: var(--acc-btn); }
+.section-title.green .tag { background: var(--green-text); }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.step-card {
+  background: var(--light);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--teal);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.step-card h3 { margin: 0; font-size: 0.85rem; color: var(--dark); }
+.step-card p { margin: 0; font-size: 0.77rem; color: #364554; }
+
+.mid-grid {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  gap: 13px;
+  align-items: stretch;
+}
+.panel {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+.anatomy-wrap {
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.anatomy-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.75rem;
+}
+.anatomy-list li {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+}
+.pin {
+  min-width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+}
+.pin.blue { background: var(--blue); }
+.pin.teal { background: var(--teal); }
+.pin.dark { background: var(--dark); }
+.pin.red { background: var(--red); }
+
+table.mini {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.73rem;
+  margin-bottom: 8px;
+}
+table.mini th, table.mini td {
+  border: 1px solid var(--line);
+  padding: 3.5px 7px;
+  text-align: left;
+  vertical-align: middle;
+}
+table.mini thead th {
+  background: var(--dark);
+  color: #fff;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+table.mini tbody tr:nth-child(even) { background: var(--light); }
+
+.led-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+  vertical-align: middle;
+  border: 1px solid rgba(0,0,0,0.22);
+}
+.led-green { background: #22C55E; }
+.led-amber { background: #F59E0B; }
+.led-red { background: #DC2626; }
+.led-off { background: #475569; }
+
+.rules-box {
+  background: var(--red-soft);
+  border: 1.5px solid #E5B4AE;
+  border-left: 5px solid var(--red);
+  border-radius: 9px;
+  padding: 9px 12px;
+}
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+.rule-item {
+  background: #fff;
+  border: 1px solid #F0CFCB;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 0.73rem;
+}
+.rule-item > strong:first-child {
+  display: block;
+  color: var(--red-text);
+  font-size: 0.76rem;
+  margin-bottom: 2px;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 145px;
+  gap: 11px;
+  align-items: stretch;
+}
+.check-box {
+  background: var(--green-soft);
+  border: 1px solid #B7DEC8;
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+.check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.74rem;
+}
+.check-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  cursor: pointer;
+}
+.check-list input { margin-top: 2px; accent-color: var(--green); }
+.check-list input:checked + span { color: var(--grey); text-decoration: line-through; }
+
+.net-box {
+  background: var(--blue-soft);
+  border: 1px solid #BBD4F0;
+  border-left: 4px solid var(--blue);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 0.74rem;
+}
+.net-box ul { margin: 0; padding-left: 15px; }
+.net-box li { margin: 3px 0; }
+
+.qr-box {
+  border: 1.5px dashed var(--grey);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--light);
+  font-size: 0.68rem;
+  color: var(--grey);
+}
+.qr-placeholder {
+  width: 78px;
+  height: 78px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 5px;
+  padding: 4px;
+}
+.qr-box strong { color: var(--dark); font-size: 0.72rem; display: block; }
+
+.sheet-footer {
+  background: var(--dark);
+  color: #C7D6E5;
+  font-size: 0.72rem;
+  padding: 7px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.sheet-footer strong { color: #fff; }
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid { grid-template-columns: 1fr; }
+  .mid-grid, .bottom-grid { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .topbar { padding: 8px 14px; }
+  .sheet { margin-left: 8px; margin-right: 8px; }
+  header.hero { grid-template-columns: 1fr; padding: 14px 16px; }
+  .hero-art { display: none; }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .anatomy-wrap { grid-template-columns: 1fr; justify-items: center; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .step-card p, .anatomy-list, .rule-item, .check-list, .net-box { font-size: 0.85rem; }
+  table.mini { font-size: 0.81rem; }
+  .fab-help { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 0.84rem; }
+}
+
+@page {
+  size: A4 portrait;
+  margin: 4.5mm;
+}
+@media print {
+  html, body {
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    font-size: 12px !important;
+    line-height: 1.22 !important;
+  }
+  .topbar, .toolbar, .fab-help { display: none !important; }
+  .sheet {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 6px !important;
+    box-shadow: none !important;
+  }
+  header.hero { grid-template-columns: 1fr auto !important; padding: 8px 13px 7px !important; gap: 10px !important; }
+  .hero-art { display: flex !important; width: 86px !important; height: 68px !important; }
+  .hero-art svg { width: 76px !important; height: 54px !important; }
+  .hero-badge { font-size: 0.62rem !important; padding: 2px 7px !important; margin-bottom: 3px !important; }
+  .hero h1 { font-size: 1.22rem !important; }
+  .hero p.sub { font-size: 0.72rem !important; margin-top: 2px !important; }
+  .kpi-row { grid-template-columns: repeat(4, 1fr) !important; margin-top: 5px !important; gap: 5px !important; }
+  .kpi { padding: 3px 5px !important; }
+  .kpi strong { font-size: 0.78rem !important; }
+  .kpi span { font-size: 0.56rem !important; }
+  .content { padding: 7px 11px 7px !important; gap: 6px !important; }
+  .section-title { font-size: 0.75rem !important; margin-bottom: 4px !important; padding-bottom: 2px !important; }
+  .steps-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 5px !important; }
+  .step-card { padding: 4.5px 6.5px !important; }
+  .step-head { margin-bottom: 2px !important; gap: 5px !important; }
+  .step-num { width: 17px !important; height: 17px !important; font-size: 0.68rem !important; }
+  .step-card h3 { font-size: 0.74rem !important; }
+  .step-card p, .anatomy-list, .rule-item, .check-list, .net-box { font-size: 0.65rem !important; line-height: 1.24 !important; }
+  .mid-grid { grid-template-columns: 1.04fr 1fr !important; gap: 6px !important; }
+  .panel { padding: 5.5px 7.5px !important; }
+  .anatomy-wrap { grid-template-columns: 98px 1fr !important; gap: 6px !important; }
+  .anatomy-wrap svg { width: 96px !important; height: 92px !important; }
+  .anatomy-list { gap: 2.5px !important; }
+  .pin { min-width: 15px !important; height: 15px !important; font-size: 0.6rem !important; }
+  table.mini { font-size: 0.63rem !important; margin-bottom: 4px !important; }
+  table.mini th, table.mini td { padding: 2px 4.5px !important; }
+  .rules-box { padding: 5.5px 7.5px !important; }
+  .rules-grid { grid-template-columns: repeat(5, 1fr) !important; gap: 4.5px !important; }
+  .rule-item { padding: 4px 5.5px !important; }
+  .rule-item > strong:first-child { font-size: 0.68rem !important; margin-bottom: 1px !important; }
+  .bottom-grid { grid-template-columns: 1.15fr 1fr 116px !important; gap: 6px !important; }
+  .check-box, .net-box { padding: 5.5px 7.5px !important; }
+  .check-list { gap: 2.5px !important; }
+  .net-box li { margin: 2px 0 !important; }
+  .qr-box { padding: 5px !important; font-size: 0.6rem !important; }
+  .qr-placeholder { width: 66px !important; height: 66px !important; margin-bottom: 3px !important; padding: 3px !important; }
+  .qr-placeholder svg { width: 60px !important; height: 60px !important; }
+  .sheet-footer { padding: 4.5px 11px !important; font-size: 0.62rem !important; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Canon PowerShot G7 X Mark III</a> &rsaquo; Guia de Início Rápido</nav>
+    <div>Equipamento <strong>INV-052</strong> · 2 Unidades (Origem LED 2)</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="toolbar-info">
+    <strong>Guia de Início Rápido A4 · Canon PowerShot G7 X Mark III (INV-052)</strong>
+    <span>Desenhado para consulta rápida online e impressão plastificada para acompanhar as 2 câmaras.</span>
+  </div>
+  <div class="toolbar-actions">
+    <a class="btn" href="index.html">&larr; Página da Câmara</a>
+    <a class="btn" href="Canon_G7X_Mark_III_Manual_Utilizador.html">Manual Completo</a>
+    <a class="btn" href="Canon_G7X_Mark_III_Guia_Inicio_Rapido.pdf" download>Transferir PDF (A4)</a>
+    <button class="btn" type="button" id="resetChecks">Limpar Checklist</button>
+    <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir / Guardar PDF (A4)</button>
+  </div>
+</div>
+
+<article class="sheet">
+  <header class="hero">
+    <div>
+      <div class="hero-badge">CTE Informático · Inventário INV-052 · 2 Unidades · Origem LED 2</div>
+      <h1>Canon PowerShot G7 X Mark III — Guia de Início Rápido</h1>
+      <p class="sub">Sensor 1.0&quot; 20,1 MP · Objetiva Retrátil 4,2× (24–100 mm) f/1.8–2.8 IS + Filtro ND · 4K 30p &amp; 120 fps · Mic 3,5 mm</p>
+      <div class="kpi-row">
+        <div class="kpi"><strong>1.0&quot; · 20,1 MP</strong><span>CMOS Empilhado · DIGIC 8</span></div>
+        <div class="kpi"><strong>f/1.8–2.8 IS</strong><span>4,2× + Filtro ND (3 EV)</span></div>
+        <div class="kpi"><strong>4K 30p / 120p</strong><span>Sem Crop · Ecrã 180°</span></div>
+        <div class="kpi"><strong>Mic 3,5 + PD</strong><span>Micro-HDMI · Wi-Fi/Live</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 140 96" width="96" height="66" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="24" y="12" width="24" height="9" rx="3" fill="#E8711C" stroke="none"/>
+        <rect x="54" y="15" width="16" height="6" rx="2" fill="#fff" stroke="none"/>
+        <rect x="14" y="21" width="112" height="62" rx="10" fill="rgba(18,135,111,0.4)"/>
+        <circle cx="74" cy="52" r="23" fill="#1F2A36" stroke="#CCCC65" stroke-width="2.6"/>
+        <circle cx="74" cy="52" r="13.5" fill="#166874" stroke="#4CE0F5" stroke-width="2"/>
+        <circle cx="69" cy="47" r="3" fill="#fff" stroke="none"/>
+        <circle cx="32" cy="34" r="3.5" fill="#F59E0B" stroke="none"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- BLOCO 1: 6 PASSOS -->
+    <section>
+      <h2 class="section-title teal"><span class="tag">1</span> Da Preparação à Devolução em 6 Passos</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">1</span><h3>Correia &amp; Ligar Livre</h3></div>
+          <p>Passe a <strong>correia no pulso</strong>, deixe espaço livre à frente da lente e prima <code>ON/OFF</code> sem tocar na objetiva retrátil.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">2</span><h3>SD na Câmara &amp; Modo</h3></div>
+          <p>Formate o cartão <strong>SD U3 dentro da câmara</strong> (após cópia!). Escolha <code>Av</code> (retrato), <code>Vídeo</code> ou <code>Auto</code> e confirme <code>EV = 0</code>.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">3</span><h3>Luz, Filtro ND &amp; Foco</h3></div>
+          <p>Sol forte a <code>f/1.8</code>? Ative <strong>Filtro ND</strong> (<code>Q/SET</code>). Rode o <strong>anel frontal</strong> e toque no rosto no LCD tátil para focar.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">4</span><h3>4K vs. 1080p &amp; Ecrã 180°</h3></div>
+          <p>Use <strong>4K 30p</strong> p/ planos curtos (<strong>&le;9m59s</strong>, aquece!) e <strong>1080p</strong> p/ entrevistas longas. Incline o LCD a <strong>180°</strong> p/ vlog.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">5</span><h3>Mic 3,5 mm &amp; Sem Fios</h3></div>
+          <p>Ligue mic <strong>TRS 3,5 mm</strong>, confirme barras de som (-12 a -6 dB) e grave teste de 5 s. Use <em>Camera Connect</em> ou USB-C p/ transferir.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">6</span><h3>Recolher Lente &amp; Devolver</h3></div>
+          <p>Desligue (<code>ON/OFF</code>), aguarde as <strong>cortinas fecharem</strong>, recolha o LCD/flash e devolva o kit completo c/ bateria e SD.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO 2: ANATOMIA + MODOS/LEDS -->
+    <div class="mid-grid">
+      <section class="panel">
+        <h2 class="section-title acc"><span class="tag">2</span> Anatomia da Canon G7 X Mark III</h2>
+        <div class="anatomy-wrap">
+          <svg viewBox="0 0 150 132" width="122" height="108" aria-label="Esquema numerado da Canon PowerShot G7 X Mark III">
+            <!-- Disco duplo + disparador + flash -->
+            <rect x="24" y="17" width="24" height="8" rx="2" fill="#334155"/>
+            <rect x="22" y="23" width="28" height="5" rx="1.5" fill="#B4530F"/>
+            <rect x="54" y="21" width="14" height="7" rx="2" fill="#64748B"/>
+            <rect x="104" y="23" width="28" height="5" rx="1.5" fill="#475569"/>
+            <!-- Corpo -->
+            <rect x="14" y="28" width="122" height="74" rx="10" fill="#1F2A36"/>
+            <rect x="18" y="38" width="20" height="56" rx="5" fill="#2C3B4B"/>
+            <!-- Portas laterais -->
+            <rect x="10" y="50" width="4" height="22" rx="1" fill="#1E7E8C"/>
+            <!-- Lâmpada AF -->
+            <circle cx="48" cy="41" r="3" fill="#F59E0B"/>
+            <!-- Objetiva + Anel -->
+            <circle cx="84" cy="66" r="29" fill="#131B24" stroke="#CCCC65" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <circle cx="84" cy="66" r="21" fill="#1E293B" stroke="#64748B" stroke-width="1.4"/>
+            <circle cx="84" cy="66" r="13" fill="#166874" stroke="#4CE0F5" stroke-width="1.4"/>
+            <circle cx="79" cy="61" r="3" fill="#E0F7FA" opacity="0.8"/>
+            <!-- Base bateria/SD -->
+            <rect x="34" y="102" width="42" height="5" rx="2" fill="#475569"/>
+            <!-- Pins 1-6 -->
+            <circle cx="36" cy="14" r="8" fill="#E8711C"/><text x="36" y="17.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">1</text>
+            <circle cx="84" cy="66" r="8" fill="#1E7E8C"/><text x="84" y="69.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">2</text>
+            <circle cx="122" cy="18" r="8" fill="#C0392B"/><text x="122" y="21.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">3</text>
+            <circle cx="136" cy="84" r="8" fill="#1D63B8"/><text x="136" y="87.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">4</text>
+            <circle cx="11" cy="62" r="8" fill="#1E8449"/><text x="11" y="65.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">5</text>
+            <circle cx="55" cy="116" r="8" fill="#1F2A36"/><text x="55" y="119.5" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="bold">6</text>
+          </svg>
+          <ul class="anatomy-list">
+            <li><span class="pin">1</span><div><strong>Disco Duplo + Zoom:</strong> Modos (<code>M/Av/Tv/Vídeo</code>) + Compensação <code>±3 EV</code> + W/T.</div></li>
+            <li><span class="pin teal">2</span><div><strong>Objetiva Retrátil + Anel:</strong> 4,2× <code>f/1.8–2.8 IS</code>, anel físico e <strong>Filtro ND interno</strong>.</div></li>
+            <li><span class="pin red">3</span><div><strong>Flash Pop-Up &amp; AF Lamp:</strong> Alavanca lateral levanta o flash; lâmpada AF/Temp.</div></li>
+            <li><span class="pin blue">4</span><div><strong>Ecrã LCD 3,0&quot; (180°):</strong> Tátil articulado p/ vlog/selfie, botão REC e LED acesso.</div></li>
+            <li><span class="pin" style="background:var(--green)">5</span><div><strong>Portas Laterais:</strong> <strong>Mic 3,5 mm</strong>, <code>USB-C</code> (carga PD) e <code>Micro-HDMI</code> limpo.</div></li>
+            <li><span class="pin dark">6</span><div><strong>Tampa Inferior:</strong> Bateria <code>NB-13L</code>, cartão <strong>SD UHS-I (U3)</strong> e rosca de tripé.</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title"><span class="tag">3</span> Indicadores LED &amp; Modos Essenciais</h2>
+        <table class="mini">
+          <thead><tr><th>Indicador LED</th><th>Significado &amp; Ação</th></tr></thead>
+          <tbody>
+            <tr><td><span class="led-dot led-green"></span><strong>Verde fixo / piscar</strong></td><td>Fixo: 100% no <code>CB-2LHE</code> ou PC · Piscar: carga/comun. USB/Wi-Fi.</td></tr>
+            <tr><td><span class="led-dot led-amber"></span><strong>Laranja a piscar</strong></td><td><strong>Erro de carga</strong> (USB sem PD ou temp.) — use USB-PD ou <code>CB-2LHE</code>.</td></tr>
+            <tr><td><span class="led-dot led-red"></span><strong>Acesso SD / REC</strong></td><td>A gravar no cartão — <strong>NUNCA abrir tampa inferior nem desligar!</strong></td></tr>
+            <tr><td><span class="led-dot led-amber"></span><strong>Frontal (AF/Temp.)</strong></td><td>Luz auxiliar AF em pouca luz ou contagem 2 s / 10 s (normal).</td></tr>
+            <tr><td><span class="led-dot led-off"></span><strong>Tudo apagado</strong></td><td>Desligada, <code>NB-13L</code> vazia, tampa mal fechada ou USB sem PD.</td></tr>
+          </tbody>
+        </table>
+        <table class="mini" style="margin-bottom:0">
+          <thead><tr><th>Situação na Aula</th><th>Definição Recomendada</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Retrato / Sol forte</strong></td><td>Modo <code>Av f/1.8–2.8</code> + <strong>Filtro ND: Ativado</strong> (<code>Q/SET</code>) + <code>EV = 0</code>.</td></tr>
+            <tr><td><strong>Entrevista (&gt;10 min)</strong></td><td><strong>Full HD 1080p 25p/30p</strong> + Mic 3,5 mm <strong>Manual (-12 a -6 dB)</strong>.</td></tr>
+            <tr><td><strong>Câmara lenta / Vlog</strong></td><td><strong>120p</strong> (sem som!) · Vlog: LCD <strong>180°</strong> + <em>AF Servo Rosto</em> + IS Dinâmico.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- BLOCO 3: 5 REGRAS DE OURO -->
+    <section class="rules-box">
+      <h2 class="section-title red" style="border-bottom-color:#F0CFCB;margin-bottom:6px"><span class="tag">!</span> 5 Regras de Ouro Obrigatórias (Canon G7 X Mark III · INV-052)</h2>
+      <div class="rules-grid">
+        <div class="rule-item"><strong>1. Objetiva Livre</strong>NUNCA segure nem obstrua a lente retrátil ao ligar/desligar — parte as engrenagens!</div>
+        <div class="rule-item"><strong>2. Desligar p/ Bolsa</strong>Prima <code>ON/OFF</code> e confirme <strong>lente recolhida e cortinas fechadas</strong> antes de guardar.</div>
+        <div class="rule-item"><strong>3. Correia &amp; Cortinas</strong>Passe sempre a correia no pulso; nunca toque nas cortinas da lente nem no vidro ótico.</div>
+        <div class="rule-item"><strong>4. SD na Câmara</strong>Formate o cartão SD <strong>dentro da câmara</strong> e nunca abra a tampa enquanto o LED pisca!</div>
+        <div class="rule-item"><strong>5. Calor 4K &amp; PD</strong>4K 30p aquece (&le;9m59s): use <strong>1080p</strong> p/ longas. Carga USB-C exige <strong>USB-PD</strong>!</div>
+      </div>
+    </section>
+
+    <!-- BLOCO 4: CHECKLIST + VÍDEO/ÁUDIO/USB-C + QR CODE -->
+    <div class="bottom-grid">
+      <section class="check-box">
+        <h2 class="section-title green" style="border-bottom-color:#C5E5D2;margin-bottom:6px"><span class="tag">✓</span> Checklist de Devolução (INV-052)</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" id="g7x-iq-1"><span><strong>Desligada &amp; lente recolhida:</strong> Cortinas frontais fechadas antes da bolsa.</span></label></li>
+          <li><label><input type="checkbox" id="g7x-iq-2"><span><strong>LCD 180° &amp; flash:</strong> Ecrã encostado ao corpo e flash pop-up recolhido.</span></label></li>
+          <li><label><input type="checkbox" id="g7x-iq-3"><span><strong>Ficheiros &amp; SD U3:</strong> Fotos/vídeos copiados e cartão SD dentro da câmara.</span></label></li>
+          <li><label><input type="checkbox" id="g7x-iq-4"><span><strong>Kit completo:</strong> Bateria <code>NB-13L</code>, <code>CB-2LHE</code>, correia e USB-C na bolsa (<code>LED 2</code>).</span></label></li>
+        </ul>
+      </section>
+
+      <section class="net-box">
+        <h2 class="section-title" style="border-bottom-color:#C5DBF2;margin-bottom:6px"><span class="tag" style="background:var(--blue)">4K</span> Vídeo, Áudio 3,5 mm &amp; USB-C PD</h2>
+        <ul>
+          <li><strong>Carga USB-C:</strong> Exige carregador <strong>USB-PD</strong> + cabo <strong>C&harr;C</strong> (câmara desligada); carregador comum 5 V não carrega! Na dúvida use <strong><code>CB-2LHE</code></strong>.</li>
+          <li><strong>Mic 3,5 mm:</strong> Use ficha <strong>TRS (2 anéis)</strong>; sem saída de auscultadores — grave teste de 5 s! (<strong>120 fps</strong> não grava som.)</li>
+          <li><strong>Wi-Fi / Live:</strong> App <em>Canon Camera Connect</em> (ligar ao Wi-Fi da câmara) · <em>YouTube Live</em> via <code>image.canon</code> · <em>Clean Micro-HDMI</em>.</li>
+          <li><strong>Cartão SD:</strong> Usar <strong>SDXC UHS-I U3/V30</strong> para vídeo 4K sem paragens.</li>
+        </ul>
+      </section>
+
+      <aside class="qr-box" aria-label="Código QR para abrir o Diagnóstico Rápido online da Canon PowerShot G7 X Mark III">
+        <div class="qr-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="72" height="72" shape-rendering="crispEdges" role="img" aria-label="Código QR para https://aem-cte-ajuda.netlify.app/Canon_G7X_Mark_III/#diagnostico"><rect width="45" height="45" fill="#fff"/><path fill="#111827" d="M4 4h7v1h-7zM12 4h5v1h-5zM20 4h4v1h-4zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM29 5h1v1h-1zM32 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h2v1h-2zM17 6h1v1h-1zM19 6h1v1h-1zM21 6h7v1h-7zM30 6h1v1h-1zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h4v1h-4zM19 7h5v1h-5zM27 7h6v1h-6zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM16 8h1v1h-1zM18 8h2v1h-2zM22 8h1v1h-1zM24 8h2v1h-2zM27 8h1v1h-1zM30 8h2v1h-2zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h5v1h-5zM18 9h1v1h-1zM22 9h5v1h-5zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM12 11h2v1h-2zM16 11h1v1h-1zM18 11h2v1h-2zM21 11h2v1h-2zM26 11h3v1h-3zM31 11h1v1h-1zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h3v1h-3zM14 12h1v1h-1zM16 12h2v1h-2zM22 12h2v1h-2zM26 12h1v1h-1zM28 12h1v1h-1zM33 12h5v1h-5zM40 12h1v1h-1zM4 13h5v1h-5zM11 13h2v1h-2zM15 13h1v1h-1zM20 13h1v1h-1zM23 13h3v1h-3zM29 13h4v1h-4zM34 13h1v1h-1zM36 13h4v1h-4zM4 14h2v1h-2zM9 14h3v1h-3zM13 14h3v1h-3zM18 14h1v1h-1zM20 14h1v1h-1zM24 14h2v1h-2zM31 14h1v1h-1zM33 14h1v1h-1zM35 14h1v1h-1zM38 14h1v1h-1zM5 15h2v1h-2zM11 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM21 15h2v1h-2zM25 15h2v1h-2zM28 15h1v1h-1zM30 15h3v1h-3zM36 15h1v1h-1zM38 15h2v1h-2zM4 16h2v1h-2zM7 16h1v1h-1zM9 16h3v1h-3zM14 16h1v1h-1zM16 16h1v1h-1zM19 16h3v1h-3zM23 16h1v1h-1zM25 16h4v1h-4zM33 16h3v1h-3zM38 16h3v1h-3zM8 17h1v1h-1zM14 17h2v1h-2zM19 17h1v1h-1zM21 17h2v1h-2zM27 17h1v1h-1zM30 17h3v1h-3zM36 17h2v1h-2zM40 17h1v1h-1zM6 18h2v1h-2zM9 18h2v1h-2zM14 18h2v1h-2zM19 18h1v1h-1zM22 18h1v1h-1zM25 18h3v1h-3zM29 18h10v1h-10zM5 19h1v1h-1zM7 19h1v1h-1zM11 19h3v1h-3zM16 19h1v1h-1zM18 19h1v1h-1zM25 19h1v1h-1zM28 19h1v1h-1zM30 19h2v1h-2zM35 19h2v1h-2zM38 19h1v1h-1zM40 19h1v1h-1zM4 20h3v1h-3zM9 20h3v1h-3zM14 20h2v1h-2zM20 20h1v1h-1zM23 20h2v1h-2zM27 20h2v1h-2zM34 20h6v1h-6zM4 21h2v1h-2zM12 21h1v1h-1zM15 21h1v1h-1zM22 21h2v1h-2zM25 21h2v1h-2zM28 21h1v1h-1zM31 21h2v1h-2zM36 21h1v1h-1zM39 21h1v1h-1zM5 22h2v1h-2zM8 22h3v1h-3zM17 22h1v1h-1zM19 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM25 22h5v1h-5zM31 22h1v1h-1zM35 22h1v1h-1zM38 22h1v1h-1zM6 23h3v1h-3zM11 23h1v1h-1zM13 23h5v1h-5zM19 23h7v1h-7zM28 23h1v1h-1zM31 23h2v1h-2zM36 23h1v1h-1zM38 23h2v1h-2zM4 24h1v1h-1zM6 24h1v1h-1zM10 24h5v1h-5zM16 24h2v1h-2zM21 24h1v1h-1zM25 24h4v1h-4zM31 24h5v1h-5zM37 24h2v1h-2zM4 25h1v1h-1zM8 25h2v1h-2zM11 25h1v1h-1zM13 25h1v1h-1zM16 25h3v1h-3zM20 25h1v1h-1zM22 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM31 25h2v1h-2zM35 25h2v1h-2zM39 25h2v1h-2zM10 26h3v1h-3zM14 26h1v1h-1zM17 26h3v1h-3zM21 26h1v1h-1zM24 26h1v1h-1zM27 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM34 26h5v1h-5zM5 27h2v1h-2zM8 27h2v1h-2zM11 27h6v1h-6zM21 27h2v1h-2zM26 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h3v1h-3zM38 27h2v1h-2zM4 28h3v1h-3zM8 28h3v1h-3zM15 28h1v1h-1zM18 28h2v1h-2zM22 28h2v1h-2zM26 28h3v1h-3zM34 28h5v1h-5zM4 29h2v1h-2zM8 29h1v1h-1zM12 29h1v1h-1zM15 29h2v1h-2zM20 29h2v1h-2zM23 29h2v1h-2zM27 29h1v1h-1zM29 29h1v1h-1zM31 29h2v1h-2zM36 29h1v1h-1zM6 30h5v1h-5zM13 30h3v1h-3zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h2v1h-2zM30 30h3v1h-3zM34 30h4v1h-4zM6 31h1v1h-1zM8 31h1v1h-1zM11 31h1v1h-1zM14 31h1v1h-1zM16 31h3v1h-3zM21 31h1v1h-1zM25 31h2v1h-2zM30 31h2v1h-2zM35 31h2v1h-2zM38 31h1v1h-1zM4 32h2v1h-2zM9 32h4v1h-4zM14 32h1v1h-1zM18 32h4v1h-4zM23 32h4v1h-4zM28 32h1v1h-1zM32 32h5v1h-5zM38 32h1v1h-1zM40 32h1v1h-1zM12 33h3v1h-3zM20 33h3v1h-3zM26 33h5v1h-5zM32 33h1v1h-1zM36 33h1v1h-1zM39 33h2v1h-2zM4 34h7v1h-7zM12 34h3v1h-3zM16 34h1v1h-1zM19 34h2v1h-2zM22 34h1v1h-1zM25 34h4v1h-4zM30 34h1v1h-1zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h2v1h-2zM18 35h1v1h-1zM23 35h3v1h-3zM27 35h1v1h-1zM32 35h1v1h-1zM36 35h3v1h-3zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h1v1h-1zM14 36h1v1h-1zM17 36h1v1h-1zM19 36h2v1h-2zM24 36h1v1h-1zM28 36h1v1h-1zM32 36h9v1h-9zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM13 37h1v1h-1zM15 37h1v1h-1zM17 37h1v1h-1zM21 37h3v1h-3zM25 37h3v1h-3zM29 37h3v1h-3zM34 37h2v1h-2zM38 37h1v1h-1zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM13 38h1v1h-1zM16 38h2v1h-2zM19 38h1v1h-1zM22 38h2v1h-2zM25 38h4v1h-4zM30 38h1v1h-1zM33 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM15 39h3v1h-3zM19 39h7v1h-7zM27 39h1v1h-1zM31 39h1v1h-1zM33 39h1v1h-1zM36 39h1v1h-1zM38 39h2v1h-2zM4 40h7v1h-7zM12 40h3v1h-3zM17 40h1v1h-1zM21 40h1v1h-1zM24 40h2v1h-2zM27 40h2v1h-2zM31 40h1v1h-1zM33 40h1v1h-1zM35 40h1v1h-1zM37 40h1v1h-1zM39 40h2v1h-2z"/></svg>
+        </div>
+        <strong>Algo não funciona?</strong>
+        <span>Leia este código para abrir o Diagnóstico Rápido</span>
+        <!-- QR Code SVG oficial offline (ISO/IEC 18004 V5-M) para https://aem-cte-ajuda.netlify.app/Canon_G7X_Mark_III/#diagnostico -->
+      </aside>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <span><strong>CTE Informático</strong> · Canon PowerShot G7 X Mark III · <strong>INV-052</strong> (2 unidades · Origem LED 2)</span>
+    <span>«Erro objetiva» persistente, cortinas encravadas, queda ou bateria inchada: <strong>PARE e contacte a equipa CTE</strong>.</span>
+  </footer>
+</article>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var KEY = "canon-g7x-mark-iii-infografico-check";
+  var TTL_MS = 4 * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".check-list input"));
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+    });
+  });
+  var resetBtn = document.getElementById("resetChecks");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      boxes.forEach(function(b) { b.checked = false; });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

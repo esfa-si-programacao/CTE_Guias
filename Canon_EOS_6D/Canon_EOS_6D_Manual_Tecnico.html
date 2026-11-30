@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon EOS 6D — Manual Técnico, Objetivas EF e Manutenção (CTE · INV-153)</title>
+<meta name="description" content="Manual técnico da Canon EOS 6D + EF 24-105mm f/3.5-5.6 IS STM (INV-153 · Estúdio 4C): especificações completas, troca segura de objetivas EF vs. EF-S, limpeza de lente e sensor, códigos Canon Err 01/02/20/70/99, gestão de SD e LP-E6 e 10 casos de troubleshooting.">
+<meta property="og:title" content="Canon EOS 6D — Manual Técnico e Manutenção (CTE)">
+<meta property="og:description" content="Documentação técnica para docentes e equipa CTE sobre a Canon EOS 6D (INV-153): ótica EF, limpeza de sensor, códigos de erro Canon, baterias LP-E6/LC-E6E, cartões SD UHS-I e matriz de 10 avarias.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Cpath d='M10 23 h11 l4-7 h14 l4 7 h11 a4 4 0 0 1 4 4 v20 a4 4 0 0 1-4 4 H10 a4 4 0 0 1-4-4 V27 a4 4 0 0 1 4-4 z' fill='%231F2A36' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='36' r='11' fill='rgba(18,135,111,0.45)' stroke='%234CE0F5' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='36' r='5' fill='%2310322B' stroke='%23CCCC65' stroke-width='1.5'/%3E%3Ccircle cx='49' cy='28' r='2' fill='%23EF4444'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, #16222E 0%, #1F3A4D 100%);
+  color: #fff;
+  padding: 38px 24px 34px;
+  border-bottom: 4px solid var(--teal);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.badge-tech {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(30, 126, 140, 0.35);
+  border: 1px solid rgba(114, 217, 232, 0.4);
+  color: #9EEAF5;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.75rem); line-height: 1.12; }
+.hero .sub { color: #9EEAF5; font-size: 1.14rem; margin: 6px 0 10px; font-weight: 600; }
+.hero .meta { color: #B8CAD9; font-size: 0.92rem; margin: 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--teal-soft); color: var(--teal-text); }
+
+main { min-width: 0; max-width: 850px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.55rem;
+  margin: 0 0 12px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.14rem; color: var(--teal-text); margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+
+.filter-input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: var(--light);
+}
+.filter-input:focus { outline: none; border-color: var(--teal); background: #fff; }
+
+.btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+}
+@media print {
+  .topbar, nav.toc, .filter-input, .no-print, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--teal-text); }
+  .hero .meta { color: var(--grey); }
+  .layout { display: block; padding: 10px 0 0; }
+  main { max-width: none; }
+  tr, .note { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Canon EOS 6D</a> &rsaquo; Manual Técnico</nav>
+    <div class="topbar-links">
+      <a href="Canon_EOS_6D_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Canon_EOS_6D_Manual_Utilizador.html">Manual de Utilizador</a>
+      <a href="Canon_EOS_6D_Quiz_Habilitacao.html">Carta de Operador</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge-tech">Documentação Técnica · Docentes &amp; Equipa CTE</span>
+      <h1>Canon EOS 6D + EF 24-105mm IS STM</h1>
+      <p class="sub">Ótica Canon EF, Limpeza de Sensor, Códigos de Erro, Cartões SD e Manutenção</p>
+      <p class="meta">Inventário: <code>INV-153</code> · 1 unidade · Estúdio 4C · Versão 1.0 (novembro de 2026)</p>
+    </div>
+    <button class="btn no-print" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual técnico">
+    <h2>Índice Técnico</h2>
+    <ul>
+      <li><a href="#t1">1. Especificações completas</a></li>
+      <li><a href="#t2">2. Objetivas EF e limpeza ótica/sensor</a>
+        <ul>
+          <li><a href="#t2-1">2.1 Baioneta EF vs. EF-S e troca</a></li>
+          <li><a href="#t2-2">2.2 Limpeza da lente e do sensor</a></li>
+        </ul>
+      </li>
+      <li><a href="#t3">3. Códigos de erro Canon (Err)</a></li>
+      <li><a href="#t4">4. Gestão SD, baterias LP-E6 e Reset</a></li>
+      <li><a href="#t5">5. Troubleshooting (10 casos)</a></li>
+      <li><a href="#t6">6. Suspensão imediata e avarias</a></li>
+      <li><a href="#t7">7. Inspeção periódica (INV-153)</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="t1">
+      <h2>1. Especificações técnicas completas (<code>INV-153</code>)</h2>
+      <!-- CONFIRMAR: confirmar no Estúdio 4C se o «Armário branco com tabuleiros» é o da entrada ou o da janela, bem como a capacidade e marca exatas do cartão SD incluído neste kit (ex.: Samsung PRO Ultimate 128 GB INV-132), o número de série do corpo/objetiva e a versão de firmware instalada. -->
+      <div class="tw">
+        <table>
+          <thead><tr><th>Parâmetro</th><th>Especificação Oficial — Canon EOS 6D + EF 24-105mm f/3.5-5.6 IS STM</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inventário &amp; Localização</strong></td><td><code>INV-153</code> · <strong>1 unidade</strong> · <strong>Estúdio 4C</strong> (<em>Armário branco com tabuleiros</em> — confirmar entrada vs. janela)</td></tr>
+            <tr><td><strong>Sensor &amp; Processador</strong></td><td>CMOS <strong>Full-Frame</strong> 35,8 × 23,9 mm (fator de corte 1×) · <strong>20,2 MP</strong> efetivos · <strong>DIGIC 5+</strong> · unidade de autolimpeza integrada</td></tr>
+            <tr><td><strong>Montagem &amp; Objetiva do Kit</strong></td><td>Montagem <strong>Canon EF</strong> (incompatível com EF-S) · <strong>Canon EF 24-105mm f/3.5-5.6 IS STM</strong> (Ø 77 mm, estabilizador IS ~4 stops, motor silencioso STM, distância mín. 0,4 m, interruptores <code>AF/MF</code> e <code>STABILIZER ON/OFF</code>)</td></tr>
+            <tr><td><strong>Sistema AF &amp; Exposição</strong></td><td><strong>11 pontos AF</strong> pelo visor ótico (ponto central tipo cruz sensível até <strong>-3 EV</strong>) · medição iFCL 63 zonas · <strong>ISO 100 – 25 600</strong> (exp. 50–102 400) · obturador <strong>1/4000 s a 30 s + Bulb</strong> · disparo <strong>4,5 fps</strong></td></tr>
+            <tr><td><strong>Flash</strong></td><td><strong>SEM flash incorporado</strong> — apenas <strong>sapata quente (Hot Shoe)</strong> para Speedlite externo (sincronização X até 1/180 s)</td></tr>
+            <tr><td><strong>Vídeo &amp; Áudio</strong></td><td><strong>Full HD 1080p</strong> (24 / 25 / 30 fps) · HD 720p (50/60 fps) · MOV H.264 (<code>IPB</code> / <code>ALL-I</code>) · limite 29 min 59 s/clipe · entrada <strong>Mic estéreo 3,5 mm</strong> (sem saída dedicada de auscultadores)</td></tr>
+            <tr><td><strong>Visor &amp; Ecrãs</strong></td><td>Visor ótico <strong>pentaprisma</strong> (~97% cobertura, ajuste de dioptrias) · <strong>LCD Clear View 3,0&quot;</strong> (1,04 M pontos) <strong>fixo e não tátil</strong> · LCD monocromático superior retroiluminado (âmbar)</td></tr>
+            <tr><td><strong>Armazenamento &amp; Portas</strong></td><td><strong>1 ranhura SD / SDHC / SDXC (UHS-I)</strong> (ex.: Samsung PRO Ultimate 128 GB <code>INV-132</code>) · <strong>Wi-Fi</strong> + <strong>GPS</strong> integrados · <strong>Mini-HDMI (Tipo C)</strong> · USB 2.0 (Mini-B) · terminal remoto N3</td></tr>
+            <tr><td><strong>Alimentação &amp; Peso</strong></td><td>Bateria Li-Ion <strong>Canon LP-E6</strong> (compatível LP-E6N/LP-E6NH) · ~1 090 disparos pelo visor / ~220 em Live View · carregador <strong>LC-E6E</strong> · corpo ~755 g + objetiva ~525 g (~1,28 kg total)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note warn"><strong>Nota de conferência de inventário (<code>INV-153</code>):</strong> Confirmar na próxima verificação no Estúdio 4C: (1) qual dos armários brancos com tabuleiros (entrada vs. janela) acolhe o kit; (2) se o kit mantém um cartão SD dedicado (e respetiva capacidade) ou se partilha os cartões <code>INV-132</code> (Samsung PRO Ultimate 128 GB); e (3) registar os números de série do corpo e da objetiva na ficha <a href="#t7">Secção 7</a>.</aside>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="t2">
+      <h2>2. Troca segura de objetivas EF e limpeza de ótica/sensor</h2>
+
+      <h3 id="t2-1">2.1 Baioneta Canon EF vs. EF-S e protocolo de troca</h3>
+      <ul>
+        <li><strong>Apenas objetivas Canon EF (ponto vermelho):</strong> A baioneta da EOS 6D foi concebida para o círculo de imagem Full-Frame (36 × 24 mm) e o seu espelho reflex tem maior comprimento. <strong>É estritamente proibido tentar montar objetivas Canon EF-S (quadrado branco)</strong> — o bloco traseiro entra mais fundo na câmara e pode embater e partir o espelho!</li>
+        <li><strong>Protocolo de troca em aula:</strong> (1) desligar sempre em <code>OFF</code> (evita atração eletrostática de pó ao sensor); (2) apontar a baioneta para baixo numa zona limpa; (3) alinhar o ponto vermelho da objetiva EF até ao clique; (4) fechar de imediato a tampa traseira da lente removida e nunca deixar o corpo aberto sobre a mesa.</li>
+      </ul>
+
+      <h3 id="t2-2">2.2 Limpeza da objetiva (Ø 77 mm) e do sensor Full-Frame</h3>
+      <ul>
+        <li><strong>Elemento frontal da EF 24-105mm (Ø 77 mm):</strong>
+          <ol>
+            <li>Remover poeiras soltas com <strong>pera/soprador de ar manual</strong> (nunca usar ar comprimido em lata — pode projetar propelente líquido gelado sobre o revestimento!).</li>
+            <li>Para dedadas/gordura, humedecer ligeiramente um <strong>pano de microfibra próprio para ótica</strong> (ou papel de lentes) com 1 gota de líquido limpa-lentes ótico e limpar suavemente do centro para a periferia em espiral.</li>
+            <li><strong>Proibido:</strong> limpar com a camisola, lenços de papel secos, álcool etílico/acetona ou pulverizar líquido diretamente sobre o vidro.</li>
+          </ol>
+        </li>
+        <li><strong>Sensor CMOS Full-Frame (manchas escuras fixas em <code>f/16–f/22</code>):</strong>
+          <ol>
+            <li>Executar primeiro a limpeza ultrassónica interna: <em>Menu Chave Inglesa 3 &rarr; Limpeza do sensor &rarr; Limpar agora</em> (manter a câmara na horizontal/bocal para baixo).</li>
+            <li>Se persistirem partículas visíveis em céu/fundo branco a <code>f/16</code>, apenas um <strong>técnico/docente CTE habilitado</strong> deve executar <em>Limpeza manual</em> (bateria <code>LP-E6</code> &gt; 70%!), usando exclusivamente <strong>soprador de ar sem contacto</strong> ou <strong>cotonetes <em>Full-Frame 24 mm</em></strong> específicos.</li>
+            <li><strong>NUNCA tocar</strong> no espelho reflex, no ecrã de focagem superior (despolido) nem nas lâminas da cortina do obturador!</li>
+          </ol>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="t3">
+      <h2>3. Códigos de erro Canon (<code>Err 01</code>, <code>02</code>, <code>20</code>, <code>70</code>, <code>99</code>)</h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Código</th><th>Significado Técnico</th><th>Ação Corretiva Imediata (Docente / CTE)</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>Err 01</code></strong></td><td>Falha de comunicação elétrica entre o corpo EOS 6D e a objetiva EF</td><td>Desligar (<code>OFF</code>), desmontar a objetiva (bocal p/ baixo), inspecionar e limpar suavemente os contactos dourados secos com pano de microfibra limpo (sem solventes) e voltar a encaixar até ao clique. Se persistir com outra lente EF, verificar cabo flex da 24-105mm.</td></tr>
+            <tr><td><strong><code>Err 02</code></strong></td><td>Erro de acesso ou leitura/gravação no cartão SD</td><td>Confirmar Access LED apagado, desligar (<code>OFF</code>), retirar o SD, verificar patilha lateral <code>LOCK</code> e contactos dourados. Testar outro cartão SD UHS-I conhecido. Copiar dados num PC (se legível) e formatar na EOS 6D.</td></tr>
+            <tr><td><strong><code>Err 20</code></strong></td><td>Erro mecânico detetado no mecanismo do espelho / obturador</td><td>Desligar (<code>OFF</code>), retirar a bateria <code>LP-E6</code> durante 15 s e voltar a colocar. Se voltar a aparecer ao disparar, <strong>suspender imediatamente o uso</strong> — requer assistência técnica Canon.</td></tr>
+            <tr><td><strong><code>Err 30 / 40</code></strong></td><td>Anomalia do obturador (<code>Err 30</code>) ou alimentação elétrica (<code>Err 40</code>)</td><td>Testar com bateria <code>LP-E6</code> original plenamente carregada; se persistir, suspender utilização e encaminhar para assistência.</td></tr>
+            <tr><td><strong><code>Err 70</code></strong></td><td>Erro interno relacionado com o processamento/escrita de imagem (DIGIC 5+ / SD / firmware)</td><td>Desligar (<code>OFF</code>), retirar bateria <code>LP-E6</code> e cartão SD durante 30 s, recolocar apenas a bateria + outro cartão SD formatado na câmara e testar em modo <code>P</code>. Verificar se há firmware desatualizado.</td></tr>
+            <tr><td><strong><code>Err 99</code></strong></td><td>Erro genérico não classificado (objetiva, bateria de terceiros, cartão ou eletrónica interna)</td><td>Retirar objetiva, cartão SD e bateria <code>LP-E6</code> por 1 minuto; limpar contactos da objetiva, testar só com bateria original Canon <code>LP-E6</code>. Se reaparecer, suspender e registar ocorrência.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="t4">
+      <h2>4. Gestão de cartões SD, baterias <code>LP-E6</code> e reposição de definições</h2>
+      <ul>
+        <li><strong>Cartões SD recomendados (UHS-I):</strong> A EOS 6D suporta SD / SDHC / SDXC até UHS-I (compatível com os cartões <strong>Samsung PRO Ultimate 128 GB <code>INV-132</code></strong> do Estúdio 4C). Evitar cartões Classe 4/6 antigos (causam paragem de gravação em vídeo 1080p). Formatar sempre na câmara (<em>Menu Chave Inglesa 1 &rarr; Formatar cartão</em>; usar opção <em>Formatação de baixo nível</em> ocasionalmente se notar lentidão na gravação).</li>
+        <li><strong>Saúde da bateria <code>LP-E6</code> e carregador <code>LC-E6E</code>:</strong>
+          <ul>
+            <li>Consultar a saúde e contagem de disparos em <em>Menu Chave Inglesa 3 &rarr; Info da bateria</em> (3 quadrados verdes = ótima; 1 quadrado vermelho = capacidade degradada, planear substituição).</li>
+            <li>Padrões do carregador <strong><code>LC-E6E</code></strong>: laranja <strong>1×/s</strong> (0–49%), <strong>2×/s</strong> (50–74%), <strong>3×/s</strong> (75–99%) e <strong>verde fixo</strong> (100%). Em pausas prolongadas (férias), guardar a <code>LP-E6</code> fora da câmara com ~50% de carga.</li>
+            <li><strong>Alerta crítico — GPS integrado:</strong> Verificar sempre em <em>Menu Chave Inglesa 3 &rarr; Definições GPS</em> que está em <strong>Desativar</strong>. Quando ativo, o recetor GPS continua a drenar a <code>LP-E6</code> mesmo com o interruptor principal em <code>OFF</code>, podendo descarregar uma bateria cheia em 2–3 dias no armário!</li>
+          </ul>
+        </li>
+        <li><strong>Reposição rápida de definições após turmas:</strong> Quando um grupo deixa opções personalizadas ativas (ex.: <em>Bracketing</em>, <em>Back-Button Focus</em>, estilo monocromático ou ISO limitado), repor em <em>Menu Chave Inglesa 4 &rarr; Limpar todas defin. câmara</em> e <em>Funções Personalizadas (C.Fn) &rarr; Limpar todas as C.Fn</em>. Em seguida, confirmar data/hora, qualidade <code>JPEG L</code> (ou <code>RAW+L</code>) e <strong>GPS Desativado</strong>.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="t5">
+      <h2>5. Matriz de resolução de problemas (Troubleshooting)</h2>
+      <p>Filtre rapidamente pelo sintoma ou código de erro observado no Estúdio 4C:</p>
+      <input type="search" class="filter-input" id="tsFilter" placeholder="Pesquisar sintoma (ex.: Err 01, Err 02, SD, LOCK, flash, focagem, MF, tremida, vídeo, ALL-I, Wi-Fi, GPS, bateria)...">
+      <div class="tw">
+        <table id="tsTable">
+          <colgroup><col style="width:5%"><col style="width:23%"><col style="width:27%"><col style="width:45%"></colgroup>
+          <thead><tr><th>#</th><th>Sintoma / Erro</th><th>Causas Prováveis</th><th>Solução Passo a Passo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong><code>Err 02</code> / Cartão protegido / não formatado</strong></td><td>Patilha física <code>LOCK</code> bloqueada no SD, sistema de ficheiros corrompido ou formato incompatível feito no PC.</td><td>1) Desligar (<code>OFF</code>), verificar patilha <code>LOCK</code> para cima; 2) Recuperar/copiar fotos num PC se existirem; 3) Formatar em <em>Menu Chave 1 &rarr; Formatar cartão</em> (ou testar outro cartão UHS-I <code>INV-132</code>).</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Fotos tremidas ou demasiado escuras</strong></td><td>Velocidade &lt; <code>1/60 s</code> à mão livre, <code>STABILIZER OFF</code> na objetiva 24-105mm, ISO baixo ou modo <code>M</code> subexposto.</td><td>1) Ligar <code>STABILIZER ON</code> na objetiva; 2) Usar modo <code>Av</code> (<code>f/3.5–f/4</code>) e subir ISO (1600–3200) até velocidade &ge; <code>1/125 s</code>; 3) Ligar focos do Estúdio 4C ou usar tripé (com IS em <code>OFF</code>).</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Câmara não foca nem dispara</strong></td><td>Interruptor lateral <code>AF/MF</code> na objetiva em <code>MF</code>, distância &lt; 0,4 m, cena sem contraste ou ponto AF fora do sujeito.</td><td>1) Mudar interruptor na 24-105mm para <code>AF</code>; 2) Afastar &ge; 40 cm; 3) Selecionar o <strong>ponto AF central</strong> (tipo cruz, -3 EV) e testar meio-disparo num objeto com contraste.</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Não existe flash incorporado a abrir</strong></td><td>A Canon EOS 6D Full-Frame não possui flash interno (apenas sapata quente externa).</td><td>Utilizar iluminação contínua do Estúdio 4C, montar Speedlite/disparador na sapata quente superior ou compensar com diafragma aberto e ISO elevado Full-Frame.</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Imagem baça ou manchas escuras fixas em <code>f/16</code></strong></td><td>Dedadas/gordura na lente frontal Ø 77 mm ou pó depositado sobre o sensor Full-Frame.</td><td>1) Soprador de ar + microfibra de ótica na lente frontal; 2) Para manchas fixas em <code>f/16</code>, executar <em>Limpeza do sensor &rarr; Limpar agora</em>; se persistir, encaminhar ao técnico CTE (nunca tocar no sensor).</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Vídeo para ao fim de segundos (ou 29m59s)</strong></td><td>29m59s é limite técnico normal; paragem precoce resulta de cartão SD lento ou gravação em <code>ALL-I</code>.</td><td>Mudar compressão de vídeo para <strong><code>1920×1080 25fps IPB</code></strong> e usar cartão SDXC UHS-I Classe 10/U3 (ex.: <code>INV-132</code>) formatado na EOS 6D.</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>Wi-Fi / <em>Canon Camera Connect</em> não liga</strong></td><td>Cabo USB/Mini-HDMI ligado (bloqueia Wi-Fi), Wi-Fi desativado ou telemóvel na rede errada.</td><td>Desligar todos os cabos &rarr; <em>Menu Chave 3 &rarr; Wi-Fi: Ativar</em> &rarr; <em>Ligar a smartphone &rarr; Ponto de acesso da câmara</em> &rarr; ligar o telemóvel ao SSID da 6D e abrir a app.</td></tr>
+            <tr><td><strong>8</strong></td><td><strong>Bateria <code>LP-E6</code> gasta muito depressa</strong></td><td><strong>GPS interno ligado</strong> (drena mesmo em <code>OFF</code>!), Wi-Fi ligado ou uso contínuo em <em>Live View</em> (~220 fotos vs. ~1 090 pelo visor).</td><td>Desativar <strong>GPS</strong> e <strong>Wi-Fi</strong> em <em>Menu Chave 3</em>, fotografar pelo visor ótico e verificar saúde da <code>LP-E6</code> em <em>Info da bateria</em>.</td></tr>
+            <tr><td><strong>9</strong></td><td><strong>Código <code>Err 01</code> no ecrã</strong></td><td>Mau contacto ou desalinhamento entre o corpo EOS 6D e a objetiva EF 24-105mm.</td><td>Desligar (<code>OFF</code>), desmontar objetiva (bocal p/ baixo), limpar contactos dourados com microfibra seca sem fiapos e reencaixar até ao clique.</td></tr>
+            <tr><td><strong>10</strong></td><td><strong>Tudo apagado (não liga) ou <code>Err 20/70/99</code></strong></td><td>Tampa da bateria ou do cartão SD mal fechada (micro-interruptor aberto), <code>LP-E6</code> a 0% ou falha mecânica/eletrónica.</td><td>Fechar firmemente ambas as tampas até ao clique, testar <code>LP-E6</code> carregada (verde fixo no <code>LC-E6E</code>); se <code>Err 20/70/99</code> persistir após retirar bateria 30 s, suspender e contactar assistência.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="t6">
+      <h2>6. Critérios de suspensão imediata e protocolo de avarias</h2>
+      <aside class="note danger"><strong>Suspender imediatamente o uso da Canon EOS 6D e comunicar à equipa CTE se ocorrer:</strong>
+        <ul style="margin:6px 0 0">
+          <li>Queda ou impacto no corpo/objetiva (baioneta empenada, anel de zoom/foco preso ou ruído mecânico no estabilizador IS);</li>
+          <li>Tentativa de encaixe de objetiva <code>EF-S</code>, espelho preso/partido ou cortina do obturador visivelmente danificada;</li>
+          <li>Códigos <strong><code>Err 20</code></strong>, <strong><code>Err 30</code></strong>, <strong><code>Err 70</code></strong> ou <strong><code>Err 99</code></strong> persistentes após reposição de bateria/cartão;</li>
+          <li>Bateria <code>LP-E6</code> inchada, aquecida ou deformada, ou carregador <code>LC-E6E</code> com cabo descarnado/cheiro a queimado;</li>
+          <li>Humidade/infiltração de líquidos, manchas severas no sensor ou porta de cartão SD com pinos dobrados.</li>
+        </ul>
+      </aside>
+      <p><strong>Ao abrir pedido de suporte Canon / fornecedor:</strong> registe inventário <code>INV-153</code>, modelo <code>Canon EOS 6D</code> + <code>EF 24-105mm f/3.5-5.6 IS STM</code>, números de série da base do corpo e da objetiva, código <code>Err</code> exato e versão de firmware (<em>Menu Chave Inglesa 4 &rarr; Versão de Firmware</em>).</p>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="t7">
+      <h2>7. Ficha de inspeção periódica (<code>INV-153</code> · Estúdio 4C)</h2>
+      <p>Verificação recomendada no Estúdio 4C no final de cada período letivo:</p>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Corpo / Sensor (f/16)</th><th>EF 24-105mm (AF/IS/Lente)</th><th>LP-E6 (Saúde) + LC-E6E</th><th>SD + GPS OFF + Reset</th><th>N.º Série / Observações</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual Técnico Canon EOS 6D (<code>INV-153</code>) · Uso interno para docentes responsáveis e apoio técnico.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var inp = document.getElementById("tsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tsTable tbody tr"));
+  if (inp) {
+    inp.addEventListener("input", function() {
+      var q = (inp.value || "").trim().toLowerCase();
+      rows.forEach(function(r) {
+        r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
+      });
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

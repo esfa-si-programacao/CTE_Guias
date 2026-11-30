@@ -31,7 +31,12 @@ window.CTE_CONFIG = {
     tuxedo: "",     // colar aqui o link do NotebookLM quando estiver criado
     cricut: "",     // colar aqui o link do NotebookLM quando estiver criado
     activpanel: "", // colar aqui o link do NotebookLM quando estiver criado
-    optika: ""      // colar aqui o link do NotebookLM quando estiver criado
+    optika: "",     // colar aqui o link do NotebookLM quando estiver criado
+    wacom: "",      // colar aqui o link do NotebookLM quando estiver criado
+    canon6d: "",    // colar aqui o link do NotebookLM quando estiver criado
+    g7x3: "",       // colar aqui o link do NotebookLM quando estiver criado
+    ax43a: "",      // colar aqui o link do NotebookLM quando estiver criado
+    mc2500: ""      // colar aqui o link do NotebookLM quando estiver criado
   },
 
   // 5. (Opcional) Substituições específicas por equipamento.
@@ -46,12 +51,17 @@ window.CTE_CONFIG = {
     tuxedo:     { urlRequisicao: "", urlRegistoDevolucao: "" },
     cricut:     { urlRequisicao: "", urlRegistoDevolucao: "" },
     activpanel: { urlRequisicao: "", urlRegistoDevolucao: "" },
-    optika:     { urlRequisicao: "", urlRegistoDevolucao: "" }
+    optika:     { urlRequisicao: "", urlRegistoDevolucao: "" },
+    wacom:      { urlRequisicao: "", urlRegistoDevolucao: "" },
+    canon6d:    { urlRequisicao: "", urlRegistoDevolucao: "" },
+    g7x3:       { urlRequisicao: "", urlRegistoDevolucao: "" },
+    ax43a:      { urlRequisicao: "", urlRegistoDevolucao: "" },
+    mc2500:     { urlRequisicao: "", urlRegistoDevolucao: "" }
   },
 
   /**
    * Devolve a configuração efetiva para a página de um equipamento.
-   * @param {string} key - Chave do equipamento (nao, avata2, quest3, robomaster, pocket2, einstar, tuxedo, cricut, activpanel, optika)
+   * @param {string} key - Chave do equipamento (nao, avata2, quest3, robomaster, pocket2, einstar, tuxedo, cricut, activpanel, optika, wacom, canon6d, g7x3, ax43a, mc2500)
    * @param {object} [fallback] - Valores de salvaguarda caso algum campo não exista
    */
   getEquipConfig: function(key, fallback) {

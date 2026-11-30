@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canon PowerShot G7 X Mark III — Manual Técnico, 4K, USB-C PD e Manutenção (CTE · INV-052)</title>
+<meta name="description" content="Manual técnico das 2 câmaras Canon PowerShot G7 X Mark III (INV-052 · Origem LED 2): especificações completas, gestão térmica 4K, cartões SD UHS-I U3/V30, compatibilidade USB-C PD vs. carregador CB-2LHE, limpeza da objetiva retrátil, matriz pesquisável de 10 casos e inspeção periódica.">
+<meta property="og:title" content="Canon PowerShot G7 X Mark III — Manual Técnico e Manutenção (CTE)">
+<meta property="og:description" content="Documentação técnica para docentes e equipa CTE sobre gestão térmica em 4K, cartões UHS-I U3, alimentação USB-C PD, limpeza ótica e resolução de 10 avarias.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='13' y='13' width='12' height='5' rx='2' fill='%23E8711C'/%3E%3Crect x='28' y='14' width='8' height='4' rx='2' fill='%23fff'/%3E%3Crect x='8' y='18' width='48' height='34' rx='6' fill='%231F2A36' stroke='%23fff' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='13' fill='%2310322B' stroke='%23CCCC65' stroke-width='2.4'/%3E%3Ccircle cx='34' cy='35' r='7.5' fill='%23166874' stroke='%234CE0F5' stroke-width='1.8'/%3E%3Ccircle cx='31.5' cy='32.5' r='2.2' fill='%23fff'/%3E%3Ccircle cx='16' cy='25' r='2.2' fill='%23F59E0B'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+.topbar {
+  background: #151E27;
+  color: #C7D6E5;
+  font-size: 0.84rem;
+  padding: 8px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.topbar-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero {
+  background: linear-gradient(135deg, #16222E 0%, #1F3A4D 100%);
+  color: #fff;
+  padding: 38px 24px 34px;
+  border-bottom: 4px solid var(--teal);
+}
+.hero-in {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.badge-tech {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(30, 126, 140, 0.35);
+  border: 1px solid rgba(114, 217, 232, 0.4);
+  color: #9EEAF5;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.75rem); line-height: 1.12; }
+.hero .sub { color: #9EEAF5; font-size: 1.14rem; margin: 6px 0 10px; font-weight: 600; }
+.hero .meta { color: #B8CAD9; font-size: 0.92rem; margin: 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+
+.layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 265px 1fr;
+  gap: 44px;
+  padding: 32px 24px 80px;
+}
+nav.toc {
+  position: sticky;
+  top: 18px;
+  align-self: start;
+  max-height: calc(100vh - 36px);
+  overflow: auto;
+  font-size: 0.88rem;
+  border-right: 1px solid var(--line);
+  padding-right: 16px;
+}
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--teal-soft); color: var(--teal-text); }
+
+main { min-width: 0; max-width: 850px; }
+section { margin-bottom: 42px; }
+section > h2 {
+  font-size: 1.55rem;
+  margin: 0 0 12px;
+  color: var(--dark);
+  border-bottom: 2px solid var(--light);
+  padding-bottom: 6px;
+}
+h3 { font-size: 1.14rem; color: var(--teal-text); margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--light);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note {
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 14px 0 18px;
+}
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+
+.filter-input {
+  width: 100%;
+  font: inherit;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: var(--light);
+}
+.filter-input:focus { outline: none; border-color: var(--teal); background: #fff; }
+
+.btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--dark);
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+
+footer {
+  text-align: center;
+  color: var(--grey);
+  font-size: 0.86rem;
+  padding: 24px 24px 96px;
+  border-top: 1px solid var(--line);
+  background: var(--light);
+}
+
+.fab-help {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--dark);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 700;
+  border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+}
+@media print {
+  .topbar, nav.toc, .filter-input, .no-print, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--teal-text); }
+  .hero .meta { color: var(--grey); }
+  .layout { display: block; padding: 10px 0 0; }
+  main { max-width: none; }
+  tr, .note { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Canon PowerShot G7 X Mark III</a> &rsaquo; Manual Técnico</nav>
+    <div class="topbar-links">
+      <a href="Canon_G7X_Mark_III_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Canon_G7X_Mark_III_Manual_Utilizador.html">Manual de Utilizador</a>
+      <a href="Canon_G7X_Mark_III_Quiz_Habilitacao.html">Carta de Operador</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge-tech">Documentação Técnica · Docentes &amp; Equipa CTE</span>
+      <h1>Canon PowerShot G7 X Mark III</h1>
+      <p class="sub">Gestão Térmica 4K, Cartões SD U3, USB-C PD vs. CB-2LHE e Manutenção Ótica</p>
+      <p class="meta">Inventário: <code>INV-052</code> · 2 unidades · Origem <code>LED 2</code> · Versão 1.0 (novembro de 2026)</p>
+    </div>
+    <button class="btn no-print" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice do manual técnico">
+    <h2>Índice Técnico</h2>
+    <ul>
+      <li><a href="#t1">1. Especificações de hardware</a></li>
+      <li><a href="#t2">2. Gestão térmica 4K e SD U3</a>
+        <ul>
+          <li><a href="#t2-1">2.1 Limite 4K (~9m59s) e calor</a></li>
+          <li><a href="#t2-2">2.2 Cartões SD UHS-I U3/V30</a></li>
+        </ul>
+      </li>
+      <li><a href="#t3">3. USB-C PD, CB-2LHE e Firmware</a>
+        <ul>
+          <li><a href="#t3-1">3.1 USB-C PD vs. CB-2LHE</a></li>
+          <li><a href="#t3-2">3.2 Firmware e Micro-HDMI limpo</a></li>
+        </ul>
+      </li>
+      <li><a href="#t4">4. Limpeza da objetiva retrátil</a></li>
+      <li><a href="#t5">5. Troubleshooting (10 casos)</a></li>
+      <li><a href="#t6">6. Suspensão imediata e avarias</a></li>
+      <li><a href="#t7">7. Inspeção periódica (2 un.)</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- SECÇÃO 1 -->
+    <section id="t1">
+      <h2>1. Especificações técnicas de hardware (<code>INV-052</code>)</h2>
+      <!-- CONFIRMAR: confirmar na próxima conferência de inventário o armário/sala exata de arrumação das 2 unidades (origem LED 2), números de série, versão de firmware instalada e capacidade/marca dos cartões SD incluídos nos 2 kits -->
+      <div class="tw">
+        <table>
+          <thead><tr><th>Parâmetro</th><th>Especificação Oficial — Canon PowerShot G7 X Mark III</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Inventário &amp; Origem</strong></td><td><code>INV-052</code> · <strong>2 unidades</strong> · Origem <code>LED 2</code> · Família <em>Audiovisual - Fotografia e vídeo</em></td></tr>
+            <tr><td><strong>Sensor &amp; Processador</strong></td><td>CMOS empilhado tipo 1.0&quot; <strong>20,1 MP</strong> efetivos · Processador <strong>DIGIC 8</strong> · ISO 125–12 800 (exp. 25 600)</td></tr>
+            <tr><td><strong>Objetiva Retrátil</strong></td><td>Zoom ótico <strong>4,2×</strong> (8,8–36,8 mm; eq. <strong>24–100 mm</strong>) · <strong>f/1.8–2.8</strong> · Estabilizador ótico IS + IS Dinâmico · <strong>Filtro ND interno (3 pontos)</strong></td></tr>
+            <tr><td><strong>Controlos &amp; Ecrã</strong></td><td>Anel de controlo físico frontal · Disco duplo superior (Modos + ±3 EV) · LCD tátil <strong>3,0&quot; articulado 180°</strong> · Flash pop-up mecânico</td></tr>
+            <tr><td><strong>Vídeo &amp; Fotografia</strong></td><td><strong>4K UHD 30p/25p sem crop</strong> (~9m59s/clipe) · <strong>Full HD até 120p/100p</strong> (câmara lenta sem som) · Vídeo vertical · Disparo até 20 fps / RAW Burst 30 fps</td></tr>
+            <tr><td><strong>Áudio &amp; Portas</strong></td><td><strong>Entrada microfone externo 3,5 mm</strong> (TRS estéreo c/ <em>plug-in power</em>; sem saída auscultadores) · <strong>Micro-HDMI</strong> (saída limpa) · <strong>USB-C</strong> (USB 3.1 Gen 1)</td></tr>
+            <tr><td><strong>Energia &amp; Armazenamento</strong></td><td>Bateria <strong><code>NB-13L</code></strong> (~265–320 fotos) · Carregador <strong><code>CB-2LHE</code></strong> (~2 h 10 min) · Carga/alimentação <strong>USB-C PD</strong> · Cartão <strong>SD/SDHC/SDXC UHS-I</strong> (recom. U3/V30)</td></tr>
+            <tr><td><strong>Sem Fios &amp; Peso</strong></td><td>Wi-Fi 2,4 GHz + Bluetooth LE (<em>Canon Camera Connect</em>) · Transmissão direta <strong>YouTube Live</strong> (<em>image.canon</em>) · <strong>304 g</strong> (c/ bateria e SD)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note warn"><strong>Nota de conferência de inventário (<code>INV-052</code>):</strong> O registo de origem assinala <code>LED 2</code> (2 unidades) com localização exata de armário/sala e capacidade dos cartões SD a confirmar fisicamente. Etiquetar as bolsas, carregadores <code>CB-2LHE</code> e baterias como <code>G7X3-1</code> e <code>G7X3-2</code>.</aside>
+    </section>
+
+    <!-- SECÇÃO 2 -->
+    <section id="t2">
+      <h2>2. Gestão térmica em vídeo 4K e cartões SD UHS-I U3</h2>
+
+      <h3 id="t2-1">2.1 Limite de gravação 4K (~9m59s) e mitigação de sobreaquecimento</h3>
+      <ul>
+        <li><strong>Limite de projeto em 4K UHD 30p/25p:</strong> Embora a G7 X Mark III grave 4K sem recorte (*full-width readout*), a Canon limita cada clipe 4K a <strong>9 min 59 s</strong> para proteger o sensor empilhado e o processador DIGIC 8 dentro do corpo compacto selado (sem ventoinha ativa).</li>
+        <li><strong>Aviso térmico em aula:</strong> Gravações consecutivas em 4K, sol direto ou salas quentes fazem surgir o ícone de aviso de temperatura antes do corte automático. Desligar a câmara 5–10 minutos à sombra e manter o <strong>ecrã LCD articulado afastado da traseira</strong> melhora visivelmente a dissipação passiva.</li>
+        <li><strong>Política recomendada no CTE:</strong> Reservar o <strong>4K UHD</strong> para planos curtos (B-roll, planos de detalhe e vlogs de 1–5 minutos). Para <strong>entrevistas, aulas, teatros ou eventos (&gt;10 min)</strong>, configurar obrigatoriamente <strong>Full HD 1080p 25p/30p</strong> (até ~29 min 59 s por clipe, muito menor aquecimento e ~3× menos espaço em disco).</li>
+      </ul>
+
+      <h3 id="t2-2">2.2 Requisitos de cartões SD UHS-I U3 / V30 e formatação</h3>
+      <ul>
+        <li><strong>Velocidade mínima recomendada:</strong> Para vídeo <strong>4K UHD</strong> (~120 Mbps) e modo <strong>RAW Burst 30 fps</strong>, utilizar exclusivamente cartões <strong>SDXC UHS-I com classificação U3 ou V30</strong> (escrita sustentada &ge;30 MB/s). Cartões antigos Classe 10 / U1 provocam paragens aleatórias com a mensagem <em>«A gravação de filme foi parada automaticamente»</em>.</li>
+        <li><strong>Atenção a cartões UHS-II:</strong> A ranhura da G7 X Mark III opera à velocidade <strong>UHS-I</strong> (cartões UHS-II funcionam por retrocompatibilidade, mas sem ganho de velocidade).</li>
+        <li><strong>Formatação de baixo nível:</strong> Sempre que um cartão apresente lentidão ou tenha sido apagado/formatado num PC Windows/macOS, copiar os dados e executar <strong>Formatar cartão &rarr; Formatação de baixo nível</strong> dentro do menu amarelo da própria câmara.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 3 -->
+    <section id="t3">
+      <h2>3. Alimentação USB-C PD vs. carregador CB-2LHE, Micro-HDMI e Firmware</h2>
+
+      <h3 id="t3-1">3.1 Compatibilidade USB-C Power Delivery (USB-PD) vs. CB-2LHE</h3>
+      <ul>
+        <li><strong>Regra técnica do USB-C na G7 X Mark III:</strong> A porta USB-C <strong>NÃO aceita</strong> carregamento a partir de carregadores USB-A de telemóvel de 5 V / 1–2 A nem da maioria das portas USB-A de computadores. Exige negociação <strong>USB Power Delivery (USB-PD)</strong> (ex.: adaptador Canon <code>PD-E1</code> ou carregador/powerbank USB-C PD com saída 9 V / 3 A ou 5 V / 3 A PD) através de um <strong>cabo USB-C &harr; USB-C certificado</strong>.</li>
+        <li><strong>Carregamento vs. alimentação contínua:</strong> Com a câmara <strong>desligada</strong> ligada a USB-PD, carrega a bateria <code>NB-13L</code> interna; com a câmara <strong>ligada</strong> ligada a uma fonte USB-PD potente (com bateria <code>NB-13L</code> inserida!), a câmara alimenta-se diretamente pela porta USB-C sem drenar a bateria — excelente para estúdio OBS / webcam!</li>
+        <li><strong>Carregador externo <code>CB-2LHE</code>:</strong> Continua a ser o método mais prático em contexto escolar (permite carregar uma bateria sobresselente enquanto a câmara grava). <strong>Laranja fixo</strong> = em carga (~2 h 10 min); <strong>Verde fixo</strong> = carga completa; retirar da tomada após concluir (não exceder 24 h contínuas).</li>
+      </ul>
+
+      <h3 id="t3-2">3.2 Firmware (foco AF em vídeo), Micro-HDMI limpo e EOS Webcam Utility</h3>
+      <ul>
+        <li><strong>Atualização de firmware crítica:</strong> Verificar a versão de firmware nas 2 unidades em <em>Menu amarelo &rarr; Firmware</em>. As atualizações Canon (<strong>v1.2.0 ou superior</strong>) corrigiram substancialmente a estabilidade da focagem automática em vídeo e adicionaram o modo <em>Video Blog</em>! Descarregar atualizações oficiais em <a href="https://www.canon.pt/support/consumer/products/powershot-g7-x-mark-iii" target="_blank" rel="noopener noreferrer">canon.pt/support &#8599;</a> (executar sempre com bateria <code>NB-13L</code> a 100%).</li>
+        <li><strong>Saída Micro-HDMI limpa (<em>Clean HDMI</em>):</strong> Em modo Vídeo, configurar <em>Visualização HDMI &rarr; Saída limpa</em> e desligar o temporizador de desligamento automático (*Eco / Desligar auto.*) para streaming contínuo via placa de captura HDMI&rarr;USB.</li>
+        <li><strong>EOS Webcam Utility:</strong> Alternativa sem placa de captura via cabo USB-C para Teams/Zoom/OBS (recomenda-se desativar o Wi-Fi da câmara antes de ligar por USB para evitar conflito de comunicação!).</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 4 -->
+    <section id="t4">
+      <h2>4. Limpeza da objetiva retrátil, cortinas e armazenamento</h2>
+      <ul>
+        <li><strong>Objetiva retrátil e cortinas frontais:</strong> Manter rigorosamente livre de areia, poeira fina e humidade. Com a câmara desligada, usar apenas uma <strong>pera sopradora de ar</strong> para remover grãos junto à junta do cilindro retrátil. <strong>NUNCA</strong> usar ar comprimido de lata (a pressão danifica as lâminas da cortina e empurra pó para o sensor!) nem pressionar as cortinas com dedos ou panos.</li>
+        <li><strong>Limpeza do vidro frontal (câmara ligada):</strong> Soprar poeiras primeiro com pera de ar; se houver dedadas, passar suavemente um pano de microfibra ótico limpo (ou lenço húmido próprio para lentes fotográficas) em movimentos circulares suaves do centro para a borda. <strong>Proibido:</strong> álcool comum, acetona, limpa-vidros ou papel de cozinha.</li>
+        <li><strong>Ecrã LCD articulado 180° e dobradiça:</strong> Limpar o ecrã tátil com microfibra seca; nunca forçar a dobradiça além do batente de 180° nem pegar na câmara pelo ecrã aberto.</li>
+        <li><strong>Armazenamento nas férias:</strong> Guardar as 2 câmaras desligadas (objetiva recolhida e cortinas fechadas) em bolsas secas com saquetas de sílica-gel; manter baterias <code>NB-13L</code> a ~50–60% de carga para evitar descarga profunda.</li>
+      </ul>
+    </section>
+
+    <!-- SECÇÃO 5 -->
+    <section id="t5">
+      <h2>5. Matriz de resolução de problemas (Troubleshooting)</h2>
+      <p>Filtre rapidamente pelo sintoma observado nas 2 unidades Canon PowerShot G7 X Mark III (<code>INV-052</code>):</p>
+      <input type="search" class="filter-input" id="tsFilter" placeholder="Pesquisar sintoma (ex.: objetiva, 4K, temperatura, ND, microfone, USB-C, PD, foco, Wi-Fi, SD, flash)...">
+      <div class="tw">
+        <table id="tsTable">
+          <colgroup><col style="width:5%"><col style="width:23%"><col style="width:27%"><col style="width:45%"></colgroup>
+          <thead><tr><th>#</th><th>Sintoma</th><th>Causas Prováveis</th><th>Solução Passo a Passo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>«Erro objetiva — Reinicie a câmara»</strong></td><td>Obstrução física da lente retrátil (dedo, bolsa, grão de areia) ao ligar/desligar ou impacto anterior.</td><td><strong>NÃO force a lente à mão!</strong> Desligue a câmara, remova qualquer obstrução, sopre suavemente a junta com pera de ar, retire e reinsira a bateria <code>NB-13L</code> e teste em espaço livre. Persistindo, suspender e enviar para assistência.</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>Vídeo 4K para ou exibe aviso térmico (~10 min)</strong></td><td>Limite normal de 9 min 59 s em 4K UHD ou sobreaquecimento do corpo compacto (sol direto / ecrã fechado).</td><td>Desligue 5–10 min à sombra para arrefecer; incline o ecrã LCD para dissipar calor; mude para <strong>Full HD 1080p</strong> em entrevistas e gravações longas (&gt;10 min).</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>Fotos/vídeos queimados (brancos) ao sol</strong></td><td>Objetiva luminosa <code>f/1.8</code> sem atenuação ND, ou disco superior EV rodado para valores positivos (+2/+3).</td><td>Coloque o disco de Compensação de Exposição em <strong>0</strong>, ative o <strong>Filtro ND interno</strong> (<code>Q/SET &rarr; ND: Ativado/Auto</code>) e confirme ISO em 125 ou Auto.</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Microfone externo 3,5 mm sem som</strong></td><td>Ficha mal inserida, cabo <strong>TRRS</strong> (3 anéis) em vez de <strong>TRS</strong> (2 anéis), mic desligado/sem pilha, ou modo <strong>120 fps</strong> (sem áudio!).</td><td>Usar ficha <strong>TRS</strong> (ou adaptador TRRS&rarr;TRS), sair do modo Alta Taxa 120p, confirmar <em>Menu Vídeo &rarr; Gravação de som</em> ativo (Manual/Auto) e verificar barras de áudio no ecrã.</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Carregamento USB-C não inicia / LED laranja a piscar</strong></td><td>Carregador comum 5 V sem protocolo <strong>USB-PD</strong>, cabo USB-A&rarr;C incompatível ou temperatura/contactos da bateria.</td><td>Usar carregador certificado <strong>USB-PD</strong> + cabo <strong>USB-C &harr; USB-C</strong> com a câmara desligada, ou carregar a bateria <code>NB-13L</code> no carregador externo <code>CB-2LHE</code> (limpar contactos a seco).</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Focagem automática perde o rosto em vídeo</strong></td><td>Firmware antigo, <em>AF Servo Vídeo</em> desligado, contraluz forte ou distância abaixo do mínimo ótico (5 cm / 40 cm).</td><td>Confirmar firmware &ge; v1.2.0, ativar <strong>AF Servo Vídeo</strong> + <strong>Rosto + Rastreio</strong>, evitar janelas atrás do orador e tocar no rosto no ecrã tátil (ou usar MF em tripé).</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>Transferência Wi-Fi (Camera Connect) falha</strong></td><td>Telemóvel preso ao Wi-Fi da escola (isolamento de clientes/portal cativo) ou VPN/dados móveis a desviar o tráfego.</td><td>Ligar o telemóvel diretamente ao Wi-Fi gerado pela G7 X Mark III, pausar VPN/dados móveis durante a transferência, ou usar cabo USB-C / leitor de cartões SD no PC.</td></tr>
+            <tr><td><strong>8</strong></td><td><strong>Gravação 4K interrompe após segundos / erro SD</strong></td><td>Cartão SD lento (&lt; U3/V30), fragmentado ou formatado anteriormente no PC.</td><td>Trocar para cartão <strong>SDXC UHS-I U3 / V30</strong>, copiar dados e executar <strong>Formatar cartão (Baixo nível)</strong> dentro do menu da câmara.</td></tr>
+            <tr><td><strong>9</strong></td><td><strong>Flash pop-up não levanta nem dispara</strong></td><td>O flash exige abertura mecânica pela alavanca lateral esquerda; ou está em modo Vídeo / Silencioso / RAW Burst.</td><td>Mudar o disco para modo foto (<code>Av/Tv/P/M/Auto</code>), sair de disparo silencioso e deslizar manualmente a pequena alavanca lateral do flash.</td></tr>
+            <tr><td><strong>10</strong></td><td><strong>Câmara não liga (tudo apagado)</strong></td><td>Bateria <code>NB-13L</code> descarregada/invertida ou tampa inferior mal fechada (micro-interruptor de segurança aberto).</td><td>Testar bateria carregada no <code>CB-2LHE</code> (verde fixo), confirmar polaridade do patilho e trancar firmemente a tampa inferior da bateria/SD.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECÇÃO 6 -->
+    <section id="t6">
+      <h2>6. Critérios de suspensão imediata e protocolo de avarias</h2>
+      <aside class="note danger"><strong>Suspender a utilização da unidade e comunicar imediatamente à equipa CTE se ocorrer:</strong>
+        <ul style="margin:6px 0 0">
+          <li><strong>«Erro objetiva» persistente</strong>, cilindro retrátil torto, estalidos mecânicos ou cortinas frontais encravadas a meio (nunca forçar à mão!);</li>
+          <li>Queda com impacto na objetiva, no ecrã articulado 180° ou no disco duplo superior;</li>
+          <li>Entrada de água, chuva intensa, condensação interna ou areia no mecanismo retrátil da lente;</li>
+          <li>Bateria <code>NB-13L</code> inchada, danificada ou a aquecer de forma anormal no carregador <code>CB-2LHE</code> (não voltar a carregar!);</li>
+          <li>Porta USB-C, Micro-HDMI ou entrada de microfone 3,5 mm solta ou com pinos dobrados.</li>
+        </ul>
+      </aside>
+      <p><strong>Ao abrir pedido de suporte Canon / fornecedor:</strong> registe a unidade (<code>G7X3-1</code> ou <code>G7X3-2</code>), inventário <code>INV-052</code>, n.º de série gravado na base da câmara, versão de firmware, modelo do cartão SD e descrição exata da mensagem de erro apresentada no LCD.</p>
+    </section>
+
+    <!-- SECÇÃO 7 -->
+    <section id="t7">
+      <h2>7. Ficha de inspeção periódica das 2 unidades (<code>INV-052</code>)</h2>
+      <p>Verificação recomendada à equipa CTE no final de cada período letivo (Origem <code>LED 2</code>):</p>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Unidade</th><th>N.º Série &amp; Firmware</th><th>Objetiva Retrátil + Cortinas</th><th>Ecrã 180° + Mic 3,5 mm</th><th>NB-13L + CB-2LHE + USB-PD</th><th>Cartão SD (U3) / Observações</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Canon G7 X Mark III — Un. 1</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td><strong>Canon G7 X Mark III — Un. 2</strong></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual Técnico Canon PowerShot G7 X Mark III (<code>INV-052</code>) · Uso interno para docentes responsáveis e apoio técnico.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var inp = document.getElementById("tsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tsTable tbody tr"));
+  if (inp) {
+    inp.addEventListener("input", function() {
+      var q = (inp.value || "").trim().toLowerCase();
+      rows.forEach(function(r) {
+        r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
+      });
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

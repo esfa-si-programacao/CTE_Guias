@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulador 3D — DJI RoboMaster TT (Tello Talent) · CTE Informático</title>
+  <meta name="description" content="Simulador web 3D interativo do DJI RoboMaster TT (Tello Talent): pilotagem manual Modo 2, SDK 3.0, matriz LED 8×8, sensor ToF, programação por blocos, Python djitellopy e 8 missões pedagógicas.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Ccircle cx='18' cy='18' r='8' fill='none' stroke='%234CE0F5' stroke-width='2.6'/%3E%3Ccircle cx='46' cy='18' r='8' fill='none' stroke='%234CE0F5' stroke-width='2.6'/%3E%3Ccircle cx='18' cy='46' r='8' fill='none' stroke='%234CE0F5' stroke-width='2.6'/%3E%3Ccircle cx='46' cy='46' r='8' fill='none' stroke='%234CE0F5' stroke-width='2.6'/%3E%3Crect x='24' y='24' width='16' height='16' rx='4' fill='%23D93829'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/simulator.css">
+</head>
+<body>
+
+  <!-- Barra Superior -->
+  <header class="sim-topbar">
+    <div class="tb-left">
+      <a class="tb-back" href="../index.html" title="Voltar ao Guia do DJI RoboMaster TT">← Guia CTE</a>
+      <div class="tb-title">
+        <span>Simulador DJI RoboMaster TT</span>
+        <span class="tb-badge">INV-144 · 3D</span>
+      </div>
+    </div>
+
+    <div class="tb-center" role="group" aria-label="Modos de câmara">
+      <div class="cam-group">
+        <button type="button" class="cam-btn active" data-cam="follow">3.ª Pessoa</button>
+        <button type="button" class="cam-btn" data-cam="pilot">Piloto</button>
+        <button type="button" class="cam-btn" data-cam="fpv">FPV 82,6°</button>
+        <button type="button" class="cam-btn" data-cam="top">Topo</button>
+      </div>
+    </div>
+
+    <div class="tb-right">
+      <button type="button" id="top-led-pill" class="tb-pill-btn" title="Clique para ver legenda oficial do LED frontal">
+        <span id="top-led-dot" class="led-dot led-green"></span>
+        <span id="top-led-label">LED: Visão OK</span>
+      </button>
+      <button type="button" id="btn-toggle-audio" class="tb-pill-btn" title="Ativar/desativar som das hélices">🔇 Som: OFF</button>
+      <button type="button" id="btn-open-help" class="tb-pill-btn" title="Atalhos de teclado e regras de segurança">? Ajuda</button>
+    </div>
+  </header>
+
+  <!-- Área Principal: Viewport 3D + Painel de Controlo -->
+  <main class="sim-layout">
+
+    <!-- Esquerda: Mundo 3D + HUD -->
+    <section class="viewport-3d" id="viewport-3d" aria-label="Área de simulação 3D do drone">
+      <canvas id="sim-canvas"></canvas>
+
+      <!-- Barra de Telemetria Flutuante -->
+      <div class="hud-top">
+        <div class="hud-chip">Estado: <strong id="hud-state">No Solo</strong></div>
+        <div class="hud-chip">Bateria: <strong id="hud-battery">100%</strong></div>
+        <div class="hud-chip">Altitude: <strong id="hud-altitude">0 cm</strong></div>
+        <div class="hud-chip">Temp.: <strong id="hud-temp">31 °C</strong></div>
+        <div class="hud-chip">ToF: <strong id="hud-tof">&gt;1200 mm</strong></div>
+        <div class="hud-chip">Pad: <strong id="hud-pad">—</strong></div>
+      </div>
+
+      <!-- Pré-visualização ao Vivo da Matriz LED 8×8 -->
+      <div class="hud-matrix-box" aria-label="Pré-visualização da matriz LED 8 por 8">
+        <canvas id="hud-matrix-canvas" width="96" height="96"></canvas>
+        <span>Matriz 8×8</span>
+      </div>
+
+      <!-- Moldura da Mini-Janela FPV (PiP) -->
+      <div id="pip-frame" class="pip-frame">
+        <span class="pip-label">FPV 720p · 82,6°</span>
+      </div>
+
+      <!-- Mira da Câmara FPV Fullscreen -->
+      <div id="fpv-reticle" class="fpv-reticle" hidden>
+        <div class="fpv-cross"></div>
+      </div>
+
+      <!-- Banner da Missão Ativa -->
+      <div id="hud-mission-banner" class="hud-mission-banner" hidden></div>
+
+      <!-- Joysticks Virtuais Modo 2 -->
+      <div id="virtual-sticks" class="virtual-sticks">
+        <div class="stick-wrap left">
+          <div id="stick-left" class="stick-base" aria-label="Joystick esquerdo: Subir, Descer e Rodar">
+            <div class="stick-knob"></div>
+          </div>
+          <span class="stick-caption">W/S Altitude · A/D Rodar</span>
+        </div>
+        <div class="stick-wrap right">
+          <div id="stick-right" class="stick-base" aria-label="Joystick direito: Avançar, Recuar e Lateral">
+            <div class="stick-knob"></div>
+          </div>
+          <span class="stick-caption">Setas Direção (Modo 2)</span>
+        </div>
+      </div>
+
+      <!-- Notificações Acessíveis -->
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+      <!-- Barra de Ações Rápidas -->
+      <div class="hud-bottom-bar">
+        <button type="button" id="btn-takeoff" class="act-btn primary" title="Descolar (Tecla T)">▲ Descolar (T)</button>
+        <button type="button" id="btn-land" class="act-btn" title="Aterrar suavemente (Tecla L)">▼ Aterrar (L)</button>
+        <button type="button" id="btn-emergency" class="act-btn danger" title="Cortar motores imediatamente (Espaço)">✕ EMERGÊNCIA</button>
+        <button type="button" id="btn-toggle-trail" class="act-btn toggle" title="Mostrar trajetória 3D no ar">Rasto 3D</button>
+        <button type="button" id="btn-toggle-tof" class="act-btn toggle active" title="Mostrar feixe do sensor infravermelho ToF">Raio ToF</button>
+        <button type="button" id="btn-toggle-pip" class="act-btn toggle active" title="Mostrar mini-câmara FPV">PiP FPV</button>
+        <button type="button" id="btn-toggle-sticks" class="act-btn toggle active" title="Mostrar/ocultar joysticks no ecrã">Sticks</button>
+        <button type="button" id="btn-reset" class="act-btn" title="Repor drone no ponto inicial">↺ Reiniciar</button>
+      </div>
+    </section>
+
+    <!-- Direita: Painel Multifunções (6 Separadores) -->
+    <aside class="side-panel" aria-label="Painel de controlo, programação e missões">
+      <nav class="tabs-nav" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="flight">Voo</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="blocks">Blocos</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="python">Python</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sdk">SDK 3.0</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="missions">Missões</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="faults">Sala</button>
+      </nav>
+
+      <!-- 1. Separador VOO & PRÉ-VOO -->
+      <div id="panel-flight" class="tab-panel" role="tabpanel">
+        <div class="card">
+          <div class="card-head">
+            <h3>1. Checklist Pré-Voo (Regras CTE)</h3>
+            <span id="preflight-status" class="pill pill-info">Pronta</span>
+          </div>
+          <div id="preflight-list" class="pf-list"></div>
+          <button type="button" id="btn-preflight-confirm" class="btn-sm btn-primary" style="width:100%;">
+            Confirmar Inspeção Pré-Voo
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>2. Controlo de Energia, Velocidade e Manobras</h3>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" id="btn-toggle-power" class="btn-sm btn-secondary btn-active">⏻ Desligar Drone</button>
+            <button type="button" id="btn-toggle-wifi" class="btn-sm btn-secondary btn-active">Wi-Fi: RMTT-CTE01 ✓</button>
+            <button type="button" id="btn-toggle-mon" class="btn-sm btn-secondary">Mission Pads (mon): OFF</button>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" id="btn-swap-battery" class="btn-sm btn-secondary">🔋 Trocar Bateria</button>
+            <button type="button" id="btn-cool-drone" class="btn-sm btn-secondary">❄️ Arrefecer Drone</button>
+          </div>
+
+          <div class="card-head" style="margin-top:6px;">
+            <h3>Velocidade de Pilotagem</h3>
+            <span id="gamepad-status" style="font-size:0.72rem; color:var(--muted);">Gamepad: Nenhum detetado</span>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" class="btn-sm btn-secondary" data-speed="slow">1 · Lento (30 cm/s)</button>
+            <button type="button" class="btn-sm btn-secondary active" data-speed="normal">2 · Normal (60 cm/s)</button>
+            <button type="button" class="btn-sm btn-secondary" data-speed="fast">3 · Rápido (100 cm/s)</button>
+          </div>
+
+          <div class="card-head" style="margin-top:6px;">
+            <h3>Flips 360° (requer alt. ≥ 72 cm e bat. ≥ 50%)</h3>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-sm btn-secondary" data-flip="f">↻ Frente</button>
+            <button type="button" class="btn-sm btn-secondary" data-flip="b">↺ Trás</button>
+            <button type="button" class="btn-sm btn-secondary" data-flip="l">↶ Esquerda</button>
+            <button type="button" class="btn-sm btn-secondary" data-flip="r">↷ Direita</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Atalhos de Teclado (Modo 2)</h3></div>
+          <div class="keys-grid">
+            <div><span>Subir / Descer</span><span><kbd>W</kbd> <kbd>S</kbd></span></div>
+            <div><span>Rodar Esq / Dir</span><span><kbd>A</kbd> <kbd>D</kbd></span></div>
+            <div><span>Avançar / Recuar</span><span><kbd>↑</kbd> <kbd>↓</kbd></span></div>
+            <div><span>Desloc. Lateral</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+            <div><span>Descolar / Aterrar</span><span><kbd>T</kbd> <kbd>L</kbd></span></div>
+            <div><span>Emergência / Câm.</span><span><kbd>Espaço</kbd> <kbd>C</kbd></span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Separador BLOCOS (Estilo Mind+) -->
+      <div id="panel-blocks" class="tab-panel" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>Editor Visual de Blocos (Estilo Mind+)</h3>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <select id="block-template-select" class="select-full" aria-label="Carregar exemplo de blocos"></select>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="btn-blocks-run" class="btn-sm btn-primary">▶ Executar Blocos</button>
+            <button type="button" id="btn-blocks-stop" class="btn-sm btn-danger" disabled>■ Parar</button>
+            <button type="button" id="btn-blocks-clear" class="btn-sm btn-secondary">Limpar</button>
+            <button type="button" id="btn-blocks-to-python" class="btn-sm btn-secondary">Abrir em Python →</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Adicionar Blocos</h3></div>
+          <div id="block-palette" class="palette-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Sequência do Programa</h3></div>
+          <div id="block-workspace" class="block-workspace"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Código Python Equivalente (djitellopy)</h3></div>
+          <pre id="block-python-preview" class="code-preview"></pre>
+        </div>
+      </div>
+
+      <!-- 3. Separador PYTHON (djitellopy) -->
+      <div id="panel-python" class="tab-panel" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-head"><h3>Editor Python · Biblioteca djitellopy</h3></div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <select id="python-template-select" class="select-full" aria-label="Carregar exemplo Python"></select>
+          </div>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button type="button" id="btn-python-run" class="btn-sm btn-primary">▶ Executar Python</button>
+            <button type="button" id="btn-python-stop" class="btn-sm btn-danger" disabled>■ Parar</button>
+            <button type="button" id="btn-python-export" class="btn-sm btn-secondary">⬇ Exportar .py</button>
+          </div>
+          <div id="python-audit" class="audit-box audit-ok"></div>
+        </div>
+
+        <textarea id="python-code" class="code-editor" spellcheck="false" aria-label="Editor de código Python djitellopy"></textarea>
+
+        <div class="card">
+          <div class="card-head"><h3>Saída do Script Python</h3></div>
+          <div id="python-output" class="console-box" style="height:125px;"></div>
+        </div>
+      </div>
+
+      <!-- 4. Separador CONSOLA SDK 3.0 -->
+      <div id="panel-sdk" class="tab-panel" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>Consola UDP SDK 3.0 (192.168.10.1:8889)</h3>
+            <button type="button" id="btn-sdk-clear" class="btn-xs">Limpar</button>
+          </div>
+          <div id="sdk-log" class="console-box"></div>
+          <div class="sdk-input-row" style="margin-top:8px;">
+            <input type="text" id="sdk-input" placeholder="Ex.: command · takeoff · EXT mled l b 2 CTE" aria-label="Comando SDK 3.0">
+            <button type="button" id="btn-sdk-send" class="btn-sm btn-primary">Enviar</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Comandos Rápidos (Clique para Enviar)</h3></div>
+          <div class="btn-row">
+            <button type="button" class="btn-xs" data-sdk-quick="command">command</button>
+            <button type="button" class="btn-xs" data-sdk-quick="takeoff">takeoff</button>
+            <button type="button" class="btn-xs" data-sdk-quick="forward 50">forward 50</button>
+            <button type="button" class="btn-xs" data-sdk-quick="cw 90">cw 90</button>
+            <button type="button" class="btn-xs" data-sdk-quick="up 40">up 40</button>
+            <button type="button" class="btn-xs" data-sdk-quick="land">land</button>
+            <button type="button" class="btn-xs" data-sdk-quick="battery?">battery?</button>
+            <button type="button" class="btn-xs" data-sdk-quick="height?">height?</button>
+            <button type="button" class="btn-xs" data-sdk-quick="EXT tof?">EXT tof?</button>
+            <button type="button" class="btn-xs" data-sdk-quick="EXT led 0 255 140">EXT led verde</button>
+            <button type="button" class="btn-xs" data-sdk-quick="EXT led br 1.5 168 85 247">EXT led pulsar</button>
+            <button type="button" class="btn-xs" data-sdk-quick="EXT mled l b 2 CTE">EXT mled CTE</button>
+            <button type="button" class="btn-xs" data-sdk-quick="mon">mon</button>
+            <button type="button" class="btn-xs" data-sdk-quick="go 0 0 80 45 m2">go m2</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Separador MISSÕES -->
+      <div id="panel-missions" class="tab-panel" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-head">
+            <h3>Percurso de Formação (8 Missões)</h3>
+            <span id="missions-progress" class="pill pill-ok">0 / 8 concluídas</span>
+          </div>
+          <p style="margin:0; font-size:0.79rem; color:var(--muted);">
+            Complete as missões por ordem para praticar inspeção pré-voo, pilotagem, diagnóstico por LEDs, blocos e Python antes de voar com o RoboMaster TT real.
+          </p>
+        </div>
+        <div id="missions-list" style="display:flex; flex-direction:column; gap:8px;"></div>
+      </div>
+
+      <!-- 6. Separador SALA & SIMULADOR DE AVARIAS -->
+      <div id="panel-faults" class="tab-panel" role="tabpanel" hidden>
+        <div class="card">
+          <div class="card-head"><h3>Ambiente do Estúdio 4C</h3></div>
+
+          <div class="form-row">
+            <label for="scenario-select">Cenário de Voo</label>
+            <select id="scenario-select" class="select-full"></select>
+          </div>
+
+          <div class="form-row">
+            <label for="env-light-slider">
+              <span>Iluminação da Sala (&lt;30% ativa ATTI)</span>
+              <span id="env-light-val">85%</span>
+            </label>
+            <input type="range" id="env-light-slider" min="5" max="100" step="5" value="85">
+          </div>
+
+          <div class="form-row">
+            <label for="env-floor-select">Tipo de Piso (Sensores Óticos VPS)</label>
+            <select id="env-floor-select" class="select-full">
+              <option value="cte">Padrão CTE com textura (Recomendado)</option>
+              <option value="grid">Grelha Métrica (50 cm / quadrado)</option>
+              <option value="dark">Piso Preto Espelhado (Provoca deriva ATTI)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="env-scale-select">Escala Visual do Drone</label>
+            <select id="env-scale-select" class="select-full">
+              <option value="1">1,0× Real (9,8 cm)</option>
+              <option value="1.6" selected>1,6× Didática (Recomendada)</option>
+              <option value="2.2">2,2× Ampliada</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="env-drain-select">Velocidade de Descarga da Bateria</label>
+            <select id="env-drain-select" class="select-full">
+              <option value="1">1× Real (~8 min em voo)</option>
+              <option value="5">5× Treino (para testar alertas rápidos)</option>
+            </select>
+          </div>
+
+          <label class="check-row">
+            <input type="checkbox" id="chk-sdk-timeout" checked>
+            Timeout SDK 3.0 estrito (15 s sem comandos → aterragem)
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Simulador de Avarias Reais (Aula)</h3></div>
+          <div id="fault-active-info" class="audit-box audit-ok" style="margin-bottom:8px;"></div>
+          <div class="fault-grid" style="margin-bottom:8px;">
+            <button type="button" id="fault-atti" class="btn-sm btn-secondary">💡 Luz Fraca (ATTI)</button>
+            <button type="button" id="fault-battery" class="btn-sm btn-secondary">🪫 Bateria 18%</button>
+            <button type="button" id="fault-props" class="btn-sm btn-secondary">🌀 Hélices A/B Trocadas</button>
+            <button type="button" id="fault-heat" class="btn-sm btn-secondary">🌡️ Sobreaquecimento</button>
+            <button type="button" id="fault-esp32" class="btn-sm btn-secondary">🔌 Cabo ESP32 Solto</button>
+            <button type="button" id="fault-clear-all" class="btn-sm btn-primary">✓ Repor Tudo OK</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Modal Legenda Oficial do LED Frontal -->
+  <div id="led-modal" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="led-modal-title">
+      <div class="modal-head">
+        <h2 id="led-modal-title">Diagnóstico pelo LED Frontal — RoboMaster TT</h2>
+        <button type="button" id="btn-close-led-modal" class="btn-xs">Fechar ×</button>
+      </div>
+      <div id="led-modal-list"></div>
+    </div>
+  </div>
+
+  <!-- Modal Ajuda e Regras de Segurança -->
+  <div id="help-modal" class="modal-backdrop" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+      <div class="modal-head">
+        <h2 id="help-modal-title">Guia Rápido do Simulador · Regras de Ouro CTE</h2>
+        <button type="button" id="btn-close-help" class="btn-xs">Fechar ×</button>
+      </div>
+      <p style="font-size:0.86rem; margin-top:0;">
+        Este simulador replica o comportamento do <strong>DJI RoboMaster TT (Tello Talent · INV-144)</strong> antes do voo real no Estúdio 4C:
+      </p>
+      <ul style="font-size:0.84rem; line-height:1.55; padding-left:18px;">
+        <li><strong>Pilotagem Manual (Modo 2):</strong> <kbd>W</kbd>/<kbd>S</kbd> sobe/desce, <kbd>A</kbd>/<kbd>D</kbd> roda, <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> desloca, <kbd>T</kbd> descola, <kbd>L</kbd> aterra, <kbd>Espaço</kbd> emergência. Pode também arrastar com o rato no viewport 3D (em 3.ª Pessoa) para orbitar a câmara.</li>
+        <li><strong>SDK 3.0 &amp; ESP32:</strong> na consola SDK envie sempre <code>command</code> primeiro. Teste <code>EXT mled l b 2 CTE</code>, <code>EXT led 255 0 120</code> e <code>EXT tof?</code>.</li>
+        <li><strong>Regras de Ouro CTE:</strong> 4 protetores sempre montados, espaço interior 3×3 m bem iluminado, desligar o drone entre testes (para não sobreaquecer na mesa) e usar <code>try / finally: tello.land()</code> em Python.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

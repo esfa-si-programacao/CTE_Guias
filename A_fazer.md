@@ -14,7 +14,7 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 - [ ] **Formulário de requisição** (`CTE_CONFIG.urlRequisicao`): colar URL do formulário (ativa automaticamente o botão «Requisitar» no Passo 4 dos equipamentos; se algum equipamento tiver formulário próprio, usar `CTE_CONFIG.equipamentos.<chave>`).
 - [ ] **Formulário de devolução** (`CTE_CONFIG.urlRegistoDevolucao`): colar URL (ativa «Registar devolução» quando os 6 itens da checklist estiverem marcados).
 - [ ] **Ligar a Carta de Habilitação à requisição:** incluir no formulário de requisição um campo para o código de verificação de 6 caracteres gerado pelo quiz.
-- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `einstar`, `tuxedo`, `cricut`, `activpanel`, `optika`, `wacom`, `canon6d`, `g7x3`, `ax43a` e `mc2500`.
+- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `einstar`, `tuxedo`, `cricut`, `activpanel`, `optika`, `wacom`, `canon6d`, `g7x3`, `ax43a`, `mc2500` e `ugvbeast`.
 - [ ] **Testar NotebookLM com conta Google de aluno:** confirmar se as contas escolares de alunos conseguem abrir os 5 cadernos já ativos sem bloqueio do Google Workspace.
 
 ---
@@ -61,6 +61,12 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 - [ ] **Canon PowerShot G7 X Mark III (`INV-052` · LED 2):** confirmar a localização/armário exato das 2 unidades no CTE e os cartões SD U3 / carregadores incluídos (`Canon_G7X_Mark_III/index.html` e `Canon_G7X_Mark_III_Manual_Tecnico.html`).
 - [ ] **Sony 4K Handycam FDR-AX43A (`INV-053` · LED 2):** confirmar o cartão SDXC U3/V30 atribuído na gaveta `D1.4C-MF-G03` do Estúdio 4C e a presença de bateria extra `NP-FV70A` / cabo Micro-HDMI (`Sony_FDR_AX43A/index.html` e `Sony_FDR_AX43A_Manual_Tecnico.html`).
 - [ ] **Sony HXR-MC2500 (`INV-231`):** confirmar modelos exatos dos 2 tripés, das baterias série L (`NP-F570` / `NP-F970`) e estado da espuma do microfone superior na caixa debaixo da mesa do monitor curvo OMEN no Estúdio 4C (`Sony_HXR_MC2500/index.html` e `Sony_HXR_MC2500_Manual_Tecnico.html`).
+
+### Robô AI UGV Beast PT Jetson Orin ROS 2 (`INV-002` · SKU 29231)
+- [ ] **Contagem e arrumação:** o inventário regista 5 unidades, mas a distribuição por locais soma 6 (Estúdio SC - LMAS 3, TEC1 2, Oficinas 1) e a arrumação indicada é o armário `D1.4C-MF-A04`; confirmar e corrigir em `UGV_Beast_Jetson_Orin/index.html`, manuais e infográfico.
+- [ ] **Rede e credenciais:** confirmar se os robôs mantêm o hotspot `AccessPopup` de fábrica (todos com o mesmo nome e IP `192.168.50.5`) ou se passam para a rede da escola (STA), e alterar as palavras-passe de fábrica (hotspot, `jetson`, `root` do contentor) — o portal não as publica (`UGV_Beast_Manual_Utilizador.html#s4-3` e `UGV_Beast_Manual_Tecnico.html#t3`).
+- [ ] **Kit e acessórios:** confirmar se cada kit tem comando sem fios + recetor USB, numeração exterior 1–5, e as cores reais do LED do carregador 12,6 V 2 A (vermelho a carregar / verde carregado) usadas no diagnóstico.
+- [ ] **Fotografia real:** substituir a ilustração `UGV_Beast_Jetson_Orin/ugv_beast_jetson.jpg` por uma fotografia de um robô do CTE (840 × 630 px).
 
 ---
 

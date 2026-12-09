@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô UGV Beast Jetson Orin — Manual Técnico e Manutenção (CTE)</title>
+<meta name="description" content="Manual técnico do Robô AI UGV Beast PT Jetson Orin (INV-002): arquitetura Jetson Orin Nano + ESP32, contentor Docker ROS 2 Humble, rede AP/STA, pilhas 18650, manutenção e 12 casos de troubleshooting.">
+<meta property="og:title" content="Robô UGV Beast Jetson Orin — Manual Técnico e Manutenção (CTE)">
+<meta property="og:description" content="Gestão da frota de 5 robôs UGV Beast (INV-002): rede, ROS 2 em Docker, pilhas 18650, manutenção e resolução de problemas.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A36'/%3E%3Crect x='6' y='40' width='52' height='16' rx='8' fill='%232C3B4B' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='15' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='32' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='49' cy='48' r='3' fill='%23fff'/%3E%3Crect x='11' y='26' width='42' height='14' rx='3' fill='%23E8711C' stroke='%23fff' stroke-width='2'/%3E%3Crect x='15' y='19' width='12' height='7' rx='2' fill='%234CE0F5'/%3E%3Crect x='36' y='10' width='16' height='10' rx='2.5' fill='%231F2A36' stroke='%234CE0F5' stroke-width='2'/%3E%3Ccircle cx='44' cy='15' r='2.4' fill='%23CCCC65'/%3E%3Cline x1='44' y1='20' x2='44' y2='26' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.84rem; padding: 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.topbar-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero { background: linear-gradient(135deg, #16222E 0%, #1F3A4D 100%); color: #fff; padding: 38px 24px 34px; border-bottom: 4px solid var(--teal); }
+.hero-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.badge-tech { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: rgba(30, 126, 140, 0.35); border: 1px solid rgba(114, 217, 232, 0.4); color: #9EEAF5; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+.hero h1 { margin: 0; font-size: clamp(1.9rem, 4.2vw, 2.8rem); line-height: 1.12; }
+.hero .sub { color: #9EEAF5; font-size: 1.15rem; margin: 6px 0 10px; font-weight: 600; }
+.hero .meta { color: #B8CAD9; font-size: 0.92rem; margin: 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 265px 1fr; gap: 44px; padding: 32px 24px 80px; }
+nav.toc { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow: auto; font-size: 0.88rem; border-right: 1px solid var(--line); padding-right: 16px; }
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--teal-soft); color: var(--teal-text); }
+
+main { min-width: 0; max-width: 850px; }
+section { margin-bottom: 42px; }
+section > h2 { font-size: 1.55rem; margin: 0 0 12px; color: var(--dark); border-bottom: 2px solid var(--light); padding-bottom: 6px; }
+h3 { font-size: 1.14rem; color: var(--teal-text); margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; background: var(--light); padding: 1px 5px; border-radius: 4px; }
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note { border: 1px solid; border-left-width: 5px; border-radius: 8px; padding: 12px 16px; margin: 14px 0 18px; }
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+
+.filter-input { width: 100%; font: inherit; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 8px; margin-bottom: 12px; background: var(--light); }
+.filter-input:focus { outline: none; border-color: var(--teal); background: #fff; }
+
+.btn { font: inherit; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--dark); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+
+footer { text-align: center; color: var(--grey); font-size: 0.86rem; padding: 24px 24px 96px; border-top: 1px solid var(--line); background: var(--light); }
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); transition: transform 0.15s ease, background 0.15s ease; }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+}
+@media print {
+  .topbar, nav.toc, .filter-input, .no-print, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--teal-text); }
+  .hero .meta { color: var(--grey); }
+  .hero code { background: var(--light); color: var(--dark); }
+  .layout { display: block; padding: 10px 0 0; }
+  main { max-width: none; }
+  tr, .note { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Robô UGV Beast Jetson Orin</a> &rsaquo; Manual Técnico</nav>
+    <div class="topbar-links">
+      <a href="UGV_Beast_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="UGV_Beast_Manual_Utilizador.html">Manual de Utilizador</a>
+      <a href="UGV_Beast_Quiz_Habilitacao.html">Carta de Operador</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge-tech">Área Técnica · Docentes Responsáveis &amp; Equipa CTE</span>
+      <h1>Robô UGV Beast Jetson Orin — Manual Técnico e Manutenção</h1>
+      <p class="sub">Frota (5 Unidades), Jetson Orin Nano + ESP32, ROS 2 Humble em Docker, Rede AP/STA, Pilhas 18650 e Troubleshooting</p>
+      <p class="meta">Inventário <strong>INV-002</strong> · Waveshare SKU 29231 · Armário <code>D1.4C-MF-A04</code> · Versão 1.0 · dezembro de 2026</p>
+    </div>
+    <button class="btn no-print" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice técnico">
+    <h2>Índice Técnico</h2>
+    <ul>
+      <li><a href="#t1">1. Âmbito e política de segurança</a></li>
+      <li><a href="#t2">2. Arquitetura Hardware &amp; Software</a></li>
+      <li><a href="#t3">3. Frota, Rede e Credenciais</a>
+        <ul>
+          <li><a href="#t3-1">3.1 Numeração dos 5 robôs</a></li>
+          <li><a href="#t3-2">3.2 Hotspot (AP) vs Rede da escola (STA)</a></li>
+          <li><a href="#t3-3">3.3 Modo ROS 2 vs Painel Web</a></li>
+        </ul>
+      </li>
+      <li><a href="#t4">4. Manutenção preventiva</a>
+        <ul>
+          <li><a href="#t4-1">4.1 Pilhas 18650 e férias</a></li>
+          <li><a href="#t4-2">4.2 Sistema, sensores e lagartas</a></li>
+        </ul>
+      </li>
+      <li><a href="#t5">5. Matriz de Troubleshooting (12 casos)</a></li>
+      <li><a href="#t6">6. Emergência e protocolo de avarias</a></li>
+      <li><a href="#t7">7. Ficha técnica de manutenção</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="t1">
+      <h2>1. Âmbito e política de segurança</h2>
+      <p>Este guia técnico destina-se aos <strong>docentes responsáveis pelo CTE e equipa de apoio informático</strong>. Centraliza a administração dos <strong>5 robôs Robô AI UGV Beast PT Jetson Orin (ROS 2)</strong> registados com o código <code>INV-002</code> (Waveshare SKU <code>29231</code>, armário <code>D1.4C-MF-A04</code>).</p>
+      <!-- CONFIRMAR: o inventário (folha «A conferir») assinala diferença entre o total (5) e a soma por locais (6: Estúdio SC - LMAS 3, TEC1 2, Oficinas 1). Confirmar contagem e local de arrumação. -->
+      <aside class="note danger"><strong>Política de Credenciais (Portal Online):</strong> As palavras-passe do hotspot <code>AccessPopup</code>, do utilizador <code>jetson</code> do Ubuntu, do <code>root</code> do contentor ROS 2 e da rede Wi-Fi da escola <strong>nunca devem ser publicadas</strong> nestas páginas web. Recomenda-se alterar as palavras-passe de fábrica e entregá-las aos docentes em papel ou na plataforma interna.</aside>
+    </section>
+
+    <section id="t2">
+      <h2>2. Arquitetura Hardware &amp; Software</h2>
+      <div class="tw">
+        <table>
+          <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+          <thead><tr><th>Camada</th><th>Detalhe</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Computador superior</th><td><strong>NVIDIA Jetson Orin Nano 4 GB</strong> · Ubuntu 22.04 · utilizador <code>jetson</code> · área de trabalho <code>/home/jetson/ugv_ws</code> · aplicação principal <code>app.py</code> (Flask, porta <code>5000</code>) iniciada pelo <code>crontab</code> (<code>@reboot</code>) · JupyterLab (porta <code>8888</code>).</td></tr>
+            <tr><th scope="row">ROS 2</th><td><strong>ROS 2 Humble</strong> dentro de contentor <strong>Docker</strong>, iniciado por <code>ros2_humble.sh</code>; SSH do contentor na porta <code>23</code> (utilizador <code>root</code>); área <code>/home/ws/ugv_ws</code> com os pacotes <code>ugv_bringup</code>, <code>ugv_tools</code>, <code>ugv_nav</code>, <code>explore_lite</code>.</td></tr>
+            <tr><th scope="row">Controlador inferior</th><td><strong>ESP32</strong>: PID dos 2 motores com encoders, IMU, ecrã OLED, servos ST3215 do pan-tilt e saídas para LED; recebe comandos JSON por porta série do Jetson.</td></tr>
+            <tr><th scope="row">Sensores</th><td>LiDAR <strong>D500 360°</strong> (USB) · <strong>OAK-D Lite</strong> (USB, profundidade estéreo + IA) · câmara grande-angular 5 MP (USB) no pan-tilt 2 DOF.</td></tr>
+            <tr><th scope="row">Energia</th><td>Módulo <strong>UPS 3S</strong> com 3 × 18650 (12,6 V cheio) · carregador <strong>12,6 V 2 A</strong> · uso durante a carga · LED de polaridade invertida.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="t3">
+      <h2>3. Frota, Rede e Credenciais</h2>
+
+      <h3 id="t3-1">3.1 Numeração dos 5 robôs</h3>
+      <ul>
+        <li>Numerar exteriormente cada robô de <code>1</code> a <code>5</code> (chassis e carregador) e registar o número de série do Jetson e o endereço MAC Wi-Fi na ficha da secção 7.</li>
+        <li>Mudar o <em>hostname</em> de cada Jetson (ex.: <code>ugv-beast-01</code>) para facilitar a identificação na rede da escola.</li>
+      </ul>
+
+      <h3 id="t3-2">3.2 Hotspot (AP) vs Rede da escola (STA)</h3>
+      <ul>
+        <li><strong>Modo AP (fábrica):</strong> cada robô cria o hotspot <code>AccessPopup</code> com IP fixo <code>192.168.50.5</code>. Com 5 robôs na mesma sala, as 5 redes têm o mesmo nome: <strong>recomenda-se identificar cada uma</strong> (SSID com o número do robô) ou usar STA.</li>
+        <li><strong>Modo STA:</strong> para ligar a uma rede conhecida, parar a tarefa AccessPopup e desinstalá-la com o <code>installconfig.sh</code>, e depois executar <code>sudo nmcli d wifi connect &lt;ssid&gt; password &lt;palavra-passe&gt;</code>. O OLED passa a mostrar o IP atribuído (reservar IP fixo no DHCP).</li>
+        <li>Para voltar ao modo AP, reinstalar o AccessPopup com o mesmo script.</li>
+      </ul>
+      <!-- CONFIRMAR: registar aqui o modo escolhido pelo CTE (AP com SSID numerado ou STA na rede da escola) e os IPs reservados de cada robô. -->
+
+      <h3 id="t3-3">3.3 Modo ROS 2 vs Painel Web</h3>
+      <p>O ESP32 só aceita um programa de cada vez. Para aulas de ROS 2 é preciso parar <code>app.py</code> (<code>top</code> → <code>kill -9 &lt;PID&gt;</code>). Para um robô dedicado só a ROS 2, comentar com <code>#</code> a linha <code>@reboot … app.py &gt;&gt; ~/ugv.log 2&gt;&amp;1</code> em <code>crontab -e</code> e reiniciar. <strong>Atenção:</strong> sem <code>app.py</code>, o OLED e o painel <code>:5000</code> deixam de mostrar informação — documente na ficha o modo de cada robô.</p>
+    </section>
+
+    <section id="t4">
+      <h2>4. Manutenção preventiva</h2>
+
+      <h3 id="t4-1">4.1 Pilhas 18650 e períodos de férias</h3>
+      <ul>
+        <li>Usar sempre <strong>3 pilhas iguais</strong> (mesma marca, lote e idade), ≥ 2200 mAh e descarga 4C; trocar as 3 em conjunto.</li>
+        <li>Inspecionar mensalmente o invólucro das pilhas (rasgos, amolgadelas, oxidação) e retirar de serviço as que aquecem anormalmente.</li>
+        <li>Antes de férias longas: carregar a cerca de 50–60 %, <strong>retirar as pilhas</strong> do robô e guardá-las num recipiente não inflamável, em local fresco e seco.</li>
+      </ul>
+
+      <h3 id="t4-2">4.2 Sistema, sensores e lagartas</h3>
+      <ul>
+        <li>Limpar mensalmente a janela do LiDAR e as lentes (pan-tilt e OAK-D Lite) com <strong>pano de microfibra seco</strong>; remover cabelos e fios das lagartas e rodas.</li>
+        <li>Verificar o aperto dos parafusos do pan-tilt e das calhas e o encaixe dos cabos USB internos após quedas ou choques.</li>
+        <li>Manter os 5 Jetsons com a mesma versão de software (repositórios <code>ugv_jetson</code> / <code>ugv_ws</code>); criar uma imagem de cópia de segurança do armazenamento de um robô configurado para reposição rápida.</li>
+        <li>No fim de cada período, apagar mapas e ficheiros de alunos antigos em <code>/home/ws/ugv_ws/src/ugv_main/ugv_nav/maps</code> e nas pastas do JupyterLab.</li>
+      </ul>
+    </section>
+
+    <section id="t5">
+      <h2>5. Matriz de resolução de problemas (Troubleshooting)</h2>
+      <p>Filtre rapidamente pelo sintoma observado em aula:</p>
+      <input type="search" class="filter-input" id="tsFilter" placeholder="Pesquisar sintoma (ex.: OLED, hotspot, 5000, SSH, RViz, LiDAR, pilhas, câmara, reinicia)...">
+      <div class="tw">
+        <table id="tsTable">
+          <colgroup><col style="width:5%"><col style="width:24%"><col style="width:28%"><col style="width:43%"></colgroup>
+          <thead><tr><th>#</th><th>Sintoma</th><th>Causas Prováveis</th><th>Solução Passo a Passo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td><strong>Não liga (tudo apagado)</strong></td><td>Interruptor em OFF, pilhas descarregadas/mal encaixadas ou proteção do UPS ativa após descarga profunda.</td><td>Confirmar 3 pilhas 18650 e polaridade (LED do módulo apagado), ligar o carregador 12,6 V 2 A alguns minutos para reativar o UPS e tentar de novo.</td></tr>
+            <tr><td><strong>2</strong></td><td><strong>LED do módulo de pilhas aceso</strong></td><td>Pelo menos uma pilha 18650 invertida.</td><td><strong>Não carregar nem ligar.</strong> Retirar as 3 pilhas, corrigir a polaridade e inspecionar se alguma aqueceu ou ficou danificada (retirar de serviço).</td></tr>
+            <tr><td><strong>3</strong></td><td><strong>OLED sem IP após 2 min</strong></td><td>Aplicação principal desativada no <code>crontab</code>, falha no AccessPopup ou robô em STA numa rede indisponível.</td><td>Ligar monitor HDMI/teclado ou cabo Ethernet, verificar <code>crontab -e</code> (linha <code>@reboot … app.py</code> sem <code>#</code>) e o estado do AccessPopup; reiniciar com <code>sudo reboot</code>.</td></tr>
+            <tr><td><strong>4</strong></td><td><strong>Hotspot AccessPopup não aparece</strong></td><td>Robô ligado a uma rede conhecida (STA) ou AccessPopup desinstalado.</td><td>Ler a linha W do OLED; se STA, ligar o portátil a essa rede. Para voltar ao modo AP, reinstalar o AccessPopup com o script <code>installconfig.sh</code> do repositório oficial.</td></tr>
+            <tr><td><strong>5</strong></td><td><strong>Painel :5000 não abre</strong></td><td>Aplicação principal parada (uso de ROS 2), endereço sem porta ou portátil noutra rede.</td><td>Usar <code>http://IP:5000</code>; se foi usado ROS 2, reiniciar o robô para relançar a aplicação.</td></tr>
+            <tr><td><strong>6</strong></td><td><strong>Robô não anda / anda aos soluços</strong></td><td>Tensão baixa (&lt; ~10,5 V), ESP32 ocupado por dois programas, bringup não lançado ou lagarta presa.</td><td>Carregar pilhas, garantir um único programa a controlar o ESP32 (painel web <em>ou</em> ROS 2), lançar <code>bringup_lidar.launch.py</code> e inspecionar as lagartas.</td></tr>
+            <tr><td><strong>7</strong></td><td><strong>SSH porta 23 recusado</strong></td><td>Contentor ROS 2 não iniciado ou SSH do contentor não ativo.</td><td><code>cd /home/jetson/ugv_ws</code> → <code>./ros2_humble.sh</code> → opção <code>1</code>; usar porta 23 (contentor) e não 22 (Ubuntu).</td></tr>
+            <tr><td><strong>8</strong></td><td><strong>RViz sem modelo correto</strong></td><td>Variável <code>UGV_MODEL</code> com outro robô.</td><td>Parar com <code>Ctrl+C</code>, <code>export UGV_MODEL=ugv_beast</code>, <code>source ~/.bashrc</code> e relançar.</td></tr>
+            <tr><td><strong>9</strong></td><td><strong>LiDAR sem pontos</strong></td><td>LiDAR tapado, cabo USB solto ou bringup sem LiDAR.</td><td>Usar <code>bringup_lidar.launch.py</code>, verificar <code>ros2 topic list</code> (tópico <code>/scan</code>), limpar a janela do LiDAR e reencaixar o cabo com o robô desligado.</td></tr>
+            <tr><td><strong>10</strong></td><td><strong>Câmara/OAK-D sem imagem</strong></td><td>Dispositivo ocupado por outro notebook/nó ou cabo USB solto.</td><td>Fechar kernels JupyterLab e nós ROS 2 que usam a câmara, reiniciar o robô e verificar <code>ls /dev/video*</code>.</td></tr>
+            <tr><td><strong>11</strong></td><td><strong>Reinícios sozinho / bateria curta</strong></td><td>Pilhas envelhecidas, de baixa descarga ou desequilibradas; picos do Jetson + LiDAR + LED.</td><td>Trocar as 3 pilhas em conjunto (≥ 2200 mAh, 4C, mesmo lote), usar a carregar em tarefas paradas e desligar o projetor LED quando não é preciso.</td></tr>
+            <tr><td><strong>12</strong></td><td><strong>Jetson lento ou quente</strong></td><td>Muitos nós/notebooks abertos, RViz a correr no próprio Jetson, ventilação tapada.</td><td>Fechar processos desnecessários (<code>top</code>), correr o RViz no PC (X11/ROS 2 em rede), desobstruir a ventoinha e evitar sol direto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="t6">
+      <h2>6. Emergência e protocolo de avarias</h2>
+      <aside class="note danger"><strong>Critérios de Retirada Imediata de Serviço:</strong> Pare o robô, encerre o Jetson (se possível), desligue o interruptor e identifique o n.º do robô (1–5) se detetar:
+        <ul style="margin:6px 0 0">
+          <li><strong>Pilha 18650 quente, inchada, amolgada, com invólucro rasgado ou cheiro a queimado</strong> (retirar as pilhas para recipiente não inflamável);</li>
+          <li>LED do módulo de pilhas aceso que não apaga depois de corrigir a polaridade;</li>
+          <li>Queda da mesa, lagarta saída, pan-tilt partido ou servo que vibra/aquece;</li>
+          <li>Jetson que não arranca após 2 encerramentos corretos ou sistema de ficheiros corrompido.</li>
+        </ul>
+      </aside>
+      <p>Não abra o módulo UPS nem misture pilhas de lotes diferentes. Peças e pilhas de substituição devem seguir a especificação oficial Waveshare.</p>
+    </section>
+
+    <section id="t7">
+      <h2>7. Ficha técnica de inspeção e manutenção (<code>INV-002</code>)</h2>
+      <p>Recomenda-se uma inspeção periódica aos 5 robôs no armário <code>D1.4C-MF-A04</code>:</p>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Responsável</th><th>Robôs Verificados (1–5)</th><th>Pilhas 18650 (Estado / Tensão)</th><th>LiDAR / Câmaras / Lagartas</th><th>Modo de rede / Software / Observações</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual Técnico Robô UGV Beast Jetson Orin (<code>INV-002</code>) · Uso interno para docentes responsáveis e apoio técnico.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var inp = document.getElementById("tsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tsTable tbody tr"));
+  if (inp) {
+    inp.addEventListener("input", function() {
+      var q = (inp.value || "").trim().toLowerCase();
+      rows.forEach(function(r) {
+        r.style.display = (!q || r.textContent.toLowerCase().indexOf(q) !== -1) ? "" : "none";
+      });
+    });
+  }
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

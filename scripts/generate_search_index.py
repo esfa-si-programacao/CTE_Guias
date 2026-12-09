@@ -131,6 +131,14 @@ EQUIPMENTS = [
         "color": "blue",
         "synonyms": "sony hxr-mc2500 mc2500 camara ombro shoulder mount video filmar avchd full hd 1080 50p memoria interna 32gb sd relay simul mts stream led integrado 5500k anel manual peaking wb set hdmi bnc microfone 3.5mm mi shoe bateria np-f570 tripe inv-231",
     },
+    {
+        "dir": "UGV_Beast_Jetson_Orin",
+        "key": "ugvbeast",
+        "name": "Robô UGV Beast Jetson Orin",
+        "cat": "robotica",
+        "color": "",
+        "synonyms": "robo robot ugv beast waveshare lagartas rover jetson orin nano ros 2 ros2 humble docker lidar d500 slam mapa navegacao nav2 rviz gazebo oak-d lite profundidade pan-tilt oled ip accesspopup hotspot jupyterlab 5000 8888 pilhas 18650 ups carregador 12.6v esp32 inv-002",
+    },
 ]
 
 # Expansões de género e sinónimos comuns para melhorar pesquisas em português do dia a dia

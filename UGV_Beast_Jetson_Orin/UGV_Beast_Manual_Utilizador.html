@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô UGV Beast Jetson Orin — Manual de Utilizador (CTE)</title>
+<meta name="description" content="Manual de utilizador do Robô AI UGV Beast PT Jetson Orin com ROS 2 Humble (INV-002): segurança, pilhas 18650, OLED, painel web, JupyterLab, ROS 2, LiDAR, SLAM, navegação e 5 projetos.">
+<meta property="og:title" content="Robô UGV Beast Jetson Orin — Manual de Utilizador e Projetos ROS 2 (CTE)">
+<meta property="og:description" content="Preparar, conduzir, programar em ROS 2 e devolver em segurança o robô de lagartas UGV Beast PT Jetson Orin (INV-002).">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A36'/%3E%3Crect x='6' y='40' width='52' height='16' rx='8' fill='%232C3B4B' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='15' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='32' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='49' cy='48' r='3' fill='%23fff'/%3E%3Crect x='11' y='26' width='42' height='14' rx='3' fill='%23E8711C' stroke='%23fff' stroke-width='2'/%3E%3Crect x='15' y='19' width='12' height='7' rx='2' fill='%234CE0F5'/%3E%3Crect x='36' y='10' width='16' height='10' rx='2.5' fill='%231F2A36' stroke='%234CE0F5' stroke-width='2'/%3E%3Ccircle cx='44' cy='15' r='2.4' fill='%23CCCC65'/%3E%3Cline x1='44' y1='20' x2='44' y2='26' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --bg: #fff;
+  --text: #1F2A36;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.84rem; padding: 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.topbar-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+
+header.hero { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; padding: 40px 24px 36px; border-bottom: 4px solid var(--acc); }
+.hero-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 32px; justify-content: space-between; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; }
+.hero .sub { color: #FFB37B; font-size: 1.3rem; font-weight: 600; margin: 6px 0 12px; }
+.hero .kit { color: #C2D1E0; margin: 0; font-size: 0.96rem; }
+.hero .ver { color: #8FA3B5; font-size: 0.85rem; margin: 6px 0 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.hero-art { width: 142px; flex-shrink: 0; }
+
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 270px 1fr; gap: 44px; padding: 32px 24px 80px; }
+nav.toc { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow: auto; font-size: 0.88rem; border-right: 1px solid var(--line); padding-right: 16px; }
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--light); color: var(--acc-text); }
+
+main { min-width: 0; max-width: 840px; }
+section { margin-bottom: 42px; }
+section > h2 { font-size: 1.6rem; margin: 0 0 12px; padding-top: 8px; color: var(--dark); border-bottom: 2px solid var(--light); padding-bottom: 6px; }
+h3 { font-size: 1.18rem; color: var(--acc-text); margin: 26px 0 8px; }
+h4 { font-size: 1rem; color: var(--teal-text); margin: 16px 0 6px; }
+main a { color: var(--teal-text); font-weight: 600; }
+main a:hover { color: var(--acc-text); }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; background: var(--light); padding: 1px 5px; border-radius: 4px; }
+
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+
+.note { border: 1px solid; border-left-width: 5px; border-radius: 8px; padding: 12px 16px; margin: 14px 0 18px; }
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+
+.proj-card { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 18px; margin: 14px 0 18px; background: #FAFBFD; }
+.proj-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.proj-head h3 { margin: 0; font-size: 1.06rem; color: var(--dark); }
+.proj-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lvl { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-text); }
+.lvl.inter { background: var(--acc-soft); color: var(--acc-text); }
+.lvl.adv { background: #F4ECF7; color: #5B2C6F; }
+
+.code-wrap { position: relative; margin: 12px 0 18px; }
+pre { background: #1B2430; color: #EBF1F7; padding: 16px 18px; border-radius: 9px; overflow-x: auto; font: 0.88rem/1.5 ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; margin: 0; }
+.copy-btn { position: absolute; top: 10px; right: 10px; font: inherit; font-size: 0.78rem; font-weight: 600; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+.copy-btn:hover { background: var(--acc); border-color: var(--acc); }
+
+ul.check { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+ul.check li { margin: 0; }
+ul.check label { display: flex; gap: 10px; align-items: flex-start; background: var(--light); border-radius: 8px; padding: 10px 12px; cursor: pointer; height: 100%; border: 1px solid var(--line); }
+ul.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+ul.check input:checked + span { color: var(--grey); text-decoration: line-through; }
+
+button.reset { font: inherit; font-size: 0.88rem; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 7px 13px; cursor: pointer; margin: 6px 8px 14px 0; }
+button.reset:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+
+.hint { color: var(--grey); font-size: 0.9rem; }
+footer { text-align: center; color: var(--grey); font-size: 0.86rem; padding: 24px 24px 96px; border-top: 1px solid var(--line); background: var(--light); }
+footer a { color: var(--teal-text); font-weight: 600; }
+
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); transition: transform 0.15s ease, background 0.15s ease; }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+  .hero-art { width: 104px; }
+  ul.check { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .hero-art { display: none; } }
+@media print {
+  .topbar, nav.toc, button.reset, .copy-btn, .hint, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--acc-text); }
+  .hero .kit, .hero .ver { color: var(--grey); }
+  .hero code { background: var(--light); color: var(--dark); }
+  .layout { display: block; padding: 12px 0 0; }
+  main { max-width: none; }
+  h2, h3 { break-after: avoid; }
+  tr, .note, .proj-card { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Robô UGV Beast Jetson Orin</a> &rsaquo; Manual de Utilizador</nav>
+    <div class="topbar-links">
+      <a href="UGV_Beast_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="UGV_Beast_Quiz_Habilitacao.html">Carta de Operador</a>
+      <a href="UGV_Beast_Manual_Tecnico.html">Manual Técnico</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Robô AI UGV Beast PT Jetson Orin</h1>
+      <p class="sub">Manual de Utilizador e Programação (Painel Web, JupyterLab &amp; ROS 2 Humble)</p>
+      <p class="kit">Waveshare SKU 29231 · Inventário CTE <strong>INV-002</strong> (5 unidades · Armário <code>D1.4C-MF-A04</code>)</p>
+      <p class="ver">Centro Tecnológico Especializado (CTE) Informático · Versão 1.0 · dezembro de 2026</p>
+    </div>
+    <svg viewBox="0 0 140 110" aria-hidden="true" class="hero-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="8" y="72" width="124" height="28" rx="14" fill="#2C3B4B" stroke="#fff" stroke-width="2.4"/>
+        <circle cx="24" cy="86" r="7" stroke="#fff" stroke-width="2"/><circle cx="52" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="70" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="88" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="116" cy="86" r="7" stroke="#fff" stroke-width="2"/>
+        <rect x="18" y="46" width="104" height="26" rx="6" fill="#E8711C" stroke="#fff" stroke-width="2.4"/>
+        <rect x="26" y="52" width="26" height="12" rx="2" fill="#1F2A36" stroke="#4CE0F5" stroke-width="1.6"/>
+        <rect x="30" y="34" width="24" height="12" rx="4" fill="rgba(76,224,245,0.35)" stroke="#4CE0F5" stroke-width="2.2"/>
+        <line x1="88" y1="46" x2="88" y2="30" stroke="#fff" stroke-width="3"/>
+        <rect x="72" y="12" width="34" height="18" rx="4" fill="#1F2A36" stroke="#fff" stroke-width="2.4"/>
+        <circle cx="96" cy="21" r="5" stroke="#4CE0F5" stroke-width="2.2"/>
+        <circle cx="79" cy="21" r="2.6" fill="#CCCC65" stroke="none"/>
+    </svg>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice">
+    <h2>Índice</h2>
+    <ul>
+      <li><a href="#s1">1. Sobre este manual</a></li>
+      <li><a href="#s2">2. Conhecer o UGV Beast</a>
+        <ul>
+          <li><a href="#s2-1">2.1 Conteúdo do kit INV-002</a></li>
+          <li><a href="#s2-2">2.2 Anatomia do robô</a></li>
+          <li><a href="#s2-3">2.3 Especificações técnicas</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">3. Regras de segurança em sala</a></li>
+      <li><a href="#s4">4. Pilhas, ligar e ecrã OLED</a>
+        <ul>
+          <li><a href="#s4-1">4.1 Pilhas 18650 e carga</a></li>
+          <li><a href="#s4-2">4.2 Ligar e ler o OLED</a></li>
+          <li><a href="#s4-3">4.3 Rede: hotspot (AP) ou escola (STA)</a></li>
+        </ul>
+      </li>
+      <li><a href="#s5">5. Painel web e JupyterLab</a></li>
+      <li><a href="#s6">6. Entrar no ROS 2 Humble</a>
+        <ul>
+          <li><a href="#s6-1">6.1 Parar a aplicação principal</a></li>
+          <li><a href="#s6-2">6.2 Contentor ROS 2 e SSH</a></li>
+          <li><a href="#s6-3">6.3 Conduzir: teclado e comando</a></li>
+        </ul>
+      </li>
+      <li><a href="#s7">7. LiDAR, mapas e navegação</a>
+        <ul>
+          <li><a href="#s7-1">7.1 Ver o robô e o LiDAR no RViz</a></li>
+          <li><a href="#s7-2">7.2 Criar e guardar um mapa SLAM</a></li>
+          <li><a href="#s7-3">7.3 Navegação autónoma e Gazebo</a></li>
+        </ul>
+      </li>
+      <li><a href="#s8">8. 5 Projetos progressivos</a>
+        <ul>
+          <li><a href="#s8-python">Projeto 5: Nó ROS 2 em Python</a></li>
+          <li><a href="#s8-inter">Ideias interdisciplinares</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">9. Encerrar, devolver e registar</a>
+        <ul>
+          <li><a href="#s9-1">9.1 Checklist interativa</a></li>
+          <li><a href="#s9-2">9.2 Registo de requisições</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="s1">
+      <h2>1. Sobre este manual</h2>
+      <p>Este manual explica como preparar, conduzir em segurança, programar (pelo <strong>painel web</strong>, em <strong>Python no JupyterLab</strong> ou em <strong>ROS 2 Humble</strong>) e devolver o <strong>Robô AI UGV Beast PT Jetson Orin</strong> do CTE Informático, registado com o inventário <code>INV-002</code> (5 unidades, armário <code>D1.4C-MF-A04</code>).</p>
+      <p>Destina-se a <strong>professores e alunos</strong> de programação, robótica e inteligência artificial, sobretudo do ensino secundário e profissional. Para a gestão da rede Wi-Fi, do contentor Docker do ROS 2, das pilhas 18650, de atualizações e de troubleshooting aprofundado, consulte o <a href="UGV_Beast_Manual_Tecnico.html">Manual Técnico do UGV Beast</a>.</p>
+      <aside class="note info"><strong>Antes da primeira utilização:</strong> Recomenda-se que todos os alunos concluam a <a href="UGV_Beast_Quiz_Habilitacao.html">Carta de Operador</a> e façam os primeiros testes com o robô <strong>parado ou levantado do chão</strong> (pan-tilt, luzes e câmara) antes de o pôr a andar.</aside>
+    </section>
+
+    <section id="s2">
+      <h2>2. Conhecer o UGV Beast</h2>
+
+      <h3 id="s2-1">2.1 Conteúdo do kit (<code>INV-002</code>)</h3>
+      <p>Ao requisitar um robô no armário <code>D1.4C-MF-A04</code>, confirme a presença dos componentes:</p>
+      <!-- CONFIRMAR: confirmar se os 5 kits incluem comando sem fios (gamepad) com recetor USB e se cada robô tem número exterior (1 a 5). -->
+      <ol>
+        <li><strong>Robô UGV Beast PT</strong> (chassis de lagartas em alumínio) com <strong>Jetson Orin Nano 4 GB</strong>, LiDAR <strong>D500</strong>, câmara de profundidade <strong>OAK-D Lite</strong>, câmara grande-angular no <strong>pan-tilt</strong> e projetor LED.</li>
+        <li><strong>3 pilhas 18650</strong> no módulo UPS do chassis (recomendado ≥ 2200 mAh e descarga 4C).</li>
+        <li><strong>Carregador 12,6 V 2 A</strong> (ficha EU).</li>
+        <li><strong>Comando sem fios com recetor USB</strong> (se requisitado) e cabos USB de acessórios.</li>
+      </ol>
+
+      <h3 id="s2-2">2.2 Anatomia do robô</h3>
+      <div class="tw">
+        <table>
+          <colgroup><col style="width:28%"><col style="width:72%"></colgroup>
+          <thead><tr><th>Zona</th><th>Componentes e Função</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Topo (Pan-Tilt)</th><td>Suporte <strong>pan-tilt de 2 eixos</strong> (servos de barramento ST3215, 360° na horizontal) com <strong>câmara grande-angular de 5 MP</strong> e <strong>projetor LED</strong> de alta luminosidade. Calhas Picatinny para acessórios.</td></tr>
+            <tr><th scope="row">Topo (Sensores)</th><td><strong>LiDAR D500 360°</strong> (mapas 2D e deteção de obstáculos) e câmara de profundidade <strong>OAK-D Lite</strong> (mapas 3D e visão estéreo).</td></tr>
+            <tr><th scope="row">Interior / Computador</th><td><strong>NVIDIA Jetson Orin Nano 4 GB</strong> (Ubuntu 22.04, ROS 2 Humble, IA com GPU) ligado ao controlador inferior <strong>ESP32</strong> (motores, encoders, IMU, OLED, servos e luzes).</td></tr>
+            <tr><th scope="row">Lateral / Traseira</th><td><strong>Interruptor de energia</strong>, <strong>ecrã OLED</strong> com IP e portas, conector de carga <strong>12,6 V</strong> e portas USB/Ethernet do Jetson.</td></tr>
+            <tr><th scope="row">Base</th><td><strong>Módulo UPS 3S</strong> com suporte para <strong>3 pilhas 18650</strong> (LED de aviso de polaridade) e 2 motores com encoders a mover as <strong>lagartas</strong> (rotação no próprio lugar).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s2-3">2.3 Especificações técnicas principais</h3>
+      <div class="tw">
+        <table>
+          <colgroup><col style="width:36%"><col style="width:64%"></colgroup>
+          <thead><tr><th>Característica</th><th>Especificação Oficial (UGV Beast PT Jetson Orin ROS2 Kit)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Peso e dimensões</th><td><strong>~2,9 kg</strong> (com Jetson Orin Nano) · <strong>196 × 231 × 286 mm</strong> · altura ao solo 26 mm</td></tr>
+            <tr><th scope="row">Mobilidade</th><td>Lagartas com 2 rodas motrizes e motores com encoders (controlo PID) · <strong>raio de viragem 0</strong> (roda no próprio lugar)</td></tr>
+            <tr><th scope="row">Computação</th><td><strong>Jetson Orin Nano 4 GB</strong> + <strong>ESP32</strong> · Ubuntu 22.04 · <strong>ROS 2 Humble</strong> (Docker) · Flask · JupyterLab · Gazebo</td></tr>
+            <tr><th scope="row">Sensores</th><td>LiDAR <strong>D500 360°</strong> · <strong>OAK-D Lite</strong> (profundidade) · câmara <strong>5 MP</strong> grande-angular · IMU</td></tr>
+            <tr><th scope="row">Energia</th><td>Módulo UPS 3S · <strong>3 × 18650</strong> (não incluídas) · carregador <strong>12,6 V 2 A</strong> · pode ser usado enquanto carrega</td></tr>
+            <tr><th scope="row">Rede e acesso</th><td>Hotspot <code>AccessPopup</code> → IP <code>192.168.50.5</code> · painel web porta <code>5000</code> · JupyterLab porta <code>8888</code> · SSH contentor ROS 2 porta <code>23</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s3">
+      <h2>3. Regras de segurança em sala de aula</h2>
+      <aside class="note danger"><strong>Robô pesado e com lagartas:</strong> Com quase 3 kg, o UGV Beast pode magoar pés e dedos, partir-se numa queda e prender cabos ou cabelos nas lagartas. Cumpra rigorosamente as 6 regras abaixo em todas as aulas.</aside>
+      <ol>
+        <li><strong>Pilhas 18650 com a polaridade certa:</strong> Coloque as 3 pilhas respeitando o <strong>+ e −</strong> do suporte. Se o LED do módulo acender, há uma pilha invertida: <strong>não ligue nem carregue</strong> e corrija primeiro.</li>
+        <li><strong>Só no chão e numa zona delimitada:</strong> Reserve uma área de pelo menos <strong><code>2 m × 2 m</code></strong> livre de mochilas, cabos e pés, longe de escadas e degraus. <strong>Nunca</strong> ponha o robô a andar em cima de mesas.</li>
+        <li><strong>Velocidade baixa e alguém pronto a parar:</strong> Comece sempre com a velocidade mínima. Um colega fica responsável por parar (botão parar no painel, tecla <code>K</code> no teclado, ou <code>Ctrl+C</code> no programa).</li>
+        <li><strong>Mãos longe das lagartas e do pan-tilt:</strong> Levante o robô apenas pelo chassis e com ele parado. Não force o pan-tilt com a mão: os servos podem partir.</li>
+        <li><strong>Encerrar o Jetson antes de desligar:</strong> Desligar o interruptor com o Ubuntu a correr pode corromper o sistema. Use <code>sudo shutdown -h now</code> (ou encerre no JupyterLab), espere que o OLED apague e só depois desligue o interruptor.</li>
+        <li><strong>Sem líquidos nem pancadas:</strong> O robô <strong>não é à prova de água</strong> nem resiste a quedas. Use-o só em interiores secos, sem rampas íngremes, e nunca empurre o robô contra paredes.</li>
+      </ol>
+    </section>
+
+    <section id="s4">
+      <h2>4. Pilhas, ligar e ecrã OLED</h2>
+
+      <h3 id="s4-1">4.1 Pilhas 18650 e carregamento</h3>
+      <ol>
+        <li>Com o interruptor em <strong>OFF</strong>, abra o suporte de pilhas na base e coloque <strong>3 pilhas 18650 iguais</strong> (mesma marca, capacidade e idade), respeitando o <strong>+ / −</strong>.</li>
+        <li>Confirme que o <strong>LED do módulo de pilhas está apagado</strong> (aceso = pilha invertida, perigo).</li>
+        <li>Na primeira utilização, ligue o <strong>carregador 12,6 V 2 A</strong> para ativar o módulo UPS.</li>
+        <li>O robô pode ser usado <strong>enquanto carrega</strong> (função UPS), útil para programar ou mapear com o robô parado.</li>
+        <li>Carregue sempre numa superfície não inflamável, sem tapar o robô, e retire o carregador quando o LED ficar verde.</li>
+      </ol>
+
+      <h3 id="s4-2">4.2 Ligar o robô e ler o ecrã OLED</h3>
+      <ol>
+        <li>Pouse o robô no chão, com as lagartas livres, e coloque o interruptor em <strong>ON</strong>.</li>
+        <li>Aguarde <strong>1 a 2 minutos</strong>: o Jetson arranca o Ubuntu e a aplicação principal.</li>
+        <li>O ecrã OLED mostra 4 linhas:</li>
+      </ol>
+      <div class="tw">
+        <table>
+          <colgroup><col style="width:22%"><col style="width:40%"><col style="width:38%"></colgroup>
+          <thead><tr><th>Linha do OLED</th><th>Significado</th><th>Exemplo</th></tr></thead>
+          <tbody>
+            <tr><td><strong>E</strong></td><td>Endereço IP por cabo Ethernet</td><td><code>No Ethernet</code> se não houver cabo</td></tr>
+            <tr><td><strong>W</strong></td><td>Endereço IP Wi-Fi</td><td><code>192.168.50.5</code> em hotspot (AP)</td></tr>
+            <tr><td><strong>F / J</strong></td><td>Portas do painel web e do JupyterLab</td><td><code>5000</code> e <code>8888</code></td></tr>
+            <tr><td><strong>4.ª linha</strong></td><td>Modo de rede, tempo de utilização e sinal</td><td><code>AP</code> ou <code>STA</code> com RSSI em dBm</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s4-3">4.3 Rede: hotspot do robô (AP) ou rede da escola (STA)</h3>
+      <ul>
+        <li><strong>Modo AP (hotspot, uso normal em aula):</strong> o robô cria a rede Wi-Fi <code>AccessPopup</code>. Ligue o portátil a essa rede (palavra-passe dada pelo professor/CTE) e use o IP <code>192.168.50.5</code>.</li>
+        <li><strong>Modo STA (rede da escola):</strong> se o robô já conhecer uma rede Wi-Fi configurada pelo CTE, liga-se a ela e o OLED mostra o IP atribuído. O portátil tem de estar <strong>na mesma rede</strong>.</li>
+        <li>Alterar a rede do robô é tarefa da equipa CTE (ver <a href="UGV_Beast_Manual_Tecnico.html#t3">Manual Técnico, secção 3</a>).</li>
+      </ul>
+      <!-- CONFIRMAR: confirmar se os robôs do CTE mantêm o hotspot AccessPopup de fábrica ou se foram ligados à rede Wi-Fi da escola (STA), e se as palavras-passe de fábrica foram alteradas. -->
+    </section>
+
+    <section id="s5">
+      <h2>5. Painel web e JupyterLab</h2>
+      <p>No navegador do portátil (Chrome, Edge ou Firefox), escreva o endereço com a porta indicada no OLED:</p>
+      <div class="tw">
+        <table>
+          <colgroup><col style="width:30%"><col style="width:70%"></colgroup>
+          <thead><tr><th>Endereço</th><th>Para que serve</th></tr></thead>
+          <tbody>
+            <tr><td><code>http://192.168.50.5:5000</code></td><td><strong>Painel web de controlo:</strong> vídeo em tempo real, mover o robô e o pan-tilt, ligar/desligar o projetor LED, zoom digital, fotografias e vídeo, e informação do robô (tensão das pilhas, uso do CPU). Ideal para a primeira aula.</td></tr>
+            <tr><td><code>http://192.168.50.5:8888</code></td><td><strong>JupyterLab:</strong> notebooks oficiais com tutoriais em Python (OpenCV, MediaPipe, controlo do chassis, pan-tilt, luzes), e acesso a um <strong>Terminal</strong> do Jetson.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="note info"><strong>Só uma aplicação de cada vez:</strong> A câmara e o controlador ESP32 só podem ser usados por um programa de cada vez. Antes de abrir outro notebook, use <em>Kernel → Shut Down Kernel</em>; antes de usar ROS 2, siga a secção 6.1.</aside>
+      <p>Para usar o <strong>comando sem fios</strong> com o painel web, ligue o recetor USB <strong>ao portátil</strong> (não ao Jetson) e mantenha a página <code>:5000</code> aberta.</p>
+    </section>
+
+    <section id="s6">
+      <h2>6. Entrar no ROS 2 Humble</h2>
+      <p>No UGV Beast Jetson Orin, os pacotes ROS 2 correm dentro de um <strong>contentor Docker</strong>. Como o contentor e a aplicação web usam o mesmo controlador ESP32, é preciso parar primeiro a aplicação principal.</p>
+
+      <h3 id="s6-1">6.1 Parar a aplicação principal (app.py)</h3>
+      <ol>
+        <li>Abra um Terminal no JupyterLab (<code>:8888</code>) ou entre por SSH no Jetson (porta 22).</li>
+        <li>Execute <code>top</code>, identifique a linha com o comando <code>python</code> (a aplicação principal) e anote o <strong>PID</strong>; saia com <code>Ctrl+C</code>.</li>
+        <li>Termine-a com <code>kill -9 &lt;PID&gt;</code>. O painel <code>:5000</code> deixa de funcionar até reiniciar o robô.</li>
+      </ol>
+
+      <h3 id="s6-2">6.2 Iniciar o contentor ROS 2 e ligar por SSH</h3>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" data-copy>Copiar código</button>
+<pre><code>cd /home/jetson/ugv_ws
+sudo chmod +x ros2_humble.sh remotessh.sh
+./ros2_humble.sh
+# escolher 1 para entrar no contentor e iniciar o SSH</code></pre>
+      </div>
+      <p>Depois ligue-se ao contentor por SSH (por exemplo com <strong>MobaXterm</strong>, que também mostra janelas gráficas como o RViz): anfitrião = IP do robô, <strong>porta 23</strong>, utilizador <code>root</code> e a palavra-passe fornecida pelo CTE.</p>
+
+      <h3 id="s6-3">6.3 Conduzir com o teclado ou com o comando</h3>
+      <ol>
+        <li>Num terminal, lance o chassis com LiDAR (e RViz): <code>ros2 launch ugv_bringup bringup_lidar.launch.py use_rviz:=true</code></li>
+        <li>Num <strong>segundo terminal</strong>, lance o controlo por teclado: <code>ros2 run ugv_tools keyboard_ctrl</code> — ou por comando: <code>ros2 launch ugv_tools teleop_twist_joy.launch.py</code></li>
+      </ol>
+      <div class="tw">
+        <table>
+          <colgroup><col style="width:33%"><col style="width:34%"><col style="width:33%"></colgroup>
+          <thead><tr><th>U = frente-esquerda</th><th>I = em frente</th><th>O = frente-direita</th></tr></thead>
+          <tbody>
+            <tr><td><strong>J</strong> = rodar à esquerda</td><td><strong>K = PARAR</strong></td><td><strong>L</strong> = rodar à direita</td></tr>
+            <tr><td><strong>M</strong> = trás-esquerda</td><td><strong>,</strong> = para trás</td><td><strong>.</strong> = trás-direita</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">A janela do terminal do teclado tem de estar <strong>selecionada</strong>. No comando, a tecla por baixo de <strong>R</strong> bloqueia/desbloqueia; o joystick esquerdo avança/recua e o direito vira. Feche cada nó com <code>Ctrl+C</code>.</p>
+    </section>
+
+    <section id="s7">
+      <h2>7. LiDAR, mapas e navegação</h2>
+
+      <h3 id="s7-1">7.1 Ver o robô e o LiDAR no RViz</h3>
+      <p>Com o <code>bringup_lidar</code> lançado com <code>use_rviz:=true</code>, o RViz mostra o modelo 3D do robô e os pontos do LiDAR à volta. Se aparecer outro modelo de robô, pare com <code>Ctrl+C</code> e execute:</p>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" data-copy>Copiar código</button>
+<pre><code>export UGV_MODEL=ugv_beast
+source ~/.bashrc</code></pre>
+      </div>
+
+      <h3 id="s7-2">7.2 Criar e guardar um mapa SLAM da sala</h3>
+      <ol>
+        <li>Lance o mapeamento com navegação: <code>ros2 launch ugv_nav slam_nav.launch.py use_rviz:=true</code></li>
+        <li>Conduza devagar pela sala com o teclado ou comando (secção 6.3), passando junto a todas as paredes. Em alternativa, numa <strong>sala pequena e fechada</strong>, use a exploração automática: <code>ros2 launch explore_lite explore.launch.py</code></li>
+        <li>Guarde o mapa:</li>
+      </ol>
+      <div class="code-wrap">
+        <button class="copy-btn" type="button" data-copy>Copiar código</button>
+<pre><code>cd /home/ws/ugv_ws
+chmod +x ./save_2d_gmapping_map.sh
+./save_2d_gmapping_map.sh
+# o mapa fica em src/ugv_main/ugv_nav/maps (map.pgm + map.yaml)</code></pre>
+      </div>
+
+      <h3 id="s7-3">7.3 Navegação autónoma e simulação Gazebo</h3>
+      <ul>
+        <li><strong>Navegação (Nav2):</strong> com um mapa carregado, use no RViz <em>2D Pose Estimate</em> para indicar onde está o robô e <em>Nav2 Goal</em> para escolher o destino. O robô planeia o caminho e desvia-se de obstáculos detetados pelo LiDAR.</li>
+        <li><strong>Mapas 3D:</strong> a câmara <strong>OAK-D Lite</strong> permite criar mapas 3D de profundidade (tutorial ROS 2 n.º 5 da Waveshare).</li>
+        <li><strong>Gazebo:</strong> teste mapas e navegação num robô virtual antes de usar o robô real (tutorial ROS 2 n.º 11). Ideal quando há mais grupos do que robôs.</li>
+      </ul>
+      <aside class="note warn"><strong>Navegação autónoma vigiada:</strong> Mantenha sempre alguém junto ao robô pronto a parar e retire da zona objetos baixos que o LiDAR (montado no topo) não consegue ver, como cabos e pés de cadeiras.</aside>
+    </section>
+
+    <section id="s8">
+      <h2>8. 5 Projetos progressivos em sala de aula</h2>
+      <p>Sugestão de percurso gradual — comece pelos projetos com o robô parado ou a baixa velocidade:</p>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 1 — "Inspeção Remota pelo Painel Web" (Robô Parado)</h3><div class="proj-badges"><span class="lvl">Iniciante · 20 min</span></div></div>
+        <p><strong>Tarefas:</strong> ligar ao hotspot &rarr; abrir <code>:5000</code> &rarr; mover o pan-tilt para observar a sala &rarr; ligar o projetor LED &rarr; tirar 3 fotografias de objetos indicados pelo professor &rarr; registar a tensão das pilhas.</p>
+        <p style="margin:0"><strong>Objetivo:</strong> Compreender a arquitetura cliente-servidor (navegador ↔ robô), endereços IP e portas, sem risco de movimento.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 2 — "Percurso de Cones por Teleoperação"</h3><div class="proj-badges"><span class="lvl">Iniciante · 30 min</span></div></div>
+        <p><strong>Tarefas:</strong> montar um percurso de 4 cones &rarr; conduzir pelo painel web (ou <code>keyboard_ctrl</code>) a baixa velocidade &rarr; cronometrar &rarr; repetir só com a imagem da câmara (sem olhar para o robô).</p>
+        <p style="margin:0"><strong>Objetivo:</strong> Perceber a latência do vídeo, a rotação no lugar das lagartas e a importância da paragem (tecla <code>K</code>).</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 3 — "Seguidor de Cor com OpenCV (JupyterLab)"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 45 min</span></div></div>
+        <p><strong>Lógica:</strong> abrir o notebook oficial de reconhecimento de cor &rarr; escolher a cor de um cartão &rarr; o pan-tilt segue o cartão &rarr; extensão: alterar a cor-alvo e os limites HSV.</p>
+        <p style="margin:0"><strong>Objetivo:</strong> Introduzir visão computacional (espaços de cor, máscaras, contornos) e controlo em malha fechada.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head"><h3>Projeto 4 — "Mapa SLAM da Sala e Navegação até à Porta"</h3><div class="proj-badges"><span class="lvl inter">Intermédio · 60 min</span></div></div>
+        <p><strong>Lógica:</strong> <code>slam_nav.launch.py</code> &rarr; conduzir devagar pela sala &rarr; guardar o mapa &rarr; no RViz definir <em>2D Pose Estimate</em> e enviar um <em>Nav2 Goal</em> até à porta &rarr; comparar o mapa com a planta da escola.</p>
+        <p style="margin:0"><strong>Objetivo:</strong> Compreender LiDAR, SLAM, grelhas de ocupação e planeamento de trajetórias.</p>
+      </div>
+
+      <div class="proj-card" id="s8-python">
+        <div class="proj-head"><h3>Projeto 5 — "Primeiro Nó ROS 2 em Python: Quadrado Seguro"</h3><div class="proj-badges"><span class="lvl adv">Avançado · 60–90 min</span></div></div>
+        <p>Com o <code>bringup</code> a correr, este nó publica velocidades no tópico <code>/cmd_vel</code> (note o bloco <code>try / finally</code> que envia sempre velocidade zero, mesmo com erro ou <code>Ctrl+C</code>):</p>
+        <div class="code-wrap">
+          <button class="copy-btn" type="button" data-copy>Copiar código</button>
+<pre><code>import time
+import rclpy
+from geometry_msgs.msg import Twist
+
+VEL_LINEAR = 0.10   # m/s (velocidade baixa para a sala)
+VEL_ANGULAR = 0.6   # rad/s
+
+def enviar(pub, lin, ang, segundos):
+    msg = Twist()
+    msg.linear.x = lin
+    msg.angular.z = ang
+    fim = time.time() + segundos
+    while time.time() &lt; fim:
+        pub.publish(msg)
+        time.sleep(0.1)
+
+def main():
+    rclpy.init()
+    no = rclpy.create_node("quadrado_seguro")
+    pub = no.create_publisher(Twist, "/cmd_vel", 10)
+    try:
+        for _ in range(4):
+            enviar(pub, VEL_LINEAR, 0.0, 4.0)    # ~40 cm em frente
+            enviar(pub, 0.0, VEL_ANGULAR, 2.6)   # ~90 graus
+    finally:
+        enviar(pub, 0.0, 0.0, 0.5)              # PARAR sempre
+        no.destroy_node()
+        rclpy.shutdown()
+
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+      </div>
+
+      <h3 id="s8-inter">Ideias interdisciplinares para professores</h3>
+      <ul>
+        <li><strong>Programação e Inteligência Artificial:</strong> nós e tópicos ROS 2, visão computacional com OpenCV/MediaPipe, deteção de objetos acelerada pela GPU do Jetson e controlo por linguagem natural (tutorial ROS 2 n.º 8).</li>
+        <li><strong>Matemática e Física:</strong> cinemática diferencial das lagartas, velocidade linear vs. angular, odometria, erros de medição e trigonometria nos pontos do LiDAR.</li>
+        <li><strong>Eletrónica e Sistemas:</strong> pilhas em série (3S = 12,6 V), consumo energético, comunicação série Jetson ↔ ESP32 e controlo PID dos motores.</li>
+        <li><strong>Geografia e Cartografia:</strong> comparar o mapa SLAM com a planta da escola, escalas, orientação e georreferenciação.</li>
+        <li><strong>Dias Abertos da Escola:</strong> visita guiada autónoma pelo átrio com mapa pré-gravado e transmissão de vídeo para um ecrã.</li>
+      </ul>
+    </section>
+
+    <section id="s9">
+      <h2>9. Encerrar, devolver e registar</h2>
+      <ol>
+        <li>Pare o robô (tecla <code>K</code> ou botão parar) e feche todos os nós ROS 2 e notebooks com <code>Ctrl+C</code> / <em>Shut Down Kernel</em>.</li>
+        <li>Copie os mapas e o código do grupo para o PC ou pen (o robô é partilhado por várias turmas).</li>
+        <li>Encerre o Jetson com <code>sudo shutdown -h now</code> e aguarde ~20 s até o OLED apagar.</li>
+        <li>Só depois coloque o <strong>interruptor em OFF</strong> e ligue o carregador 12,6 V 2 A.</li>
+        <li>Limpe a seco o LiDAR, as lentes e as lagartas, confirme os acessórios e arrume no armário <code>D1.4C-MF-A04</code>, avisando o CTE de quedas, choques ou ruídos anormais.</li>
+      </ol>
+
+      <h3 id="s9-1">9.1 Checklist interativa de entrega e devolução</h3>
+      <ul class="check">
+        <li><label><input type="checkbox" id="ugv-u1"><span><strong>Entrega:</strong> Kit conferido (robô, 3 pilhas 18650 sem danos, carregador, comando se requisitado) e LED do módulo de pilhas apagado.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-u2"><span><strong>Entrega:</strong> Zona de 2 × 2 m no chão preparada (sem mochilas, cabos, degraus nem mesas).</span></label></li>
+        <li><label><input type="checkbox" id="ugv-u3"><span><strong>Aula:</strong> OLED com IP confirmado, velocidade baixa e um aluno responsável por parar o robô.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-u4"><span><strong>Devolução:</strong> Programas parados, Jetson encerrado (OLED apagado) e só depois interruptor em OFF.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-u5"><span><strong>Devolução:</strong> Pilhas a carregar, LiDAR/lentes/lagartas limpos a seco e acessórios completos.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-u6"><span><strong>CTE:</strong> Reportado n.º do robô, tensão final das pilhas e qualquer queda, choque ou anomalia.</span></label></li>
+      </ul>
+      <button class="reset" type="button" id="resetChecklist">Limpar lista</button>
+      <button class="reset" type="button" onclick="window.print()">Imprimir manual / ficha</button>
+
+      <h3 id="s9-2">9.2 Registo de utilizações / requisições (<code>INV-002</code>)</h3>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Robô N.º</th><th>Professor / Turma</th><th>Sala</th><th>Tensão Final</th><th>Estado / Ocorrências</th><th>Rubrica</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">Imprima esta secção se pretender manter uma folha de registo em papel junto ao armário <code>D1.4C-MF-A04</code>.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual de Utilizador Robô UGV Beast Jetson Orin (<code>INV-002</code>) · Em caso de dúvida técnica, consulte o <a href="UGV_Beast_Manual_Tecnico.html">Manual Técnico</a>.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var KEY = "ugv-beast-user-checklist";
+  var TTL_MS = 4 * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("ul.check input"));
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+    });
+  });
+  var resetBtn = document.getElementById("resetChecklist");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      boxes.forEach(function(b) { b.checked = false; });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  }
+
+  Array.prototype.slice.call(document.querySelectorAll("[data-copy]")).forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var code = btn.parentNode.querySelector("code");
+      if (!code) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code.textContent).then(function() {
+          btn.textContent = "Copiado!";
+          setTimeout(function() { btn.textContent = "Copiar código"; }, 1800);
+        });
+      }
+    });
+  });
+
+  var links = Array.prototype.slice.call(document.querySelectorAll("nav.toc a"));
+  var targets = links.map(function(a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  function spy() {
+    var y = window.scrollY + 50, cur = -1;
+    targets.forEach(function(t, i) { if (t && t.offsetTop <= y) cur = i; });
+    links.forEach(function(a, i) { a.classList.toggle("on", i === cur); });
+  }
+  window.addEventListener("scroll", spy, { passive: true });
+  spy();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô UGV Beast Jetson Orin (ROS 2) — Ajuda Online (CTE Informático)</title>
+<meta name="description" content="Ajuda rápida para usar o Robô AI UGV Beast PT Jetson Orin com ROS 2 Humble (INV-002): pilhas 18650, ligar e controlar pela web, JupyterLab, LiDAR, câmara de profundidade OAK-D Lite, mapeamento SLAM e navegação autónoma.">
+<meta property="og:title" content="Robô UGV Beast Jetson Orin (ROS 2) — Programar e explorar na aula (CTE)">
+<meta property="og:description" content="Ajuda rápida para operar o robô de lagartas UGV Beast PT com Jetson Orin Nano (INV-002): segurança, painel web, ROS 2, LiDAR, mapas e devolução do kit.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A36'/%3E%3Crect x='6' y='40' width='52' height='16' rx='8' fill='%232C3B4B' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='15' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='32' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='49' cy='48' r='3' fill='%23fff'/%3E%3Crect x='11' y='26' width='42' height='14' rx='3' fill='%23E8711C' stroke='%23fff' stroke-width='2'/%3E%3Crect x='15' y='19' width='12' height='7' rx='2' fill='%234CE0F5'/%3E%3Crect x='36' y='10' width='16' height='10' rx='2.5' fill='%231F2A36' stroke='%234CE0F5' stroke-width='2'/%3E%3Ccircle cx='44' cy='15' r='2.4' fill='%23CCCC65'/%3E%3Cline x1='44' y1='20' x2='44' y2='26' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --blue: #1D63B8;
+  --blue-text: #18539B;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --purple: #6C3483;
+  --purple-text: #5B2C6F;
+  --purple-soft: #F4ECF7;
+  --amber: #B9770E;
+  --amber-soft: #FEF9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.88rem; padding: 8px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.topbar-in { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+
+header.hero { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; padding: 24px 20px 28px; border-bottom: 4px solid var(--acc); }
+.hero-inner { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 24px; }
+.hero-media { width: 138px; height: 106px; border-radius: 14px; background: #fff; border: 2px solid rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; padding: 6px; }
+.hero-media.svg-fallback { background: rgba(255,255,255,0.07); }
+.hero-media img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+.hero-copy { flex: 1; min-width: 0; }
+.hero h1 { margin: 0; font-size: clamp(1.52rem, 3.5vw, 2.3rem); line-height: 1.14; }
+.hero .sub { color: #D4E1EE; font-size: 1.02rem; margin: 8px 0 0; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.btn-hero-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: var(--acc-btn); border: 2px solid var(--acc-btn); color: #fff; font-weight: 700; font-size: 0.96rem; padding: 10px 20px; border-radius: 9px; transition: background 0.15s ease, transform 0.15s ease; }
+.btn-hero-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); transform: translateY(-1px); }
+.btn-hero-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.55); color: #fff; font-weight: 700; font-size: 0.96rem; padding: 10px 18px; border-radius: 9px; transition: background 0.15s ease, border-color 0.15s ease; }
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.18); border-color: #fff; }
+.btn-hero-ai { display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; background: rgba(108, 52, 131, 0.52); border: 1.5px solid rgba(226, 184, 248, 0.65); color: #F6E9FC; font-weight: 700; font-size: 0.96rem; padding: 10px 18px; border-radius: 9px; transition: background 0.15s ease, border-color 0.15s ease; }
+.btn-hero-ai:hover { background: rgba(108, 52, 131, 0.82); border-color: #F6E9FC; }
+.btn-hero-ai-soon { display: inline-flex; align-items: center; justify-content: center; text-align: center; gap: 6px; background: rgba(108, 52, 131, 0.28); border: 1.5px dashed rgba(226, 184, 248, 0.65); color: #F0DAF9; font-weight: 700; font-size: 0.88rem; padding: 10px 15px; border-radius: 9px; cursor: default; }
+
+main.container { max-width: 1120px; width: 100%; margin: 18px auto 28px; padding: 0 20px; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.card-section { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(31,42,54,0.05); }
+.sec-head { background: var(--light); border-bottom: 1px solid var(--line); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sec-head h2 { margin: 0; font-size: 1.14rem; color: var(--dark); }
+.sec-head p { margin: 2px 0 0; font-size: 0.88rem; color: var(--grey); }
+.sec-body { padding: 14px 18px; }
+
+.percurso-grid { display: grid; grid-template-columns: 278px 1fr; gap: 14px; align-items: stretch; }
+.steps-right { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.step-card { border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 11px; padding: 12px 14px; background: #FAFBFD; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+.step-card.step-lead { border-top-color: var(--acc); background: #fff; }
+.step-head { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
+.step-num { width: 24px; height: 24px; border-radius: 50%; background: var(--dark); color: #fff; font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-lead .step-num { background: var(--acc-btn); }
+.step-card h3 { margin: 0; font-size: 0.98rem; color: var(--dark); }
+.step-card p { margin: 3px 0 0; font-size: 0.88rem; color: var(--grey); }
+.step-links { display: flex; flex-wrap: wrap; gap: 6px 12px; padding-top: 7px; border-top: 1px solid var(--line); }
+.action-link { font-size: 0.88rem; font-weight: 700; color: var(--acc-text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.action-link:hover { text-decoration: underline; }
+.action-link.teal { color: var(--teal-text); }
+
+.quick-visual { background: var(--light); border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+.qv-item { display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 7px; padding: 6px 8px; font-size: 0.81rem; line-height: 1.3; }
+.qv-key { min-width: 82px; text-align: center; font-weight: 800; font-size: 0.7rem; padding: 3px 6px; border-radius: 5px; background: var(--dark); color: #fff; flex-shrink: 0; }
+.qv-key.acc { background: var(--acc-btn); }
+.qv-key.teal { background: var(--teal-text); }
+.qv-key.red { background: var(--red-text); }
+.qv-desc { color: var(--dark); font-weight: 600; }
+
+.shortcuts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.shortcut-card { background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 12px; padding: 12px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-shadow: 0 3px 10px rgba(31,42,54,0.04); }
+.shortcut-card.red { border-top-color: var(--red); }
+.shortcut-card.purple { border-top-color: var(--purple); }
+.shortcut-card h3 { margin: 0 0 3px; font-size: 0.98rem; color: var(--dark); }
+.shortcut-card p { margin: 0; font-size: 0.88rem; color: var(--grey); }
+.shortcut-note { margin-top: 4px !important; font-size: 0.84rem !important; color: var(--dark) !important; font-weight: 600; }
+.soon-pill { display: inline-flex; align-items: center; gap: 6px; margin-top: 4px; padding: 4px 10px; border-radius: 999px; background: var(--purple-soft); border: 1px solid #D7BDE2; color: var(--purple-text); font-size: 0.82rem; font-weight: 700; }
+.shortcut-alt { display: block; margin-top: 5px; font-size: 0.875rem; font-weight: 600; color: var(--teal-text); text-decoration: none; }
+.shortcut-alt:hover { text-decoration: underline; }
+
+.diag-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; }
+.diag-sub { margin: 0 0 8px; font-size: 0.94rem; color: var(--dark); }
+.led-buttons { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
+.led-btn { font: inherit; font-size: 0.86rem; font-weight: 600; padding: 8px 10px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--light); color: var(--dark); cursor: pointer; display: flex; align-items: center; gap: 7px; text-align: left; transition: all 0.14s ease; }
+.led-btn:hover, .led-btn.active { border-color: var(--dark); background: #fff; box-shadow: 0 3px 8px rgba(31,42,54,0.08); }
+
+.diag-panel { border: 1.5px solid var(--line); border-left: 5px solid var(--teal); border-radius: 10px; padding: 13px 15px; background: var(--teal-soft); }
+.diag-panel.warn { border-left-color: var(--acc); background: var(--acc-soft); }
+.diag-panel.danger { border-left-color: var(--red); background: var(--red-soft); }
+.diag-panel.ok { border-left-color: var(--green); background: var(--green-soft); }
+.diag-panel h3 { margin: 0 0 6px; font-size: 0.98rem; color: var(--dark); }
+.diag-panel p { margin: 0 0 6px; font-size: 0.9rem; }
+.diag-panel p:last-child { margin-bottom: 0; }
+.diag-help-foot { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(31,42,54,0.22); font-size: 0.88rem; color: var(--dark); }
+.diag-help-foot a { color: var(--teal-text); font-weight: 700; text-decoration: none; }
+.diag-help-foot a:hover { text-decoration: underline; }
+
+.sym-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.sym-btn { font: inherit; font-size: 0.88rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--dark); cursor: pointer; transition: all 0.14s ease; }
+.sym-btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.sym-btn.active { background: var(--dark); border-color: var(--dark); color: #fff; }
+
+.docs-list { list-style: none; margin: 0; padding: 0; }
+.doc-row { display: flex; justify-content: space-between; align-items: center; gap: 8px 14px; padding: 9px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.doc-row:first-child { padding-top: 0; }
+.doc-row:last-child { padding-bottom: 0; border-bottom: none; }
+.doc-title { font-weight: 700; font-size: 0.95rem; color: var(--dark); }
+.doc-formats { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.fmt-link { font-size: 0.875rem; font-weight: 700; text-decoration: none; padding: 4px 10px; border-radius: 7px; border: 1px solid var(--line); background: var(--light); color: var(--dark); white-space: nowrap; transition: border-color 0.14s ease, background 0.14s ease; }
+.fmt-link:hover { border-color: var(--acc-btn); color: var(--acc-text); background: var(--acc-soft); }
+.fmt-link.web { background: var(--teal-soft); border-color: #B9DEE4; color: var(--teal-text); }
+.fmt-link.web:hover { background: #D7EEF2; }
+.fmt-link.quiz { background: var(--green-soft); border-color: #B7DEC8; color: var(--green-text); }
+.fmt-link.quiz:hover { background: #D6EFE1; }
+
+.check-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; list-style: none; padding: 0; margin: 0; }
+.check-grid label { display: flex; gap: 9px; align-items: flex-start; background: var(--light); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; cursor: pointer; font-size: 0.88rem; }
+.check-grid input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; }
+.check-grid input:checked + span { color: var(--grey); text-decoration: line-through; }
+.return-ready { margin-top: 14px; padding: 12px 15px; border-radius: 9px; background: var(--green-soft); border: 1.5px solid var(--green); color: #124C2A; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 700; font-size: 0.94rem; }
+
+.btn { font: inherit; font-size: 0.88rem; font-weight: 700; border: 1.5px solid var(--line); background: #fff; color: var(--dark); padding: 7px 14px; border-radius: 8px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-green { background: var(--green-text); border-color: var(--green-text); color: #fff; }
+.btn-green:hover { background: #12542D; border-color: #12542D; color: #fff; }
+
+.details-stack { display: flex; flex-direction: column; gap: 10px; }
+details.fold-box { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(31,42,54,0.04); }
+details.fold-box summary { list-style: none; cursor: pointer; padding: 14px 20px; font-weight: 700; font-size: 1rem; color: var(--dark); background: var(--light); display: flex; align-items: center; gap: 10px; }
+details.fold-box summary::-webkit-details-marker { display: none; }
+details.fold-box summary::before { content: "▸"; display: inline-block; color: var(--acc-text); font-size: 1.05rem; transition: transform 0.15s ease; }
+details.fold-box[open] summary::before { transform: rotate(90deg); }
+details.fold-box[open] summary { border-bottom: 1px solid var(--line); }
+.fold-body { padding: 14px 20px; font-size: 0.92rem; }
+.fold-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.fold-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.specs-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+.specs-list li { font-size: 0.9rem; color: var(--text); }
+.specs-list strong { color: var(--dark); }
+
+.ext-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 20px; }
+.ext-list li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.ext-list a { font-size: 0.9rem; font-weight: 700; color: var(--teal-text); text-decoration: none; }
+.ext-list a:hover { text-decoration: underline; color: var(--acc-text); }
+.ext-list p { margin: 1px 0 0; font-size: 0.85rem; color: var(--grey); }
+
+footer { text-align: center; padding: 16px 20px 96px; font-size: 0.88rem; color: var(--grey); border-top: 1px solid var(--line); background: #fff; }
+footer a { color: var(--teal-text); font-weight: 700; text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+.footer-contact { margin: 0 0 8px; color: var(--dark); font-weight: 600; }
+
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); transition: transform 0.15s ease, background 0.15s ease; }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 960px) {
+  .percurso-grid { grid-template-columns: 1fr; }
+  .diag-grid, .shortcuts-grid, .ext-list { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  header.hero { padding: 16px 14px 18px; }
+  .hero-inner { gap: 12px; align-items: flex-start; }
+  .hero-media { width: 94px; height: 74px; padding: 4px; border-radius: 10px; }
+  .hero h1 { font-size: 1.36rem; }
+  .hero .sub { font-size: 0.92rem; }
+  .hero-actions { margin-top: 10px; gap: 8px; }
+  .btn-hero-primary, .btn-hero-secondary, .btn-hero-ai, .btn-hero-ai-soon { width: 100%; padding: 9px 16px; }
+  .fab-help { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 0.84rem; }
+  main.container { margin: 12px auto 20px; padding: 0 12px; gap: 11px; }
+  .sec-head { padding: 9px 14px; }
+  .sec-body { padding: 10px 14px; }
+  .steps-right { grid-template-columns: 1fr; gap: 8px; }
+  .step-card { padding: 10px 12px; gap: 6px; }
+  .shortcuts-grid { gap: 8px; }
+  .shortcut-card { padding: 10px 13px; gap: 6px; }
+  .diag-grid { gap: 12px; }
+  .diag-panel { padding: 10px 12px; }
+  .check-grid { grid-template-columns: 1fr; gap: 6px; }
+  .check-grid label { padding: 7px 10px; }
+  .led-buttons { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .led-btn { padding: 7px 8px; font-size: 0.82rem; }
+  .sym-btn { padding: 5px 10px; font-size: 0.84rem; }
+  .ext-list { gap: 4px; }
+  .ext-list li { padding: 4px 0; }
+  details.fold-box summary { padding: 11px 14px; }
+}
+@media print {
+  .fab-help { display: none !important; }
+  footer { padding-bottom: 20px; }
+}
+</style>
+<link rel="stylesheet" href="../cte-leds.css">
+<link rel="stylesheet" href="../cte-hub.css">
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">&larr; Portal CTE</a> &rsaquo; Robô UGV Beast Jetson Orin</nav>
+    <span>CTE Informático</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-media" id="heroMedia">
+      <!-- FASE 3 (P1): substituir ugv_beast_jetson.jpg (ilustração) por fotografia real de um robô do CTE -->
+      <img src="ugv_beast_jetson.jpg" alt="Robô de lagartas UGV Beast PT com Jetson Orin Nano, LiDAR e câmara pan-tilt" id="heroImg">
+      <svg id="heroSvgFallback" hidden viewBox="0 0 140 110" width="110" height="86" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="8" y="72" width="124" height="28" rx="14" fill="#2C3B4B" stroke="#fff" stroke-width="2.4"/>
+        <circle cx="24" cy="86" r="7" stroke="#fff" stroke-width="2"/><circle cx="52" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="70" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="88" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="116" cy="86" r="7" stroke="#fff" stroke-width="2"/>
+        <rect x="18" y="46" width="104" height="26" rx="6" fill="#E8711C" stroke="#fff" stroke-width="2.4"/>
+        <rect x="26" y="52" width="26" height="12" rx="2" fill="#1F2A36" stroke="#4CE0F5" stroke-width="1.6"/>
+        <rect x="30" y="34" width="24" height="12" rx="4" fill="rgba(76,224,245,0.35)" stroke="#4CE0F5" stroke-width="2.2"/>
+        <line x1="88" y1="46" x2="88" y2="30" stroke="#fff" stroke-width="3"/>
+        <rect x="72" y="12" width="34" height="18" rx="4" fill="#1F2A36" stroke="#fff" stroke-width="2.4"/>
+        <circle cx="96" cy="21" r="5" stroke="#4CE0F5" stroke-width="2.2"/>
+        <circle cx="79" cy="21" r="2.6" fill="#CCCC65" stroke="none"/>
+      </svg>
+    </div>
+    <div class="hero-copy">
+      <h1>Programar e explorar com o UGV Beast (ROS 2)</h1>
+      <p class="sub">Das pilhas 18650 e do painel web ao ROS 2 Humble, LiDAR, mapas SLAM e navegação autónoma, em 5 passos.</p>
+      <div class="hero-actions">
+        <a class="btn-hero-primary" href="#percurso">Começar aqui</a>
+        <a class="btn-hero-secondary" href="#diagnostico">Algo não funciona?</a>
+        <a class="btn-hero-ai" id="heroAiLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Perguntar à IA &#8599;</a>
+        <span class="btn-hero-ai-soon" id="heroAiSoon" title="O caderno NotebookLM está em preparação">Assistente IA · em preparação</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. PERCURSO EM 5 PASSOS -->
+  <section class="card-section" id="percurso">
+    <div class="sec-head">
+      <div>
+        <h2>Percurso recomendado (5 passos)</h2>
+        <p>Siga esta ordem antes de pôr a andar o Robô AI UGV Beast PT Jetson Orin com ROS 2 (<code>INV-002</code> · 5 unidades · armário <code>D1.4C-MF-A04</code>).</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <div class="percurso-grid">
+        <article class="step-card step-lead">
+          <div>
+            <div class="step-head"><span class="step-num">1</span><h3>Ver o essencial (1 min)</h3></div>
+            <p>4 regras vitais para proteger as pilhas 18650, o Jetson Orin Nano e as pessoas à volta do robô.</p>
+          </div>
+          <!-- FASE 3 (Vídeo): quando gravar o vídeo curto (60-90 s), pode substituir .quick-visual por:
+          <div class="video-box">
+            <video controls preload="metadata" src="Como_Ligar_o_UGV_Beast.mp4#t=0.5">
+              <track kind="captions" src="Como_Ligar_o_UGV_Beast.vtt" srclang="pt" label="Português" default>
+            </video>
+          </div>
+          -->
+          <div class="quick-visual" aria-label="4 regras vitais do UGV Beast">
+            <div class="qv-item"><span class="qv-key red">PILHAS + / &minus;</span><span class="qv-desc">Polaridade certa; LED do módulo aceso = invertida, não carregar!</span></div>
+            <div class="qv-item"><span class="qv-key acc">NO CHÃO</span><span class="qv-desc">Andar só no chão, longe de escadas, mesas e pés; nunca em cima da mesa</span></div>
+            <div class="qv-item"><span class="qv-key teal">PARAR = K</span><span class="qv-desc">Velocidade baixa e alguém pronto a parar (tecla K / botão parar)</span></div>
+            <div class="qv-item"><span class="qv-key">SHUTDOWN 1.º</span><span class="qv-desc">Encerrar o Jetson e só depois desligar o interruptor</span></div>
+          </div>
+          <div class="step-links">
+            <a class="action-link" href="UGV_Beast_Infografico_Inicio_Rapido.html">Guia de Início Rápido &rarr;</a>
+          </div>
+        </article>
+
+        <div class="steps-right">
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">2</span><h3>Tirar a Carta de Operador</h3></div>
+              <p>8 perguntas sobre pilhas 18650, espaço de circulação, paragem, encerramento do Jetson, rede e ROS 2.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link" href="UGV_Beast_Quiz_Habilitacao.html">Fazer o quiz &rarr;</a>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">3</span><h3>Ligar e controlar pela web</h3></div>
+              <p>Ler o IP no ecrã OLED, ligar ao hotspot do robô e abrir o painel <code>:5000</code> (vídeo, pan-tilt, luzes) ou o JupyterLab <code>:8888</code>.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link teal" href="UGV_Beast_Manual_Utilizador.html#s4">Ligar e OLED &rarr;</a>
+              <a class="action-link teal" href="UGV_Beast_Manual_Utilizador.html#s5">Painel web e JupyterLab &rarr;</a>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">4</span><h3>ROS 2: teleop, LiDAR e mapas</h3></div>
+              <p>Requisitar o kit, entrar no contentor ROS 2 Humble, conduzir por teclado/comando, ver o LiDAR no RViz e criar um mapa SLAM.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link" id="reqLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Requisitar &#8599;</a>
+              <a class="action-link teal" href="UGV_Beast_Manual_Utilizador.html#s6">Entrar no ROS 2 &rarr;</a>
+              <a class="action-link teal" href="UGV_Beast_Manual_Utilizador.html#s7">LiDAR, mapas e navegação &rarr;</a>
+            </div>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-head"><span class="step-num">5</span><h3>Encerrar, carregar e devolver</h3></div>
+              <p>6 verificações: Jetson encerrado, interruptor em OFF, pilhas a carregar, LiDAR e câmaras limpos, acessórios completos no armário.</p>
+            </div>
+            <div class="step-links">
+              <a class="action-link" href="#devolucao">Abrir checklist &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PRECISO DE... (3 ATALHOS) -->
+  <section aria-label="Atalhos rápidos">
+    <div class="shortcuts-grid">
+      <div class="shortcut-card red">
+        <div>
+          <h3>Algo não funciona</h3>
+          <p>Veja a causa e solução pelas luzes (módulo de pilhas, OLED, carregador, Jetson) ou pelos sintomas em aula (Wi-Fi, painel web, ROS 2, LiDAR).</p>
+        </div>
+        <a class="action-link" href="#diagnostico">Abrir diagnóstico &rarr;</a>
+      </div>
+
+      <div class="shortcut-card">
+        <div>
+          <h3>Ideias para a aula</h3>
+          <p>5 projetos práticos: condução por teclado, seguidor de cor com OpenCV, mapa SLAM da sala, navegação autónoma e simulação em Gazebo.</p>
+        </div>
+        <a class="action-link teal" href="UGV_Beast_Manual_Utilizador.html#s8">Ver projetos e aulas &rarr;</a>
+      </div>
+
+      <div class="shortcut-card purple">
+        <div>
+          <h3>Perguntar à IA</h3>
+          <p>Assistente NotebookLM baseado nos manuais, tutoriais ROS 2 e boas práticas do UGV Beast Jetson Orin do CTE.</p>
+          <p class="shortcut-note" id="aiSoonText"><span class="soon-pill">Em preparação</span></p>
+          <p class="shortcut-note" id="aiAccountNote" hidden>Requer conta Google da escola.</p>
+        </div>
+        <div>
+          <a class="action-link" id="aiLink" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir assistente IA &#8599;</a>
+          <a class="shortcut-alt" href="#diagnostico">Entretanto, use o diagnóstico rápido &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DIAGNÓSTICO RÁPIDO -->
+  <section class="card-section" id="diagnostico">
+    <div class="sec-head">
+      <div>
+        <h2>Diagnóstico rápido</h2>
+        <p>Selecione a luz ou o ecrã observado no robô ou no carregador, ou escolha o problema sentido ao ligar, conduzir ou programar.</p>
+      </div>
+      <a class="btn" href="UGV_Beast_Manual_Tecnico.html#t5">Tabela completa (12 casos) &rarr;</a>
+    </div>
+    <div class="sec-body">
+      <div class="diag-grid">
+        <div>
+          <h3 class="diag-sub">1. Luzes e ecrã OLED do robô</h3>
+          <div class="led-buttons" id="ledButtons">
+            <button type="button" class="led-btn active" data-led="oled_ok" data-led-desc="Ecrã OLED aceso com 4 linhas: E (cabo), W (Wi-Fi/IP), portas 5000/8888 e modo AP/STA" aria-pressed="true"><span class="led-orb led-pat-solid-white"></span>OLED com IP (normal)</button>
+            <button type="button" class="led-btn" data-led="ups_red" data-led-desc="LED do módulo de pilhas (UPS 3S) aceso logo após colocar as pilhas 18650" aria-pressed="false"><span class="led-orb led-pat-solid-red"></span>LED do módulo de pilhas aceso</button>
+            <button type="button" class="led-btn" data-led="chg_red" data-led-desc="Carregador 12,6 V 2 A com LED vermelho (pilhas a carregar)" aria-pressed="false"><span class="led-orb led-pat-solid-red"></span>Carregador vermelho</button>
+            <button type="button" class="led-btn" data-led="chg_green" data-led-desc="Carregador 12,6 V 2 A com LED verde (carga completa ou carregador sem robô)" aria-pressed="false"><span class="led-orb led-pat-solid-green"></span>Carregador verde</button>
+            <button type="button" class="led-btn" data-led="oled_boot" data-led-desc="Jetson com LED verde aceso mas OLED vazio ou só com texto de arranque" aria-pressed="false"><span class="led-orb led-pat-blink-green-2x"></span>Jetson verde, OLED sem IP</button>
+            <button type="button" class="led-btn" data-led="off" data-led-desc="Tudo apagado: OLED, Jetson e LiDAR parados depois de ligar o interruptor" aria-pressed="false"><span class="led-orb led-pat-off"></span>Tudo apagado (Não liga)</button>
+          </div>
+          <div class="diag-panel" id="ledResult" aria-live="polite"></div>
+        </div>
+
+        <div>
+          <h3 class="diag-sub">2. Problema ao ligar, conduzir ou programar</h3>
+          <div class="sym-pills" id="symButtons">
+            <button type="button" class="sym-btn active" data-sym="no_hotspot" aria-pressed="true">Sem Wi-Fi do robô (AccessPopup)</button>
+            <button type="button" class="sym-btn" data-sym="web_5000" aria-pressed="false">Painel :5000 não abre</button>
+            <button type="button" class="sym-btn" data-sym="no_move" aria-pressed="false">Robô não anda</button>
+            <button type="button" class="sym-btn" data-sym="keys_dead" aria-pressed="false">Teclado/comando não responde</button>
+            <button type="button" class="sym-btn" data-sym="lidar_rviz" aria-pressed="false">LiDAR / RViz sem dados</button>
+            <button type="button" class="sym-btn" data-sym="ros2_ssh" aria-pressed="false">Não entra no ROS 2 (porta 23)</button>
+            <button type="button" class="sym-btn" data-sym="cam_black" aria-pressed="false">Câmara sem imagem</button>
+            <button type="button" class="sym-btn" data-sym="bat_low" aria-pressed="false">Bateria acaba rápido / reinicia</button>
+          </div>
+          <div class="diag-panel warn" id="symResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. DOCUMENTOS (LINHAS COMPACTAS) -->
+  <section class="card-section" id="documentos">
+    <div class="sec-head">
+      <div>
+        <h2>Documentos</h2>
+        <p>Versões web para consultar no ecrã e guia A4 pronto a imprimir e plastificar para guardar junto aos robôs.</p>
+      </div>
+    </div>
+    <div class="sec-body">
+      <ul class="docs-list">
+        <li class="doc-row">
+          <span class="doc-title">Guia de Início Rápido</span>
+          <div class="doc-formats">
+            <a class="fmt-link web" href="UGV_Beast_Infografico_Inicio_Rapido.html">Ver online (A4)</a>
+            <a class="fmt-link" href="UGV_Beast_Guia_Inicio_Rapido.pdf">PDF · 232 KB</a>
+          </div>
+        </li>
+        <li class="doc-row">
+          <span class="doc-title">Manual de Utilizador e Projetos ROS 2</span>
+          <div class="doc-formats">
+            <a class="fmt-link web" href="UGV_Beast_Manual_Utilizador.html">Ver online</a>
+          </div>
+        </li>
+        <li class="doc-row">
+          <span class="doc-title">Carta de Operador (Quiz)</span>
+          <div class="doc-formats">
+            <a class="fmt-link quiz" href="UGV_Beast_Quiz_Habilitacao.html">Fazer o quiz</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. CHECKLIST DE DEVOLUÇÃO -->
+  <section class="card-section" id="devolucao">
+    <div class="sec-head">
+      <div>
+        <h2>Checklist de devolução do kit</h2>
+        <p>Confirme os 6 pontos antes de devolver o UGV Beast ao armário <code>D1.4C-MF-A04</code> (as marcações limpam-se automaticamente ao fim de 4 h).</p>
+      </div>
+      <button class="btn" type="button" id="hubResetCheck">Limpar marcações</button>
+    </div>
+    <div class="sec-body">
+      <ul class="check-grid">
+        <li><label><input type="checkbox" id="ugv-c1"><span><strong>1. Programas parados e ficheiros guardados:</strong> Nós ROS 2 fechados com <code>Ctrl+C</code>, mapas/código copiados para o PC ou pen do grupo.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-c2"><span><strong>2. Jetson encerrado e interruptor em OFF:</strong> <code>sudo shutdown -h now</code> (ou encerrar no JupyterLab), esperar ~20 s pelo OLED apagado e só depois desligar o interruptor.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-c3"><span><strong>3. Pilhas 18650 a carregar ou carregadas:</strong> Carregador <code>12,6 V 2 A</code> ligado até LED verde; avisar se alguma pilha aqueceu ou está danificada.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-c4"><span><strong>4. LiDAR, câmaras e lagartas limpos:</strong> Sem pó nem cabelos; lente da câmara pan-tilt e da <code>OAK-D Lite</code> limpas só com pano de microfibra seco.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-c5"><span><strong>5. Acessórios completos:</strong> Carregador, comando sem fios + recetor USB (se requisitado), cabos USB e tampa do jumper amarelo no kit.</span></label></li>
+        <li><label><input type="checkbox" id="ugv-c6"><span><strong>6. Arrumação e aviso CTE:</strong> Guardar no armário <code>D1.4C-MF-A04</code> (<code>INV-002</code>) com o n.º do robô e comunicar quedas, choques, ruídos nas lagartas ou alterações de rede.</span></label></li>
+      </ul>
+      <div class="return-ready" id="returnReadyBox" hidden>
+        <span>Tudo pronto! O kit UGV Beast Jetson Orin está completo e pronto para devolução.</span>
+        <a class="btn btn-green" id="returnRegBtn" href="#" target="_blank" rel="noopener noreferrer" hidden>Registar devolução &#8599;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECÇÕES RECOLHIDAS (DOCENTES/CTE + FICHA DO EQUIPAMENTO) -->
+  <div class="details-stack">
+    <details class="fold-box">
+      <summary>Para professores e equipa CTE</summary>
+      <div class="fold-body">
+        <ul class="fold-list">
+          <li>
+            <span><strong>Manual Técnico, Rede, ROS 2 e Manutenção</strong> (arquitetura Jetson + ESP32, contentor Docker ROS 2, gestão de Wi-Fi AP/STA, pilhas 18650, atualizações e 12 casos)</span>
+            <div class="doc-formats">
+              <a class="fmt-link web" href="UGV_Beast_Manual_Tecnico.html">Ver online</a>
+            </div>
+          </li>
+          <li>
+            <span><strong>Documento-fonte e prompts para o NotebookLM</strong> (base de conhecimento pronta a carregar quando criar o caderno)</span>
+            <div class="doc-formats">
+              <a class="fmt-link" href="UGV_Beast_Base_Conhecimento_NotebookLM.md">Markdown</a>
+            </div>
+          </li>
+          <li>
+            <span><strong>Ideias interdisciplinares</strong> (Programação/IA, Física/Matemática, Eletrónica, Geografia/Cartografia e Dias Abertos)</span>
+            <div class="doc-formats">
+              <a class="fmt-link web" href="UGV_Beast_Manual_Utilizador.html#s8-inter">Ver sugestões</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="fold-box">
+      <summary>Ficha do equipamento</summary>
+      <div class="fold-body">
+        <!-- CONFIRMAR: o inventário regista 5 unidades (INV-002, SKU 29231) mas a distribuição por locais soma 6 (Estúdio SC - LMAS 3, TEC1 2, Oficinas 1) e a arrumação indicada é o armário D1.4C-MF-A04 (Estúdio 4C). Confirmar onde ficam guardados, quantos existem, se incluem comando sem fios e se a rede/palavras-passe de fábrica foram alteradas. -->
+        <ul class="specs-list">
+          <li><strong>Inventário:</strong> <code>INV-002</code> · 5 unidades · Armário <code>D1.4C-MF-A04</code> · Waveshare SKU <code>29231</code> (UGV Beast PT Jetson Orin ROS2 Kit, EU)</li>
+          <li><strong>Computador principal:</strong> <strong>NVIDIA Jetson Orin Nano 4 GB</strong> · Ubuntu 22.04 · <strong>ROS 2 Humble</strong> (em contentor Docker) · JupyterLab · aplicação web Flask</li>
+          <li><strong>Controlador inferior:</strong> <strong>ESP32</strong> (motores com encoders e PID, IMU, ecrã OLED, servos e luzes) ligado ao Jetson por série</li>
+          <li><strong>Chassis &amp; mobilidade:</strong> Lagartas com 2 rodas motrizes · carroçaria em alumínio 2 mm · rotação no próprio lugar · 196 × 231 × 286 mm · ~2,9 kg</li>
+          <li><strong>Sensores:</strong> <strong>LiDAR D500 360°</strong> · câmara de profundidade <strong>OAK-D Lite</strong> · câmara grande-angular 5 MP no <strong>pan-tilt 2 DOF</strong> (servos ST3215, 360° na horizontal) · projetor LED</li>
+          <li><strong>Energia &amp; rede:</strong> Módulo UPS 3S com <strong>3 pilhas 18650</strong> (compradas à parte) · carregador <code>12,6 V 2 A</code> (pode usar a carregar) · Wi-Fi em modo hotspot <code>AccessPopup</code> (IP <code>192.168.50.5</code>) ou ligado à rede (STA)</li>
+        </ul>
+      </div>
+    </details>
+  </div>
+
+  <!-- 7. SABER MAIS (LIGAÇÕES OFICIAIS) -->
+  <section class="card-section" id="saber-mais">
+    <div class="sec-head">
+      <h2>Saber mais (ligações oficiais)</h2>
+    </div>
+    <div class="sec-body">
+      <ul class="ext-list">
+        <li>
+          <a href="https://www.waveshare.com/wiki/UGV_Beast_Jetson_Orin_ROS2" target="_blank" rel="noopener noreferrer">Wiki Oficial Waveshare — UGV Beast Jetson Orin ROS2 &#8599;</a>
+          <p>Primeira utilização, ecrã OLED, hotspot, painel web, JupyterLab e lista completa de tutoriais (em inglês).</p>
+        </li>
+        <li>
+          <a href="https://waveshare.com/wiki/UGV_Beast_Jetson_Orin_ROS2_1._Preparation" target="_blank" rel="noopener noreferrer">Tutorial ROS 2 n.º 1 — Preparação do contentor ROS 2 Humble &#8599;</a>
+          <p>Parar a aplicação principal, iniciar o contentor Docker e ligar por SSH (porta 23).</p>
+        </li>
+        <li>
+          <a href="https://www.waveshare.com/wiki/UGV_Beast_Jetson_Orin_ROS2_7._Navigation_and_SLAM_Mapping" target="_blank" rel="noopener noreferrer">Tutorial ROS 2 n.º 7 — Navegação e mapeamento SLAM &#8599;</a>
+          <p>Criar e guardar mapas 2D, exploração automática e navegação com Nav2 no RViz.</p>
+        </li>
+        <li>
+          <a href="https://github.com/waveshareteam/ugv_jetson" target="_blank" rel="noopener noreferrer">Código-fonte oficial (GitHub waveshareteam/ugv_jetson) &#8599;</a>
+          <p>Aplicação web, notebooks JupyterLab e scripts de configuração usados no Jetson Orin Nano.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="footer-contact" id="footerContact" hidden></p>
+  <strong>CTE Informático</strong> · Ajuda Online Robô UGV Beast Jetson Orin (<code>INV-002</code>) · <a href="../index.html">&larr; Voltar ao Portal CTE</a>
+</footer>
+
+<a class="fab-help" href="#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script src="../cte-config.js"></script>
+<script>
+(function() {
+  var FALLBACK_CONFIG = {
+    contactoCTE: { nome: "", email: "", sala: "", horario: "" },
+    urlRequisicao: "",
+    urlRegistoDevolucao: "",
+    urlNotebookLM: "",
+    checklistValidadeHoras: 4
+  };
+  var CONFIG = (window.CTE_CONFIG && window.CTE_CONFIG.getEquipConfig)
+    ? window.CTE_CONFIG.getEquipConfig("ugvbeast", FALLBACK_CONFIG)
+    : FALLBACK_CONFIG;
+
+  var heroImg = document.getElementById("heroImg");
+  var heroSvg = document.getElementById("heroSvgFallback");
+  var heroMedia = document.getElementById("heroMedia");
+  if (heroImg && heroSvg && heroMedia) {
+    heroImg.addEventListener("error", function() {
+      heroImg.hidden = true;
+      heroSvg.hidden = false;
+      heroMedia.classList.add("svg-fallback");
+    });
+  }
+
+  var reqLink = document.getElementById("reqLink");
+  if (reqLink && CONFIG.urlRequisicao) {
+    reqLink.href = CONFIG.urlRequisicao;
+    reqLink.hidden = false;
+  }
+
+  var aiLink = document.getElementById("aiLink");
+  var heroAiLink = document.getElementById("heroAiLink");
+  var heroAiSoon = document.getElementById("heroAiSoon");
+  var aiSoonText = document.getElementById("aiSoonText");
+  var aiAccountNote = document.getElementById("aiAccountNote");
+  if (CONFIG.urlNotebookLM) {
+    if (aiLink) { aiLink.href = CONFIG.urlNotebookLM; aiLink.hidden = false; }
+    if (heroAiLink) { heroAiLink.href = CONFIG.urlNotebookLM; heroAiLink.hidden = false; }
+    if (heroAiSoon) heroAiSoon.hidden = true;
+    if (aiSoonText) aiSoonText.hidden = true;
+    if (aiAccountNote) aiAccountNote.hidden = false;
+  } else {
+    if (aiLink) aiLink.hidden = true;
+    if (heroAiLink) heroAiLink.hidden = true;
+    if (heroAiSoon) heroAiSoon.hidden = false;
+    if (aiSoonText) aiSoonText.hidden = false;
+    if (aiAccountNote) aiAccountNote.hidden = true;
+  }
+
+  function formatContacto(includeHorario) {
+    var c = CONFIG.contactoCTE || {};
+    var parts = [];
+    if (c.nome) parts.push(c.nome);
+    if (c.email) parts.push(c.email);
+    if (c.sala) parts.push(c.sala);
+    if (includeHorario && c.horario) parts.push(c.horario);
+    return parts.join(" · ");
+  }
+
+  var footerContact = document.getElementById("footerContact");
+  var contactFull = formatContacto(true);
+  if (footerContact && contactFull) {
+    footerContact.textContent = "Contacto CTE: " + contactFull;
+    footerContact.hidden = false;
+  }
+
+  var LED_INFO = {
+    oled_ok: {
+      cls: "ok",
+      title: "Ecrã OLED com 4 linhas e endereço IP — Robô pronto",
+      meaning: "O Jetson Orin Nano arrancou e a aplicação principal está a correr. Linha E = IP por cabo (ou «No Ethernet»), linha W = IP Wi-Fi (192.168.50.5 em modo hotspot AP, ou o IP da rede em modo STA), depois as portas 5000 (painel web) e 8888 (JupyterLab) e o modo AP/STA.",
+      action: "Ligue o portátil ao hotspot do robô (AccessPopup) ou à mesma rede indicada na linha W e abra no navegador http://IP-da-linha-W:5000. Anote o IP antes de começar: vai precisar dele para o JupyterLab, SSH e ROS 2."
+    },
+    ups_red: {
+      cls: "danger",
+      title: "LED do módulo de pilhas aceso — Pilha 18650 com polaridade invertida",
+      meaning: "No módulo UPS 3S do UGV Beast, o LED do suporte das pilhas acende quando pelo menos uma das 3 pilhas 18650 foi colocada ao contrário. Carregar nesta situação pode provocar sobreaquecimento, fuga ou explosão da pilha.",
+      action: "NÃO ligue o carregador nem o interruptor! Retire as 3 pilhas, confirme o sinal + e − marcado no suporte, volte a colocá-las e verifique que o LED fica apagado. Se uma pilha estiver quente, amolgada ou com o invólucro rasgado, separe-a e avise o CTE."
+    },
+    chg_red: {
+      cls: "",
+      title: "Carregador 12,6 V 2 A com LED vermelho — Pilhas a carregar",
+      meaning: "O carregador está a carregar as 3 pilhas 18650 através do módulo UPS. O robô pode continuar ligado e a ser usado durante a carga (função UPS), mas carrega mais devagar.",
+      action: "Deixe carregar numa superfície não inflamável e ventilada, sem tapar o robô. Uma carga completa demora várias horas; para a aula seguinte, deixe o robô a carregar desligado. Nunca deixe a carregar com o LED do módulo de pilhas aceso."
+    },
+    chg_green: {
+      cls: "ok",
+      title: "Carregador 12,6 V 2 A com LED verde — Carga completa",
+      meaning: "As pilhas atingiram a tensão máxima de 12,6 V (3 × 4,2 V) ou o carregador está ligado à tomada mas não ao robô.",
+      action: "Desligue o carregador da tomada e do robô e guarde-o no kit. Se o LED ficar verde imediatamente com o robô ligado, verifique se a ficha está bem encaixada no conector de carga do chassis."
+    },
+    oled_boot: {
+      cls: "warn",
+      title: "Jetson com LED verde mas OLED vazio ou sem IP — Ainda a arrancar",
+      meaning: "O Jetson Orin Nano demora 1 a 2 minutos a arrancar o Ubuntu e a aplicação principal. Se o OLED continuar sem IP depois disso, a aplicação principal (app.py) foi parada para usar ROS 2 ou o robô não conseguiu criar o hotspot.",
+      action: "Aguarde 2 minutos sem mexer no interruptor. Se continuar sem IP, ligue um cabo de rede ou monitor HDMI/teclado ao Jetson para ver o estado, ou encerre corretamente e volte a ligar. Se o problema persistir, avise o CTE (pode ser preciso reativar a aplicação principal no crontab)."
+    },
+    off: {
+      cls: "danger",
+      title: "Tudo apagado — O robô não liga",
+      meaning: "Interruptor de energia em OFF, pilhas 18650 descarregadas, pilhas mal encaixadas ou ausentes, ou proteção do módulo UPS ativada depois de uma descarga profunda.",
+      action: "1) Confirme o interruptor em ON; 2) Verifique as 3 pilhas 18650 e a polaridade (LED do módulo apagado); 3) Ligue o carregador 12,6 V 2 A durante uns minutos para reativar a proteção e tente de novo; 4) Se nada acender, não insista e avise o CTE."
+    }
+  };
+
+  var SYM_INFO = {
+    no_hotspot: {
+      cls: "warn",
+      title: "A rede Wi-Fi do robô (AccessPopup) não aparece no portátil",
+      cause: "O Jetson ainda está a arrancar (1–2 min), o robô ligou-se a uma rede Wi-Fi conhecida em modo STA (e por isso não cria o hotspot) ou o portátil está longe ou só procura redes de 5 GHz.",
+      action: "1) Espere até o OLED mostrar o IP; 2) Leia a linha W do OLED: se mostrar um IP diferente de 192.168.50.5, o robô está na rede da escola e deve ligar o portátil a essa mesma rede; 3) Se aparecer AP e mesmo assim não vê a rede, aproxime o portátil e atualize a lista de redes; 4) A palavra-passe do hotspot é dada pelo professor/CTE (não está publicada no portal)."
+    },
+    web_5000: {
+      cls: "warn",
+      title: "O painel web na porta 5000 não abre no navegador",
+      cause: "Endereço escrito sem a porta (:5000), portátil noutra rede, ou a aplicação principal (app.py) foi parada para usar ROS 2 ou desativada no arranque.",
+      action: "1) Escreva o endereço completo, por exemplo http://192.168.50.5:5000 (sem https); 2) Confirme que o portátil está na mesma rede indicada no OLED; 3) Se alguém estava a usar ROS 2, a aplicação web fica parada até reiniciar o robô: encerre o Jetson, desligue, ligue de novo e aguarde 2 minutos."
+    },
+    no_move: {
+      cls: "warn",
+      title: "O robô liga mas não anda (ou anda aos soluços)",
+      cause: "Pilhas fracas (tensão abaixo de ~10,5 V no painel web), velocidade definida a zero no painel, programa ROS 2 de condução (bringup) não iniciado, ou duas aplicações a tentar controlar o ESP32 ao mesmo tempo.",
+      action: "1) Veja a tensão no painel web e carregue as pilhas se estiver baixa; 2) No painel :5000, aumente ligeiramente a velocidade; 3) Em ROS 2, inicie primeiro ros2 launch ugv_bringup bringup_lidar.launch.py e só depois o teclado/comando; 4) Não use o painel web e o ROS 2 em simultâneo; 5) Verifique se nada prende as lagartas."
+    },
+    keys_dead: {
+      cls: "",
+      title: "As teclas (U I O / J K L / M , .) ou o comando sem fios não fazem nada",
+      cause: "A janela do terminal onde corre keyboard_ctrl não está selecionada, o nó de condução não foi lançado, ou o recetor USB do comando está ligado ao Jetson em vez do PC (no modo painel web).",
+      action: "1) Clique dentro da janela do terminal do keyboard_ctrl antes de premir as teclas (K = parar); 2) Confirme que o bringup está a correr noutro terminal; 3) Com o painel web, o recetor USB do comando liga-se ao PC (não ao Jetson); com ROS 2 use ros2 launch ugv_tools teleop_twist_joy.launch.py e desbloqueie com a tecla por baixo de R."
+    },
+    lidar_rviz: {
+      cls: "warn",
+      title: "O LiDAR não roda ou o RViz não mostra pontos nem o modelo do robô",
+      cause: "Bringup lançado sem LiDAR, modelo do robô errado na variável UGV_MODEL, ligação gráfica (RViz) não disponível pela sessão SSH, ou LiDAR tapado/sujo.",
+      action: "1) Use ros2 launch ugv_bringup bringup_lidar.launch.py use_rviz:=true; 2) Se o modelo não for o Beast, pare com Ctrl+C, execute export UGV_MODEL=ugv_beast e source ~/.bashrc e lance de novo; 3) Use o ambiente de trabalho remoto/MobaXterm com X11 para ver o RViz; 4) Retire objetos de cima do LiDAR e limpe a janela com pano seco."
+    },
+    ros2_ssh: {
+      cls: "",
+      title: "Não consigo entrar no ambiente ROS 2 (SSH na porta 23 recusado)",
+      cause: "O contentor Docker do ROS 2 Humble não foi iniciado, ou está a tentar a porta 22 (Ubuntu do Jetson) em vez da porta 23 (contentor).",
+      action: "1) Entre no Jetson (JupyterLab :8888 → Terminal, ou SSH porta 22); 2) Execute cd /home/jetson/ugv_ws e ./ros2_humble.sh e escolha 1; 3) Ligue por SSH ao IP do robô na porta 23 (utilizador root, palavra-passe dada pelo CTE); 4) Não esqueça de parar primeiro a aplicação principal se o professor o indicar."
+    },
+    cam_black: {
+      cls: "warn",
+      title: "A câmara pan-tilt ou a OAK-D Lite não mostram imagem",
+      cause: "Outra aplicação já está a usar a câmara (painel web, notebook JupyterLab ou nó ROS 2), cabo USB solto depois de uma pancada, ou lente tapada/suja.",
+      action: "1) Feche os notebooks e nós que usam a câmara (só uma aplicação de cada vez); 2) No JupyterLab, use Kernel → Shut Down Kernel antes de abrir outro exemplo; 3) Encerre e reinicie o robô; 4) Verifique visualmente os cabos USB sem forçar e limpe a lente com pano de microfibra seco."
+    },
+    bat_low: {
+      cls: "warn",
+      title: "As pilhas acabam muito depressa ou o robô reinicia sozinho",
+      cause: "O Jetson Orin Nano, o LiDAR, a OAK-D Lite e o projetor LED consomem muita energia; pilhas 18650 envelhecidas ou de baixa descarga não aguentam os picos e a tensão cai, reiniciando o Jetson.",
+      action: "1) Use o robô a carregar (função UPS) durante tarefas paradas como programar ou mapear; 2) Desligue o projetor LED e feche nós/câmaras que não estão a ser usados; 3) Carregue até LED verde antes da aula; 4) Avise o CTE para trocar as pilhas (3 × 18650 de ≥ 2200 mAh, descarga 4C, iguais e da mesma idade)."
+    }
+  };
+
+  function diagFooterHtml() {
+    var contactShort = formatContacto(false);
+    var html = '<div class="diag-help-foot"><strong>Não resolveu?</strong> <a href="UGV_Beast_Manual_Tecnico.html#t5">Veja a tabela completa (12 casos) &rarr;</a>';
+    if (contactShort) { html += ' · Contacte o CTE: ' + contactShort; }
+    html += '</div>';
+    return html;
+  }
+
+  var ledRes = document.getElementById("ledResult");
+  var symRes = document.getElementById("symResult");
+
+  function renderLed(key) {
+    var d = LED_INFO[key];
+    ledRes.className = "diag-panel " + d.cls;
+    ledRes.innerHTML = "<h3>" + d.title + "</h3><p><strong>Significado:</strong> " + d.meaning + "</p><p><strong>O que fazer:</strong> " + d.action + "</p>" + diagFooterHtml();
+  }
+  function renderSym(key) {
+    var d = SYM_INFO[key];
+    symRes.className = "diag-panel " + d.cls;
+    symRes.innerHTML = "<h3>" + d.title + "</h3><p><strong>Causa provável:</strong> " + d.cause + "</p><p><strong>Solução:</strong> " + d.action + "</p>" + diagFooterHtml();
+  }
+
+  var ledBtns = Array.prototype.slice.call(document.querySelectorAll("#ledButtons .led-btn"));
+  ledBtns.forEach(function(b) {
+    b.addEventListener("click", function() {
+      ledBtns.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+      renderLed(b.getAttribute("data-led"));
+    });
+  });
+
+  var symBtns = Array.prototype.slice.call(document.querySelectorAll("#symButtons .sym-btn"));
+  symBtns.forEach(function(b) {
+    b.addEventListener("click", function() {
+      symBtns.forEach(function(x) { x.classList.remove("active"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("active");
+      b.setAttribute("aria-pressed", "true");
+      renderSym(b.getAttribute("data-sym"));
+    });
+  });
+
+  renderLed("oled_ok");
+  renderSym("no_hotspot");
+
+  var KEY = "ugv-beast-hub-checklist";
+  var TTL_MS = (CONFIG.checklistValidadeHoras || 4) * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".check-grid input"));
+  var returnReadyBox = document.getElementById("returnReadyBox");
+  var returnRegBtn = document.getElementById("returnRegBtn");
+  var saved = {};
+
+  if (returnRegBtn && CONFIG.urlRegistoDevolucao) {
+    returnRegBtn.href = CONFIG.urlRegistoDevolucao;
+    returnRegBtn.hidden = false;
+  }
+
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+
+  function syncReturnState() {
+    var allDone = boxes.length > 0 && boxes.every(function(b) { return b.checked; });
+    if (returnReadyBox) returnReadyBox.hidden = !allDone;
+  }
+
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+      syncReturnState();
+    });
+  });
+  syncReturnState();
+
+  document.getElementById("hubResetCheck").addEventListener("click", function() {
+    boxes.forEach(function(b) { b.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    syncReturnState();
+  });
+})();
+</script>
+<script src="../cte-diag.js"></script>
+</body>
+</html>

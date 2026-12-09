@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô UGV Beast Jetson Orin — Guia de Início Rápido (CTE · INV-002)</title>
+<meta name="description" content="Guia de início rápido A4 do Robô AI UGV Beast PT Jetson Orin com ROS 2 (INV-002): 6 passos, anatomia, endereços e comandos ROS 2, regras de ouro e checklist de devolução.">
+<meta property="og:title" content="Robô UGV Beast Jetson Orin — Guia de Início Rápido A4 (CTE)">
+<meta property="og:description" content="Folha A4 para imprimir e plastificar: ligar, controlar pela web, ROS 2 e devolver o robô UGV Beast (INV-002).">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F2A36'/%3E%3Crect x='6' y='40' width='52' height='16' rx='8' fill='%232C3B4B' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='15' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='32' cy='48' r='3' fill='%23fff'/%3E%3Ccircle cx='49' cy='48' r='3' fill='%23fff'/%3E%3Crect x='11' y='26' width='42' height='14' rx='3' fill='%23E8711C' stroke='%23fff' stroke-width='2'/%3E%3Crect x='15' y='19' width='12' height='7' rx='2' fill='%234CE0F5'/%3E%3Crect x='36' y='10' width='16' height='10' rx='2.5' fill='%231F2A36' stroke='%234CE0F5' stroke-width='2'/%3E%3Ccircle cx='44' cy='15' r='2.4' fill='%23CCCC65'/%3E%3Cline x1='44' y1='20' x2='44' y2='26' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --amber: #B9770E;
+  --amber-soft: #FEF9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #E4E9EF;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+  color: var(--text); background: var(--bg); line-height: 1.38;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+body { padding-bottom: 96px; }
+
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.86rem; padding: 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.topbar-in { max-width: 1020px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+
+.toolbar { max-width: 1020px; margin: 14px auto 0; padding: 0 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.toolbar-info { font-size: 0.85rem; color: var(--grey); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { font: inherit; font-size: 0.88rem; font-weight: 600; border-radius: 6px; padding: 7px 13px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; color: var(--dark); transition: all 0.15s ease; }
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary { background: var(--acc-btn); color: #fff; border-color: var(--acc-btn); }
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+
+.sheet { max-width: 1020px; margin: 12px auto 28px; background: #fff; border-radius: 12px; box-shadow: 0 10px 30px rgba(31, 42, 54, 0.12); overflow: hidden; border: 1px solid var(--line); }
+
+header.hero { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; padding: 18px 24px 14px; display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; border-bottom: 4px solid var(--acc); }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #FFD2B3; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+.hero h1 { margin: 0; font-size: 1.75rem; line-height: 1.12; }
+.hero p.sub { margin: 4px 0 0; color: #C7D6E5; font-size: 0.88rem; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, minmax(105px, 1fr)); gap: 8px; margin-top: 10px; }
+.kpi { background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16); border-radius: 8px; padding: 6px 8px; text-align: center; }
+.kpi strong { display: block; font-size: 0.96rem; color: #FFB37B; line-height: 1.15; }
+.kpi span { font-size: 0.68rem; color: #D2DFEC; text-transform: uppercase; letter-spacing: 0.03em; }
+.hero-art { width: 108px; height: 96px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 6px; }
+
+.content { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 13px; }
+.section-title { display: flex; align-items: center; gap: 8px; font-size: 0.92rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--dark); margin: 0 0 8px; padding-bottom: 4px; border-bottom: 2px solid var(--light); }
+.section-title .tag { background: var(--dark); color: #fff; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; }
+.section-title.red .tag { background: var(--red-text); }
+.section-title.teal .tag { background: var(--teal-text); }
+.section-title.acc .tag { background: var(--acc-btn); }
+.section-title.green .tag { background: var(--green-text); }
+
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+.step-card { background: var(--light); border: 1px solid var(--line); border-top: 3px solid var(--teal); border-radius: 8px; padding: 8px 10px; }
+.step-head { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+.step-num { width: 22px; height: 22px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; font-size: 0.78rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.step-card h3 { margin: 0; font-size: 0.85rem; color: var(--dark); }
+.step-card p { margin: 0; font-size: 0.77rem; color: #364554; }
+
+.mid-grid { display: grid; grid-template-columns: 1.04fr 1fr; gap: 14px; align-items: stretch; }
+.panel { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; background: #fff; }
+
+.anatomy-wrap { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: center; }
+.anatomy-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; font-size: 0.75rem; }
+.anatomy-list li { display: flex; gap: 6px; align-items: flex-start; }
+.pin { min-width: 18px; height: 18px; border-radius: 50%; background: var(--acc); color: #fff; font-size: 0.68rem; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.pin.blue { background: var(--blue); }
+.pin.teal { background: var(--teal); }
+.pin.dark { background: var(--dark); }
+
+table.mini { width: 100%; border-collapse: collapse; font-size: 0.74rem; margin-bottom: 8px; }
+table.mini th, table.mini td { border: 1px solid var(--line); padding: 4px 7px; text-align: left; vertical-align: middle; }
+table.mini thead th { background: var(--dark); color: #fff; font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.03em; }
+table.mini tbody tr:nth-child(even) { background: var(--light); }
+
+.led-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: middle; border: 1px solid rgba(0,0,0,0.22); }
+.led-green { background: #27AE60; }
+.led-purple { background: #8E44AD; }
+.led-amber { background: #F39C12; }
+.led-red { background: #E74C3C; }
+
+.rules-box { background: var(--red-soft); border: 1.5px solid #E5B4AE; border-left: 5px solid var(--red); border-radius: 9px; padding: 10px 13px; }
+.rules-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.rule-item { background: #fff; border: 1px solid #F0CFCB; border-radius: 7px; padding: 7px 8px; font-size: 0.74rem; }
+.rule-item > strong:first-child { display: block; color: var(--red-text); font-size: 0.77rem; margin-bottom: 2px; }
+
+.bottom-grid { display: grid; grid-template-columns: 1.25fr 0.95fr 145px; gap: 12px; align-items: stretch; }
+.check-box { background: var(--green-soft); border: 1px solid #B7DEC8; border-left: 4px solid var(--green); border-radius: 8px; padding: 9px 11px; }
+.check-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 0.75rem; }
+.check-list label { display: flex; align-items: flex-start; gap: 6px; cursor: pointer; }
+.check-list input { margin-top: 2px; accent-color: var(--green); }
+.check-list input:checked + span { color: var(--grey); text-decoration: line-through; }
+
+.net-box { background: var(--blue-soft); border: 1px solid #BBD4F0; border-left: 4px solid var(--blue); border-radius: 8px; padding: 9px 11px; font-size: 0.75rem; }
+.net-box ul { margin: 0; padding-left: 16px; }
+.net-box li { margin: 3px 0; }
+
+.qr-box { border: 1.5px dashed var(--grey); border-radius: 8px; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: var(--light); font-size: 0.68rem; color: var(--grey); }
+.qr-placeholder { width: 78px; height: 78px; border: 1px solid var(--line); background: #fff; border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; padding: 5px; }
+.qr-box strong { color: var(--dark); font-size: 0.72rem; display: block; }
+
+.sheet-footer { background: var(--dark); color: #C7D6E5; font-size: 0.72rem; padding: 7px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.sheet-footer strong { color: #fff; }
+
+@media (max-width: 860px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid { grid-template-columns: 1fr; }
+  .mid-grid, .bottom-grid { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr 1fr; }
+}
+
+
+.fab-help {
+  position: fixed; right: 18px; bottom: 18px; z-index: 90;
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px;
+  border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none;
+  font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc);
+  box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); transition: transform 0.15s ease, background 0.15s ease;
+}
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+
+@media (max-width: 600px) {
+  .topbar { padding: 8px 14px; }
+  .sheet { margin-left: 8px; margin-right: 8px; }
+  header.hero { grid-template-columns: 1fr; padding: 14px 16px; }
+  .hero-art { display: none; }
+  .kpi-row { grid-template-columns: 1fr 1fr; }
+  .anatomy-wrap { grid-template-columns: 1fr; justify-items: center; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .step-card p, .anatomy-list, .rule-item, .check-list, .net-box { font-size: 0.85rem; }
+  table.mini { font-size: 0.81rem; }
+  .fab-help { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 0.84rem; }
+}
+
+@page { size: A4 portrait; margin: 5mm; }
+@media print {
+  html, body { background: #fff; padding-bottom: 0; line-height: 1.24; font-size: 12.2px; }
+  .topbar, .toolbar, .fab-help { display: none !important; }
+  .sheet { max-width: none; margin: 0; border: none; border-radius: 0; box-shadow: none; }
+  header.hero { padding: 9px 14px 8px; gap: 12px; }
+  .hero-badge { margin-bottom: 3px; font-size: 0.68rem; padding: 2px 8px; }
+  .hero h1 { font-size: 1.48rem; }
+  .hero p.sub { font-size: 0.84rem; margin-top: 2px; }
+  .hero-art { width: 84px; height: 74px; padding: 4px; }
+  .hero-art svg { width: 72px; height: 56px; }
+  .kpi-row { grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+  .kpi { padding: 4px 6px; }
+  .kpi strong { font-size: 0.9rem; }
+  .kpi span { font-size: 0.64rem; }
+  .content { padding: 8px 12px 8px; gap: 7px; }
+  .section-title { font-size: 0.86rem; margin-bottom: 5px; padding-bottom: 3px; }
+  .steps-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .step-card { padding: 5px 7px; }
+  .step-head { margin-bottom: 2px; }
+  .step-num { width: 18px; height: 18px; font-size: 0.72rem; }
+  .step-card h3 { font-size: 0.84rem; }
+  .mid-grid { grid-template-columns: 1.02fr 1fr; gap: 8px; }
+  .panel { padding: 7px 9px; }
+  .anatomy-wrap { grid-template-columns: 100px 1fr; gap: 7px; }
+  .anatomy-wrap svg { width: 98px; height: auto; }
+  .anatomy-list { gap: 3px; }
+  .pin { min-width: 15px; height: 15px; font-size: 0.64rem; }
+  .step-card p, .anatomy-list, .rule-item, .check-list, .net-box { font-size: 0.76rem; }
+  table.mini { font-size: 0.73rem; margin-bottom: 5px; }
+  table.mini th, table.mini td { padding: 2.5px 5px; }
+  .rules-box { padding: 7px 10px; }
+  .rules-grid { grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .rule-item { padding: 5px 6px; }
+  .rule-item > strong:first-child { font-size: 0.78rem; }
+  .bottom-grid { grid-template-columns: 1.25fr 0.95fr 116px; gap: 7px; }
+  .check-box, .net-box { padding: 6px 8px; }
+  .check-list { gap: 3px; }
+  .net-box li { margin: 2px 0; }
+  .qr-box { padding: 5px; font-size: 0.66rem; }
+  .qr-placeholder { width: 62px; height: 62px; margin-bottom: 3px; }
+  .qr-placeholder svg { width: 52px; height: 52px; }
+  .sheet-footer { padding: 4px 12px; font-size: 0.72rem; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Robô UGV Beast Jetson Orin</a> &rsaquo; Guia de Início Rápido</nav>
+    <div>Equipamento <strong>INV-002</strong> · 5 robôs · Armário D1.4C-MF-A04</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="toolbar-info">
+    <strong>Guia de Início Rápido A4 · Robô UGV Beast Jetson Orin (INV-002)</strong>
+    <span>Desenhado para consulta rápida online e impressão plastificada para guardar junto aos robôs.</span>
+  </div>
+  <div class="toolbar-actions">
+    <a class="btn" href="index.html">&larr; Página UGV Beast</a>
+    <a class="btn" href="UGV_Beast_Manual_Utilizador.html">Manual Completo</a>
+    <button class="btn" type="button" id="resetChecks">Limpar Checklist</button>
+    <button class="btn btn-primary" type="button" onclick="window.print()">Imprimir / Guardar PDF (A4)</button>
+  </div>
+</div>
+
+<article class="sheet">
+  <header class="hero">
+    <div>
+      <div class="hero-badge">CTE Informático · Inventário INV-002 · Armário D1.4C-MF-A04 (5 Robôs)</div>
+      <h1>Robô UGV Beast Jetson Orin — Guia de Início Rápido</h1>
+      <p class="sub">Robô de lagartas com Jetson Orin Nano 4 GB · LiDAR D500 + OAK-D Lite + Pan-Tilt · Painel Web, JupyterLab &amp; ROS 2 Humble</p>
+      <div class="kpi-row">
+        <div class="kpi"><strong>~2,9 kg</strong><span>Só no Chão (2 × 2 m)</span></div>
+        <div class="kpi"><strong>3 × 18650</strong><span>Carregador 12,6 V 2 A</span></div>
+        <div class="kpi"><strong>192.168.50.5</strong><span>Hotspot AccessPopup</span></div>
+        <div class="kpi"><strong>:5000 · :8888</strong><span>Painel Web · JupyterLab</span></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 140 110" width="96" height="76" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="72" width="124" height="28" rx="14" fill="#2C3B4B" stroke="#fff" stroke-width="2.4"/>
+        <circle cx="24" cy="86" r="7" stroke="#fff" stroke-width="2"/><circle cx="52" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="70" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="88" cy="86" r="5" stroke="#9FB3C8" stroke-width="1.6"/><circle cx="116" cy="86" r="7" stroke="#fff" stroke-width="2"/>
+        <rect x="18" y="46" width="104" height="26" rx="6" fill="#E8711C" stroke="#fff" stroke-width="2.4"/>
+        <rect x="26" y="52" width="26" height="12" rx="2" fill="#1F2A36" stroke="#4CE0F5" stroke-width="1.6"/>
+        <rect x="30" y="34" width="24" height="12" rx="4" fill="rgba(76,224,245,0.35)" stroke="#4CE0F5" stroke-width="2.2"/>
+        <line x1="88" y1="46" x2="88" y2="30" stroke="#fff" stroke-width="3"/>
+        <rect x="72" y="12" width="34" height="18" rx="4" fill="#1F2A36" stroke="#fff" stroke-width="2.4"/>
+        <circle cx="96" cy="21" r="5" stroke="#4CE0F5" stroke-width="2.2"/>
+        <circle cx="79" cy="21" r="2.6" fill="#CCCC65" stroke="none"/>
+      </svg>
+    </div>
+  </header>
+
+  <div class="content">
+    <!-- BLOCO 1: 6 PASSOS -->
+    <section>
+      <h2 class="section-title teal"><span class="tag">1</span> Da Preparação ao Encerramento em 6 Passos</h2>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">1</span><h3>Pilhas e Inspeção</h3></div>
+          <p>Interruptor em <strong>OFF</strong>. Confirme as <strong>3 pilhas 18650</strong> com + / − certos e o <strong>LED do módulo apagado</strong> (aceso = invertida!).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">2</span><h3>Preparar o Chão</h3></div>
+          <p>Liberte <strong>2 × 2 m no chão</strong>, sem mochilas, cabos, pés nem degraus. <strong>Nunca</strong> ponha o robô a andar em cima de mesas.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">3</span><h3>Ligar e Ler o OLED</h3></div>
+          <p>Interruptor em <strong>ON</strong> e aguarde <strong>1–2 min</strong>. Anote o IP da linha <strong>W</strong> do OLED (<code>192.168.50.5</code> em hotspot).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">4</span><h3>Ligar o Portátil</h3></div>
+          <p>Wi-Fi <code>AccessPopup</code> (palavra-passe do professor) → <code>http://IP:5000</code> (painel) ou <code>:8888</code> (JupyterLab).</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">5</span><h3>Conduzir e Vigiar</h3></div>
+          <p>Velocidade <strong>baixa</strong> e um colega pronto a <strong>parar</strong> (botão parar · tecla <code>K</code> · <code>Ctrl+C</code>). Mãos fora das lagartas!</p>
+        </div>
+        <div class="step-card">
+          <div class="step-head"><span class="step-num">6</span><h3>Encerrar e Carregar</h3></div>
+          <p><code>sudo shutdown -h now</code>, esperar o <strong>OLED apagar</strong>, só depois interruptor em <strong>OFF</strong> e ligar o carregador.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCO 2: ANATOMIA + COMANDOS/LUZES -->
+    <div class="mid-grid">
+      <section class="panel">
+        <h2 class="section-title acc"><span class="tag">2</span> Anatomia do UGV Beast</h2>
+        <div class="anatomy-wrap">
+          <svg viewBox="0 0 154 140" width="128" height="116" aria-label="Esquema do robô UGV Beast">
+            <rect x="8" y="94" width="138" height="34" rx="17" fill="#2C3B4B" stroke="#1F2A36" stroke-width="2.5"/>
+            <circle cx="26" cy="111" r="8" fill="#EEF2F6" stroke="#1F2A36" stroke-width="2"/><circle cx="128" cy="111" r="8" fill="#EEF2F6" stroke="#1F2A36" stroke-width="2"/>
+            <rect x="18" y="62" width="118" height="32" rx="6" fill="#E8711C" stroke="#1F2A36" stroke-width="2.5"/>
+            <rect x="26" y="69" width="28" height="14" rx="2" fill="#1F2A36"/>
+            <rect x="30" y="46" width="28" height="16" rx="5" fill="#E6F4F6" stroke="#1E7E8C" stroke-width="2.5"/>
+            <line x1="100" y1="62" x2="100" y2="40" stroke="#1F2A36" stroke-width="4"/>
+            <rect x="80" y="18" width="40" height="22" rx="5" fill="#1F2A36"/>
+            <circle cx="108" cy="29" r="6" fill="#EEF2F6" stroke="#4CE0F5" stroke-width="2"/>
+            <circle cx="88" cy="29" r="3" fill="#CCCC65"/>
+            <circle cx="100" cy="10" r="8.5" fill="#E8711C"/><text x="100" y="13.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">1</text>
+            <circle cx="44" cy="36" r="8.5" fill="#1E7E8C"/><text x="44" y="39.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">2</text>
+            <circle cx="40" cy="76" r="8.5" fill="#1D63B8"/><text x="40" y="79.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">3</text>
+            <circle cx="120" cy="78" r="8.5" fill="#1F2A36"/><text x="120" y="81.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">4</text>
+            <circle cx="77" cy="111" r="8.5" fill="#1E7E8C"/><text x="77" y="114.5" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">5</text>
+          </svg>
+          <ul class="anatomy-list">
+            <li><span class="pin">1</span><div><strong>Pan-Tilt (Topo):</strong> câmara grande-angular <strong>5 MP</strong> + <strong>projetor LED</strong>; 2 eixos, 360° na horizontal. Não forçar à mão!</div></li>
+            <li><span class="pin teal">2</span><div><strong>LiDAR D500 360°</strong> e câmara de profundidade <strong>OAK-D Lite</strong>: mapas 2D/3D e obstáculos.</div></li>
+            <li><span class="pin blue">3</span><div><strong>Ecrã OLED:</strong> linhas E (cabo), <strong>W (IP Wi-Fi)</strong>, portas 5000/8888 e modo AP/STA.</div></li>
+            <li><span class="pin dark">4</span><div><strong>Jetson Orin Nano 4 GB + ESP32:</strong> Ubuntu 22.04, ROS 2 Humble; interruptor e conector de carga 12,6 V.</div></li>
+            <li><span class="pin teal">5</span><div><strong>Base:</strong> <strong>lagartas</strong> (roda no lugar) e módulo UPS com <strong>3 × 18650</strong> + LED de polaridade.</div></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2 class="section-title"><span class="tag">3</span> Comandos ROS 2 &amp; Luzes</h2>
+        <table class="mini">
+          <thead><tr><th>Comando (contentor ROS 2)</th><th>Ação</th></tr></thead>
+          <tbody>
+            <tr><td><code>./ros2_humble.sh</code> → <code>1</code></td><td>Inicia o contentor ROS 2 (SSH porta 23).</td></tr>
+            <tr><td><code>ros2 launch ugv_bringup bringup_lidar.launch.py use_rviz:=true</code></td><td>Liga chassis + LiDAR + RViz (sempre 1.º).</td></tr>
+            <tr><td><code>ros2 run ugv_tools keyboard_ctrl</code></td><td>Teclado: <strong>I</strong> frente · <strong>J/L</strong> rodar · <strong>K parar</strong>.</td></tr>
+            <tr><td><code>ros2 launch ugv_nav slam_nav.launch.py use_rviz:=true</code></td><td>Mapeamento SLAM + navegação.</td></tr>
+            <tr><td><code>./save_2d_gmapping_map.sh</code></td><td>Guarda o mapa (em <code>/home/ws/ugv_ws</code>).</td></tr>
+          </tbody>
+        </table>
+        <table class="mini" style="margin-bottom:0">
+          <thead><tr><th>Luz / Ecrã</th><th>Significado &amp; Ação</th></tr></thead>
+          <tbody>
+            <tr><td><span class="led-dot led-green"></span><strong>OLED com IP</strong></td><td>Pronto — abrir <code>IP:5000</code>.</td></tr>
+            <tr><td><span class="led-dot led-red"></span><strong>LED módulo pilhas</strong></td><td><strong>Pilha invertida!</strong> Não ligar nem carregar.</td></tr>
+            <tr><td><span class="led-dot led-red"></span><strong>Carregador vermelho</strong></td><td>A carregar (pode usar o robô parado).</td></tr>
+            <tr><td><span class="led-dot led-green"></span><strong>Carregador verde</strong></td><td>Carga completa — retirar carregador.</td></tr>
+            <tr><td><span class="led-dot led-amber"></span><strong>OLED sem IP &gt; 2 min</strong></td><td>App parada / sem hotspot — reiniciar corretamente.</td></tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- BLOCO 3: 5 REGRAS DE OURO -->
+    <section class="rules-box">
+      <h2 class="section-title red" style="border-bottom-color:#F0CFCB;margin-bottom:7px"><span class="tag">!</span> 5 Regras de Ouro de Segurança Obrigatórias (Robôs INV-002)</h2>
+      <div class="rules-grid">
+        <div class="rule-item"><strong>1. Pilhas Certas</strong>Polaridade + / − correta. LED do módulo aceso: não ligar nem carregar.</div>
+        <div class="rule-item"><strong>2. Só no Chão</strong>Zona de 2 × 2 m livre, longe de escadas e pés. Nunca em cima de mesas.</div>
+        <div class="rule-item"><strong>3. Devagar e Vigiado</strong>Velocidade baixa e um colega pronto a parar (K / botão parar / Ctrl+C).</div>
+        <div class="rule-item"><strong>4. Mãos Fora</strong>Não tocar nas lagartas em movimento nem forçar o pan-tilt à mão.</div>
+        <div class="rule-item"><strong>5. Shutdown Primeiro</strong>Encerrar o Jetson, esperar o OLED apagar e só depois desligar.</div>
+      </div>
+    </section>
+
+    <!-- BLOCO 4: CHECKLIST + REDE + QR CODE -->
+    <div class="bottom-grid">
+      <section class="check-box">
+        <h2 class="section-title green" style="border-bottom-color:#C5E5D2;margin-bottom:6px"><span class="tag">✓</span> Checklist de Devolução (Robô INV-002)</h2>
+        <ul class="check-list">
+          <li><label><input type="checkbox" id="ugv-iq-1"><span><strong>Jetson encerrado</strong>, OLED apagado e interruptor em OFF.</span></label></li>
+          <li><label><input type="checkbox" id="ugv-iq-2"><span><strong>Pilhas a carregar</strong> (carregador 12,6 V 2 A até LED verde).</span></label></li>
+          <li><label><input type="checkbox" id="ugv-iq-3"><span><strong>LiDAR, lentes e lagartas limpos</strong> a seco; acessórios completos.</span></label></li>
+          <li><label><input type="checkbox" id="ugv-iq-4"><span><strong>Reportado ao CTE</strong> n.º do robô (1–5), quedas, choques ou ruídos.</span></label></li>
+        </ul>
+      </section>
+
+      <section class="net-box">
+        <h2 class="section-title" style="border-bottom-color:#C5DBF2;margin-bottom:6px"><span class="tag" style="background:var(--blue)">PC</span> Ligar ao Robô</h2>
+        <ul>
+          <li><strong>Wi-Fi do robô:</strong> <code>AccessPopup</code> → IP <code>192.168.50.5</code> (ou IP da linha W em rede da escola).</li>
+          <li><strong>Painel web:</strong> <code>http://IP:5000</code> · <strong>JupyterLab:</strong> <code>http://IP:8888</code>.</li>
+          <li><strong>ROS 2:</strong> parar <code>app.py</code> → <code>./ros2_humble.sh</code> → SSH porta <code>23</code>.</li>
+        </ul>
+      </section>
+
+      <aside class="qr-box" aria-label="Espaço para QR Code do portal online">
+        <div class="qr-placeholder">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 45 45" width="72" height="72" shape-rendering="crispEdges" role="img" aria-label="Código QR para https://aem-cte-ajuda.netlify.app/UGV_Beast_Jetson_Orin/#diagnostico"><rect width="45" height="45" fill="#fff"/><path fill="#111827" d="M4 4h7v1h-7zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h3v1h-3zM21 4h3v1h-3zM27 4h1v1h-1zM30 4h3v1h-3zM34 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM20 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM29 5h1v1h-1zM34 5h1v1h-1zM40 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM19 6h1v1h-1zM21 6h6v1h-6zM30 6h2v1h-2zM34 6h1v1h-1zM36 6h3v1h-3zM40 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h1v1h-1zM18 7h2v1h-2zM21 7h3v1h-3zM27 7h6v1h-6zM34 7h1v1h-1zM36 7h3v1h-3zM40 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h3v1h-3zM16 8h1v1h-1zM18 8h1v1h-1zM24 8h2v1h-2zM27 8h1v1h-1zM30 8h2v1h-2zM34 8h1v1h-1zM36 8h3v1h-3zM40 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h2v1h-2zM17 9h1v1h-1zM20 9h1v1h-1zM22 9h5v1h-5zM29 9h2v1h-2zM32 9h1v1h-1zM34 9h1v1h-1zM40 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM32 10h1v1h-1zM34 10h7v1h-7zM12 11h3v1h-3zM17 11h1v1h-1zM20 11h3v1h-3zM25 11h1v1h-1zM27 11h2v1h-2zM30 11h2v1h-2zM4 12h1v1h-1zM8 12h1v1h-1zM10 12h6v1h-6zM22 12h2v1h-2zM28 12h1v1h-1zM33 12h5v1h-5zM40 12h1v1h-1zM4 13h1v1h-1zM12 13h3v1h-3zM18 13h1v1h-1zM20 13h1v1h-1zM23 13h3v1h-3zM27 13h1v1h-1zM29 13h4v1h-4zM34 13h1v1h-1zM36 13h1v1h-1zM38 13h2v1h-2zM6 14h2v1h-2zM9 14h2v1h-2zM18 14h1v1h-1zM20 14h3v1h-3zM24 14h2v1h-2zM27 14h2v1h-2zM31 14h1v1h-1zM33 14h1v1h-1zM35 14h3v1h-3zM4 15h1v1h-1zM6 15h4v1h-4zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM17 15h2v1h-2zM21 15h2v1h-2zM25 15h3v1h-3zM30 15h1v1h-1zM32 15h1v1h-1zM35 15h2v1h-2zM38 15h2v1h-2zM4 16h1v1h-1zM6 16h1v1h-1zM10 16h2v1h-2zM13 16h2v1h-2zM17 16h1v1h-1zM19 16h2v1h-2zM23 16h1v1h-1zM25 16h4v1h-4zM33 16h3v1h-3zM38 16h3v1h-3zM6 17h4v1h-4zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h2v1h-2zM19 17h4v1h-4zM27 17h1v1h-1zM29 17h4v1h-4zM36 17h2v1h-2zM40 17h1v1h-1zM4 18h1v1h-1zM8 18h1v1h-1zM10 18h3v1h-3zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h2v1h-2zM22 18h1v1h-1zM25 18h3v1h-3zM31 18h2v1h-2zM34 18h5v1h-5zM4 19h1v1h-1zM9 19h1v1h-1zM14 19h1v1h-1zM19 19h2v1h-2zM25 19h2v1h-2zM28 19h1v1h-1zM30 19h2v1h-2zM34 19h3v1h-3zM38 19h1v1h-1zM40 19h1v1h-1zM5 20h2v1h-2zM9 20h2v1h-2zM14 20h1v1h-1zM16 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM23 20h2v1h-2zM27 20h2v1h-2zM33 20h2v1h-2zM36 20h4v1h-4zM6 21h3v1h-3zM12 21h1v1h-1zM14 21h1v1h-1zM16 21h3v1h-3zM22 21h2v1h-2zM25 21h1v1h-1zM27 21h1v1h-1zM30 21h2v1h-2zM33 21h1v1h-1zM36 21h2v1h-2zM39 21h1v1h-1zM5 22h1v1h-1zM10 22h1v1h-1zM15 22h5v1h-5zM22 22h2v1h-2zM25 22h3v1h-3zM29 22h1v1h-1zM31 22h1v1h-1zM36 22h1v1h-1zM38 22h1v1h-1zM4 23h1v1h-1zM13 23h13v1h-13zM27 23h2v1h-2zM35 23h2v1h-2zM38 23h2v1h-2zM8 24h4v1h-4zM16 24h1v1h-1zM18 24h1v1h-1zM25 24h2v1h-2zM28 24h1v1h-1zM31 24h5v1h-5zM37 24h2v1h-2zM6 25h3v1h-3zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM18 25h3v1h-3zM25 25h1v1h-1zM27 25h1v1h-1zM29 25h1v1h-1zM31 25h2v1h-2zM35 25h2v1h-2zM39 25h2v1h-2zM4 26h2v1h-2zM10 26h1v1h-1zM15 26h5v1h-5zM21 26h1v1h-1zM24 26h1v1h-1zM27 26h1v1h-1zM29 26h3v1h-3zM33 26h1v1h-1zM35 26h4v1h-4zM8 27h1v1h-1zM11 27h1v1h-1zM13 27h4v1h-4zM18 27h2v1h-2zM21 27h2v1h-2zM26 27h1v1h-1zM28 27h1v1h-1zM30 27h1v1h-1zM32 27h5v1h-5zM38 27h2v1h-2zM6 28h1v1h-1zM9 28h2v1h-2zM13 28h3v1h-3zM17 28h2v1h-2zM22 28h2v1h-2zM26 28h2v1h-2zM33 28h3v1h-3zM37 28h4v1h-4zM4 29h2v1h-2zM7 29h1v1h-1zM9 29h1v1h-1zM11 29h1v1h-1zM15 29h1v1h-1zM17 29h2v1h-2zM20 29h1v1h-1zM23 29h2v1h-2zM27 29h1v1h-1zM29 29h3v1h-3zM36 29h2v1h-2zM8 30h5v1h-5zM14 30h3v1h-3zM20 30h1v1h-1zM22 30h1v1h-1zM24 30h1v1h-1zM27 30h2v1h-2zM30 30h3v1h-3zM34 30h5v1h-5zM6 31h4v1h-4zM14 31h2v1h-2zM17 31h2v1h-2zM21 31h1v1h-1zM25 31h2v1h-2zM30 31h1v1h-1zM35 31h2v1h-2zM38 31h2v1h-2zM4 32h2v1h-2zM8 32h3v1h-3zM12 32h3v1h-3zM18 32h2v1h-2zM23 32h4v1h-4zM28 32h1v1h-1zM31 32h10v1h-10zM12 33h4v1h-4zM17 33h5v1h-5zM26 33h3v1h-3zM30 33h1v1h-1zM32 33h1v1h-1zM36 33h1v1h-1zM39 33h1v1h-1zM4 34h7v1h-7zM12 34h4v1h-4zM17 34h4v1h-4zM22 34h1v1h-1zM25 34h6v1h-6zM32 34h1v1h-1zM34 34h1v1h-1zM36 34h1v1h-1zM4 35h1v1h-1zM10 35h1v1h-1zM14 35h4v1h-4zM20 35h1v1h-1zM23 35h3v1h-3zM27 35h1v1h-1zM32 35h1v1h-1zM36 35h3v1h-3zM40 35h1v1h-1zM4 36h1v1h-1zM6 36h3v1h-3zM10 36h1v1h-1zM12 36h2v1h-2zM15 36h4v1h-4zM20 36h1v1h-1zM24 36h1v1h-1zM32 36h7v1h-7zM40 36h1v1h-1zM4 37h1v1h-1zM6 37h3v1h-3zM10 37h1v1h-1zM14 37h1v1h-1zM16 37h1v1h-1zM18 37h1v1h-1zM21 37h3v1h-3zM25 37h3v1h-3zM29 37h3v1h-3zM34 37h2v1h-2zM40 37h1v1h-1zM4 38h1v1h-1zM6 38h3v1h-3zM10 38h1v1h-1zM17 38h3v1h-3zM22 38h2v1h-2zM25 38h4v1h-4zM30 38h1v1h-1zM33 38h2v1h-2zM4 39h1v1h-1zM10 39h1v1h-1zM14 39h1v1h-1zM16 39h1v1h-1zM19 39h7v1h-7zM28 39h1v1h-1zM31 39h1v1h-1zM33 39h2v1h-2zM36 39h1v1h-1zM38 39h2v1h-2zM4 40h7v1h-7zM12 40h1v1h-1zM14 40h5v1h-5zM24 40h2v1h-2zM27 40h2v1h-2zM31 40h1v1h-1zM33 40h3v1h-3zM38 40h3v1h-3z"/></svg>
+        </div>
+        <strong>Algo não funciona?</strong>
+        <span>Leia este código para abrir o Diagnóstico Rápido</span>
+        <!-- QR Code SVG offline (ISO/IEC 18004 V5-M) para https://aem-cte-ajuda.netlify.app/UGV_Beast_Jetson_Orin/#diagnostico -->
+      </aside>
+    </div>
+  </div>
+
+  <footer class="sheet-footer">
+    <span><strong>CTE Informático</strong> · Robô AI UGV Beast PT Jetson Orin (ROS 2) · Inventário <strong>INV-002</strong> · Armário D1.4C-MF-A04</span>
+    <span>Em caso de pilha quente/inchada, LED do módulo aceso ou queda: <strong>PARE e contacte o responsável do CTE</strong>.</span>
+  </footer>
+</article>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var KEY = "ugv-beast-infografico-check";
+  var TTL_MS = 4 * 60 * 60 * 1000;
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".check-list input"));
+  var saved = {};
+  try {
+    var raw = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (raw && raw.itens && raw.ts && (Date.now() - raw.ts) <= TTL_MS) { saved = raw.itens; }
+    else if (raw) { localStorage.removeItem(KEY); }
+  } catch (e) {}
+  boxes.forEach(function(b) {
+    b.checked = !!saved[b.id];
+    b.addEventListener("change", function() {
+      saved[b.id] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify({ itens: saved, ts: Date.now() })); } catch (e) {}
+    });
+  });
+  var resetBtn = document.getElementById("resetChecks");
+  if (resetBtn) {
+    resetBtn.addEventListener("click", function() {
+      boxes.forEach(function(b) { b.checked = false; });
+      saved = {};
+      try { localStorage.removeItem(KEY); } catch (e) {}
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -14,8 +14,8 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 - [ ] **Formulário de requisição** (`CTE_CONFIG.urlRequisicao`): colar URL do formulário (ativa automaticamente o botão «Requisitar» no Passo 4 dos equipamentos; se algum equipamento tiver formulário próprio, usar `CTE_CONFIG.equipamentos.<chave>`).
 - [ ] **Formulário de devolução** (`CTE_CONFIG.urlRegistoDevolucao`): colar URL (ativa «Registar devolução» quando os 6 itens da checklist estiverem marcados).
 - [ ] **Ligar a Carta de Habilitação à requisição:** incluir no formulário de requisição um campo para o código de verificação de 6 caracteres gerado pelo quiz.
-- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `tuxedo`, `cricut`, `activpanel`, `optika`, `wacom`, `canon6d`, `g7x3`, `ax43a`, `mc2500` e `ugvbeast` (`einstar` concluído).
-- [ ] **Testar NotebookLM com conta Google de aluno:** confirmar se as contas escolares de alunos conseguem abrir os 6 cadernos já ativos sem bloqueio do Google Workspace.
+- [x] **Cadernos NotebookLM (18/18 concluídos):** todos os 18 equipamentos têm caderno configurado, validado e partilhado em `CTE_CONFIG.notebooks` (`nao`, `avata2`, `quest3`, `robomaster`, `pocket2`, `einstar`, `tuxedo`, `cricut`, `activpanel`, `optika`, `wacom`, `canon6d`, `g7x3`, `ax43a`, `mc2500`, `ugvbeast`, `snapmaker` e `redes`).
+- [ ] **Testar NotebookLM com conta Google de aluno:** confirmar se as contas escolares de alunos conseguem abrir os 18 cadernos já ativos sem bloqueio do Google Workspace.
 
 ---
 
@@ -67,6 +67,12 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 - [ ] **Rede e credenciais:** confirmar se os robôs mantêm o hotspot `AccessPopup` de fábrica (todos com o mesmo nome e IP `192.168.50.5`) ou se passam para a rede da escola (STA), e alterar as palavras-passe de fábrica (hotspot, `jetson`, `root` do contentor) — o portal não as publica (`UGV_Beast_Manual_Utilizador.html#s4-3` e `UGV_Beast_Manual_Tecnico.html#t3`).
 - [ ] **Kit e acessórios:** confirmar se cada kit tem comando sem fios + recetor USB, numeração exterior 1–5, e as cores reais do LED do carregador 12,6 V 2 A (vermelho a carregar / verde carregado) usadas no diagnóstico.
 - [ ] **Fotografia real:** substituir a ilustração `UGV_Beast_Jetson_Orin/ugv_beast_jetson.jpg` por uma fotografia de um robô do CTE (840 × 630 px).
+
+### Impressora Multifunções 3D / Laser 10 W / CNC — Snapmaker 2.0 A350T (`INV-027` a `INV-031`)
+- [ ] **Numeração e extração nas 4 estações:** numerar fisicamente as 4 estações (`SNAP-1` a `SNAP-3` no Estúdio SC - LMAS e `SNAP-4` nas Oficinas), confirmar se todas têm caixa protetora (*Enclosure*) com conduta de extração ou *Air Purifier* ligado, e validar a presença de 4 pares de óculos laser OD6+ 450 nm + 4 caixas de ferramentas `INV-031` (`Snapmaker_2_A350T/index.html` e `Snapmaker_2_A350T_Manual_Tecnico.html`).
+
+### Equipamentos de Rede Profissional — Ubiquiti & Teltonika (`INV-161` a `INV-165`)
+- [ ] **Etiquetagem PoE e consola Protect no Estúdio 4C (`D1.4C-MF-A03`):** confirmar injetores PoE++ 802.3bt (60 W) para os 2 `USW-Flex`, colar etiquetas vermelhas («24 V PASSIVO — SÓ POWERBEAM») nos 2 injetores da PowerBeam 2AC-400 e confirmar se o CTE dispõe de consola *UniFi Protect* (Cloud Key+ / UNVR) para gravação das 2 `Camera AI 360` (`Redes_Ubiquiti_Teltonika/index.html` e `Redes_Ubiquiti_Teltonika_Manual_Tecnico.html`).
 
 ---
 

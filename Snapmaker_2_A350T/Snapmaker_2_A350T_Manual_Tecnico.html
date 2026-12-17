@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapmaker 2.0 A350T — Manual Técnico e Manutenção (CTE)</title>
+<meta name="description" content="Manual técnico das 4 estações Snapmaker 2.0 A350T (INV-027 a INV-031): segurança Laser Classe 4, materiais proibidos PVC/cloro, CAN-bus, manutenção preventiva e 12 casos de troubleshooting.">
+<meta property="og:title" content="Snapmaker 2.0 A350T — Manual Técnico e Manutenção (CTE)">
+<meta property="og:description" content="Gestão técnica das 4 estações Snapmaker 2.0 A350T (Estúdio SC - LMAS e Oficinas): segurança, manutenção e troubleshooting.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='none' stroke='%23E8711C' stroke-width='3'/%3E%3Crect x='18' y='16' width='6' height='32' rx='1.5' fill='%23D0E7E2'/%3E%3Crect x='40' y='16' width='6' height='32' rx='1.5' fill='%23D0E7E2'/%3E%3Crect x='16' y='24' width='32' height='6' rx='1.5' fill='%23fff'/%3E%3Crect x='27' y='22' width='10' height='12' rx='2' fill='%2312876F' stroke='%23fff' stroke-width='1.5'/%3E%3Cline x1='32' y1='34' x2='32' y2='45' stroke='%234CE0F5' stroke-width='2.2'/%3E%3Crect x='16' y='45' width='32' height='4' rx='1.5' fill='%23CCCC65'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.84rem; padding: 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.topbar-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+header.hero { background: linear-gradient(135deg, #16222E 0%, #1F3A4D 100%); color: #fff; padding: 38px 24px 34px; border-bottom: 4px solid var(--teal); }
+.hero-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.badge-tech { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: rgba(30, 126, 140, 0.35); border: 1px solid rgba(114, 217, 232, 0.4); color: #9EEAF5; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+.hero h1 { margin: 0; font-size: clamp(1.9rem, 4.2vw, 2.75rem); line-height: 1.12; }
+.hero .sub { color: #9EEAF5; font-size: 1.12rem; margin: 6px 0 10px; font-weight: 600; }
+.hero .meta { color: #B8CAD9; font-size: 0.92rem; margin: 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 265px 1fr; gap: 44px; padding: 32px 24px 80px; }
+nav.toc { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow: auto; font-size: 0.88rem; border-right: 1px solid var(--line); padding-right: 16px; }
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--teal-soft); color: var(--teal-text); }
+main { min-width: 0; max-width: 850px; }
+section { margin-bottom: 42px; }
+section > h2 { font-size: 1.55rem; margin: 0 0 12px; color: var(--dark); border-bottom: 2px solid var(--light); padding-bottom: 6px; }
+h3 { font-size: 1.14rem; color: var(--teal-text); margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; background: var(--light); padding: 1px 5px; border-radius: 4px; }
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+.note { border: 1px solid; border-left-width: 5px; border-radius: 8px; padding: 12px 16px; margin: 14px 0 18px; }
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+.filter-input { width: 100%; font: inherit; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 8px; margin-bottom: 12px; background: var(--light); }
+.filter-input:focus { outline: none; border-color: var(--teal); background: #fff; }
+.btn { font: inherit; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--dark); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+footer { text-align: center; color: var(--grey); font-size: 0.86rem; padding: 24px 24px 96px; border-top: 1px solid var(--line); background: var(--light); }
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+}
+@media print {
+  .topbar, nav.toc, .filter-input, .no-print, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .layout { display: block; padding: 10px 0 0; }
+  main { max-width: none; }
+  tr, .note { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Snapmaker 2.0 A350T</a> &rsaquo; Manual Técnico</nav>
+    <div class="topbar-links">
+      <a href="Snapmaker_2_A350T_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Snapmaker_2_A350T_Manual_Utilizador.html">Manual de Utilizador</a>
+      <a href="Snapmaker_2_A350T_Quiz_Habilitacao.html">Carta de Operador</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge-tech">Área Técnica · Docentes Responsáveis &amp; Equipa CTE</span>
+      <h1>Snapmaker 2.0 A350T — Manual Técnico e Manutenção</h1>
+      <p class="sub">4 Estações (INV-027–INV-031), Segurança Laser Classe 4, CAN-Bus, Manutenção Preventiva e 12 Casos de Troubleshooting</p>
+      <p class="meta">Estúdio SC - LMAS (3) · Oficinas (1) · Versão 1.0 · dezembro de 2026</p>
+    </div>
+    <button class="btn no-print" type="button" onclick="window.print()">Imprimir / Guardar PDF</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice técnico">
+    <h2>Índice Técnico</h2>
+    <ul>
+      <li><a href="#t1">1. Âmbito e parque instalado</a></li>
+      <li><a href="#t2">2. Segurança Laser Classe 4 e Materiais Proibidos</a></li>
+      <li><a href="#t3">3. Arquitetura CAN-Bus, Firmware e Rede</a></li>
+      <li><a href="#t4">4. Manutenção preventiva (3D / Laser / CNC)</a></li>
+      <li><a href="#t5">5. Matriz de Troubleshooting (12 casos)</a></li>
+      <li><a href="#t6">6. Emergência, incêndio e retirada de serviço</a></li>
+      <li><a href="#t7">7. Ficha de inspeção e calibração</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="t1">
+      <h2>1. Âmbito e parque instalado</h2>
+      <p>Este manual destina-se aos docentes responsáveis e equipa técnica do CTE Informático para gestão das <strong>4 estações Snapmaker 2.0 A350T Ultimate Combo</strong> (20 artigos no inventário: <code>INV-027</code> a <code>INV-031</code> — 3 no <strong>Estúdio SC - LMAS</strong> e 1 nas <strong>Oficinas</strong>).</p>
+      <p><strong>Recomendação organizativa:</strong> etiquetar cada estação (<code>SNAP-1</code> a <code>SNAP-3</code> no SC - LMAS e <code>SNAP-4</code> nas Oficinas) juntamente com os respetivos módulos e caixa de ferramentas <code>INV-031</code>; sempre que possível, manter 2 estações dedicadas a 3D, 1 a Laser 10 W e 1 a CNC para reduzir a frequência de trocas de cabeçote e desgaste dos conectores CAN-bus.</p>
+    </section>
+
+    <section id="t2">
+      <h2>2. Segurança Laser Classe 4 e Materiais Proibidos</h2>
+      <aside class="note danger"><strong>Norma EN/IEC 60825-1 (Laser Classe 4 — 10 W, 450–460 nm):</strong> Exige controlo rigoroso de acessos durante corte/gravação, caixa protetora fechada com interbloqueio ativo (<em>Door Detection ON</em>), óculos certificados <strong>OD6+ para 450 nm</strong>, extração de fumos funcional (exterior ou purificador com filtros HEPA/carvão ativos) e extintor de CO₂ acessível na sala.</aside>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Material</th><th>Permitido no Laser 10 W?</th><th>Motivo técnico / risco</th></tr></thead>
+          <tbody>
+            <tr><td>Madeira natural (tília, bétula), contraplacado p/ laser, cortiça, papel, cartão, ardósia, alumínio anodizado</td><td><strong>SIM (com extração + vigilância)</strong></td><td>Materiais seguros; ajustar velocidade/potência e vigiar risco de chama em madeira/cartão.</td></tr>
+            <tr><td><strong>PVC, vinil adesivo, vinil HTV, couro sintético (napa/PVC)</strong></td><td><strong>PROIBIDO!</strong></td><td>Liberta <strong>gás cloro / ácido clorídrico (HCl)</strong> altamente tóxico para pulmões e corrosivo para guias e placas eletrónicas.</td></tr>
+            <tr><td><strong>Policarbonato (Lexan), ABS, HDPE, espuma PS, fibra de carbono</strong></td><td><strong>PROIBIDO!</strong></td><td>Fumos de cianeto/estireno tóxicos, derretimento inflamável ou poeiras condutoras perigosas.</td></tr>
+            <tr><td>Vidro transparente, acrílico transparente, metais espelhados (cobre/latão/aço)</td><td><strong>Não recomendado / Risco reflexo</strong></td><td>O feixe azul de 450 nm atravessa materiais transparentes ou reflete em metal polido (perigo ocular e dano no díodo).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="t3">
+      <h2>3. Arquitetura CAN-Bus, Firmware e Rede</h2>
+      <ul>
+        <li><strong>Barramento CAN-bus (24 V DC):</strong> O controlador central alimenta e comunica com módulos lineares (X, Y1, Y2, Z1, Z2), cabeçote, mesa aquecida e <em>Enclosure</em>. <strong>Nunca ligar/desligar qualquer cabo em tensão!</strong></li>
+        <li><strong>Firmware:</strong> Manter o firmware da Snapmaker 2.0 atualizado (indispensável para deteção correta do Módulo de Extrusão Dupla <code>INV-028</code> e Laser 10 W <code>INV-029</code>). Atualizar via pen USB (ficheiro oficial <code>.bin</code>) ou Wi-Fi em <em>Settings → Firmware Update</em>.</li>
+        <li><strong>Rede escolar:</strong> Se o isolamento de clientes Wi-Fi impedir o Luban de descobrir a estação, utilizar o modo de ligação manual por IP ou transferência por <strong>pen USB</strong>.</li>
+      </ul>
+    </section>
+
+    <section id="t4">
+      <h2>4. Manutenção preventiva (3D / Laser / CNC)</h2>
+      <ul>
+        <li><strong>Extrusão Dupla (<code>INV-028</code>):</strong> Limpar chapa PEI com IPA; inspecionar desgaste dos bicos de latão 0,4 mm (substituir <em>hotends</em> gastos); guardar bobinas de filamento (especialmente PETG/PVA/TPU) em sacos estanques com sílica-gel.</li>
+        <li><strong>Laser 10 W (<code>INV-029</code>):</strong> Inspecionar semanalmente a lente protetora inferior; limpar (em <code>OFF</code> e frio!) com cotonete sem pelos e álcool isopropílico se apresentar depósitos de resina/fumo; substituir filtros do purificador/limpar grelha da ventoinha de extração.</li>
+        <li><strong>CNC (<code>INV-030</code>):</strong> Aspirar rigorosamente poeiras das ranhuras dos módulos lineares após cada aula CNC (pó de MDF desgasta rolamentos se entrar nas fendas); inspecionar desgaste das fresas e integridade da pinça ER11; substituir a mesa de sacrifício MDF quando estiver demasiado escavada.</li>
+        <li><strong>Estrutura e parafusos:</strong> Verificar trimestralmente aperto dos parafusos dos módulos lineares, cablagem sem folgas e sensores magnéticos das portas da caixa.</li>
+      </ul>
+    </section>
+
+    <section id="t5">
+      <h2>5. Matriz de Troubleshooting (12 casos)</h2>
+      <input type="search" id="tsFilter" class="filter-input" placeholder="Filtrar casos (ex.: laser, bico, PEI, PVC, CAN, ER11, Wi-Fi, homing)..." aria-label="Filtrar tabela de troubleshooting">
+      <div class="tw">
+        <table id="tsTable">
+          <thead><tr><th>#</th><th>Sintoma / Alerta</th><th>Causa provável</th><th>Intervenção técnica</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Cabeçote não reconhecido no ecrã</td><td>Cabo CAN-bus solto, pino dobrado ou firmware antigo</td><td>Desligar (OFF), verificar conectores/pinos e atualizar firmware oficial Snapmaker 2.0.</td></tr>
+            <tr><td>2</td><td>Erro <em>Thermal Runaway</em> / leitura 0 °C ou 350 °C</td><td>Hotend mal encaixado ou termístor partido na Extrusão Dupla</td><td>Parar em OFF, arrefecer &lt; 50 °C, retirar/reencaixar o hotend de 3 s ou substituir por sobresselente.</td></tr>
+            <tr><td>3</td><td>1.ª camada não adere ou raspa na chapa PEI</td><td>Gordura na PEI ou Z-offset incorreto</td><td>Limpar PEI com IPA, refazer nivelamento automático e recalibrar Z-offset com cartão.</td></tr>
+            <tr><td>4</td><td>Entupimento recorrente no bico (3D)</td><td>Filamento húmido, poeira ou retração excessiva</td><td>Fazer <em>cold pull</em> / limpeza com agulha 0,4 mm ou trocar hotend rápido; secar bobina.</td></tr>
+            <tr><td>5</td><td>Desvio entre cor 1 e cor 2 (Extrusão Dupla)</td><td>Offset XY dos bicos descalibrado após troca de hotend</td><td>Executar rotina oficial de calibração XY dos dois bicos no ecrã tátil.</td></tr>
+            <tr><td>6</td><td>Alerta «Porta Aberta» com portas fechadas</td><td>Íman da porta desalinhado ou sensor Hall solto</td><td>Alinhar dobradiças/ímanes da <em>Enclosure</em> e verificar ligação do cabo do módulo da caixa.</td></tr>
+            <tr><td>7</td><td>Laser 10 W perde potência de corte</td><td>Lente protetora suja de resina ou foco errado</td><td>Limpar lente (fria e OFF!) com IPA + cotonete; repetir calibração de foco/espessura.</td></tr>
+            <tr><td>8</td><td>Laser pausa por sobreaquecimento/inclinação</td><td>Ventoinha do módulo obstruída ou parafusos M4 soltos</td><td>Deixar arrefecer 10 min, limpar ventoinha a seco e verificar aperto dos 4 parafusos M4.</td></tr>
+            <tr><td>9</td><td>Fumo denso / cheiro químico no Laser</td><td>Extração obstruída ou material proibido (PVC/vinil)</td><td>Parar de imediato, ventilar sala, confirmar material e inspecionar eventual corrosão na ótica.</td></tr>
+            <tr><td>10</td><td>Fresa CNC parte ou vibra demasiado</td><td><em>Stepdown</em> excessivo, grampo frouxo ou pinça ER11 solta</td><td>Reduzir <em>stepdown</em> (0,4–0,8 mm), inspecionar pinça ER11 e reforçar fixação com grampos.</td></tr>
+            <tr><td>11</td><td>Luban não encontra estação por Wi-Fi</td><td>Isolamento AP na rede escolar ou IP alterado</td><td>Ligar por IP manual ou transferir ficheiros por pen USB diretamente no ecrã tátil.</td></tr>
+            <tr><td>12</td><td>Batida nos fins de curso (<em>Homing</em>)</td><td>Obstrução física ou fim de curso interno avariado</td><td>Cortar energia em OFF, remover obstáculos; testar sensores em consola Luban (<code>M119</code>).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="t6">
+      <h2>6. Emergência, incêndio e retirada de serviço</h2>
+      <ul>
+        <li><strong>Chama na caixa durante corte Laser:</strong> Cortar imediatamente a energia (paragem de emergência / ficha), manter as portas fechadas se o foco for pequeno para abafar oxigénio e acionar extintor de <strong>CO₂</strong> se a chama persistir (evacuar e ativar protocolo escolar).</li>
+        <li><strong>Retirada de serviço:</strong> Etiquetar como «FORA DE SERVIÇO» e retirar da tomada sempre que haja cheiro a queimado eletrónico, lente laser estalada, cabo CAN-bus esmagado, sensor de porta inoperacional ou módulo linear bloqueado.</li>
+      </ul>
+    </section>
+
+    <section id="t7">
+      <h2>7. Ficha de inspeção e calibração (INV-027–INV-031)</h2>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Estação (#1–#4)</th><th>Módulo</th><th>Verificação (Lente/Bicos/PEI/ER11/Porta)</th><th>Responsável</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual Técnico — Snapmaker 2.0 A350T (<code>INV-027</code>–<code>INV-031</code>) · <a href="index.html">&larr; Voltar à página Snapmaker</a>
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var input = document.getElementById("tsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tsTable tbody tr"));
+  if (!input) return;
+  input.addEventListener("input", function() {
+    var q = (input.value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    rows.forEach(function(tr) {
+      var txt = (tr.textContent || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      tr.style.display = (!q || txt.indexOf(q) !== -1) ? "" : "none";
+    });
+  });
+})();
+</script>
+</body>
+</html>

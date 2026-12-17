@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snapmaker 2.0 A350T — Manual de Utilizador (CTE)</title>
+<meta name="description" content="Manual de utilizador da Snapmaker 2.0 A350T Ultimate Combo (INV-027 a INV-031): segurança 3D/Laser 10W/CNC, troca de módulos, calibração, Luban e 5 projetos pedagógicos.">
+<meta property="og:title" content="Snapmaker 2.0 A350T — Manual de Utilizador e 5 Projetos (CTE)">
+<meta property="og:description" content="Guia prático completo para Impressão 3D Extrusão Dupla 300 °C, Laser 10 W e Fresagem CNC nas 4 estações Snapmaker do CTE Informático.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='10' y='10' width='44' height='44' rx='4' fill='none' stroke='%23E8711C' stroke-width='3'/%3E%3Crect x='18' y='16' width='6' height='32' rx='1.5' fill='%23D0E7E2'/%3E%3Crect x='40' y='16' width='6' height='32' rx='1.5' fill='%23D0E7E2'/%3E%3Crect x='16' y='24' width='32' height='6' rx='1.5' fill='%23fff'/%3E%3Crect x='27' y='22' width='10' height='12' rx='2' fill='%2312876F' stroke='%23fff' stroke-width='1.5'/%3E%3Cline x1='32' y1='34' x2='32' y2='45' stroke='%234CE0F5' stroke-width='2.2'/%3E%3Crect x='16' y='45' width='32' height='4' rx='1.5' fill='%23CCCC65'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --bg: #fff;
+  --text: #1F2A36;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; font: 16px/1.62 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.84rem; padding: 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.topbar-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+header.hero { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; padding: 40px 24px 36px; border-bottom: 4px solid var(--acc); }
+.hero-in { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 32px; justify-content: space-between; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; }
+.hero .sub { color: #FFB37B; font-size: 1.24rem; font-weight: 600; margin: 6px 0 12px; }
+.hero .kit { color: #C2D1E0; margin: 0; font-size: 0.96rem; }
+.hero .ver { color: #8FA3B5; font-size: 0.85rem; margin: 6px 0 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.hero-art { width: 142px; flex-shrink: 0; }
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 270px 1fr; gap: 44px; padding: 32px 24px 80px; }
+nav.toc { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow: auto; font-size: 0.88rem; border-right: 1px solid var(--line); padding-right: 16px; }
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc ul ul { padding-left: 12px; margin: 2px 0 6px; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--light); color: var(--acc-text); }
+main { min-width: 0; max-width: 840px; }
+section { margin-bottom: 42px; }
+section > h2 { font-size: 1.6rem; margin: 0 0 12px; padding-top: 8px; color: var(--dark); border-bottom: 2px solid var(--light); padding-bottom: 6px; }
+h3 { font-size: 1.18rem; color: var(--acc-text); margin: 26px 0 8px; }
+h4 { font-size: 1rem; color: var(--teal-text); margin: 16px 0 6px; }
+main a { color: var(--teal-text); font-weight: 600; }
+main a:hover { color: var(--acc-text); }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; background: var(--light); padding: 1px 5px; border-radius: 4px; }
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
+th, td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+.note { border: 1px solid; border-left-width: 5px; border-radius: 8px; padding: 12px 16px; margin: 14px 0 18px; }
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+.proj-card { border: 1px solid var(--line); border-left: 4px solid var(--teal); border-radius: 10px; padding: 14px 18px; margin: 14px 0 18px; background: #FAFBFD; }
+.proj-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.proj-head h3 { margin: 0; font-size: 1.06rem; color: var(--dark); }
+.proj-badges { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.lvl { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; background: var(--teal-soft); color: var(--teal-text); }
+.lvl.inter { background: var(--acc-soft); color: var(--acc-text); }
+.lvl.adv { background: #F4ECF7; color: #5B2C6F; }
+ul.check { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+ul.check li { margin: 0; }
+ul.check label { display: flex; gap: 10px; align-items: flex-start; background: var(--light); border-radius: 8px; padding: 10px 12px; cursor: pointer; height: 100%; border: 1px solid var(--line); }
+ul.check input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+ul.check input:checked + span { color: var(--grey); text-decoration: line-through; }
+button.reset { font: inherit; font-size: 0.88rem; font-weight: 600; border: 1px solid var(--line); background: #fff; border-radius: 6px; padding: 7px 13px; cursor: pointer; margin: 6px 8px 14px 0; }
+button.reset:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+footer { text-align: center; color: var(--grey); font-size: 0.86rem; padding: 24px 24px 96px; border-top: 1px solid var(--line); background: var(--light); }
+footer a { color: var(--teal-text); font-weight: 600; }
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+  .hero-art { width: 104px; }
+  ul.check { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .hero-art { display: none; } }
+@media print {
+  .topbar, nav.toc, button.reset, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .hero .sub { color: var(--acc-text); }
+  .hero .kit, .hero .ver { color: var(--grey); }
+  .layout { display: block; padding: 12px 0 0; }
+  main { max-width: none; }
+  h2, h3 { break-after: avoid; }
+  tr, .note, .proj-card { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Snapmaker 2.0 A350T</a> &rsaquo; Manual de Utilizador</nav>
+    <div class="topbar-links">
+      <a href="Snapmaker_2_A350T_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Snapmaker_2_A350T_Quiz_Habilitacao.html">Carta de Operador</a>
+      <a href="Snapmaker_2_A350T_Manual_Tecnico.html">Manual Técnico</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <h1>Snapmaker 2.0 A350T Ultimate Combo</h1>
+      <p class="sub">Manual de Utilizador — Impressão 3D (Extrusão Dupla), Laser 10 W e Fresagem CNC</p>
+      <p class="kit">Inventário CTE <strong>INV-027 a INV-031</strong> · 4 estações completas · Estúdio SC - LMAS (3) &amp; Oficinas (1)</p>
+      <p class="ver">Centro Tecnológico Especializado (CTE) Informático · Versão 1.0 · dezembro de 2026</p>
+    </div>
+    <svg viewBox="0 0 140 110" aria-hidden="true" class="hero-art" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="14" y="10" width="112" height="90" rx="6" fill="rgba(232,113,28,0.22)" stroke="#E8711C" stroke-width="2.6"/>
+      <rect x="34" y="20" width="10" height="66" rx="2" fill="#D0E7E2"/>
+      <rect x="96" y="20" width="10" height="66" rx="2" fill="#D0E7E2"/>
+      <rect x="28" y="38" width="84" height="10" rx="2" fill="#fff"/>
+      <rect x="59" y="34" width="22" height="22" rx="3" fill="#12876F" stroke="#fff" stroke-width="2"/>
+      <line x1="70" y1="56" x2="70" y2="78" stroke="#4CE0F5" stroke-width="2.5"/>
+      <rect x="30" y="78" width="80" height="8" rx="2" fill="#CCCC65"/>
+    </svg>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice">
+    <h2>Índice</h2>
+    <ul>
+      <li><a href="#s1">1. Sobre este manual</a></li>
+      <li><a href="#s2">2. Conhecer a estação A350T</a>
+        <ul>
+          <li><a href="#s2-1">2.1 Inventário INV-027–031</a></li>
+          <li><a href="#s2-2">2.2 Os 3 módulos e mesas</a></li>
+          <li><a href="#s2-3">2.3 Software Snapmaker Luban</a></li>
+        </ul>
+      </li>
+      <li><a href="#s3">3. Regras de segurança obrigatórias</a></li>
+      <li><a href="#s4">4. Troca segura de cabeçotes e mesas</a></li>
+      <li><a href="#s5">5. Impressão 3D (Extrusão Dupla 300 °C)</a></li>
+      <li><a href="#s6">6. Gravação e Corte Laser 10 W</a></li>
+      <li><a href="#s7">7. Fresagem CNC 3 Eixos</a></li>
+      <li><a href="#s8">8. 5 Projetos pedagógicos</a>
+        <ul>
+          <li><a href="#s8-inter">Ideias interdisciplinares</a></li>
+        </ul>
+      </li>
+      <li><a href="#s9">9. Limpeza, devolução e registo</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="s1">
+      <h2>1. Sobre este manual</h2>
+      <p>O CTE Informático dispõe de <strong>4 estações completas Snapmaker 2.0 A350T Ultimate Combo</strong> (3 no <strong>Estúdio SC - LMAS</strong> e 1 nas <strong>Oficinas</strong>), cada uma equipada com estrutura modular metálica, caixa protetora (<em>Enclosure</em>), <strong>Módulo de Extrusão Dupla 300 °C</strong>, <strong>Módulo Laser 10 W</strong>, <strong>Módulo CNC</strong> e <strong>Caixa de Ferramentas dedicada</strong>.</p>
+      <p>Antes de operar uma estação pela primeira vez, conclua a <a href="Snapmaker_2_A350T_Quiz_Habilitacao.html">Carta de Operador</a> e confirme com o docente qual o módulo atualmente montado.</p>
+      <aside class="note info"><strong>Para docentes e equipa técnica:</strong> Consulte o <a href="Snapmaker_2_A350T_Manual_Tecnico.html">Manual Técnico e Manutenção</a> para lista completa de materiais proibidos no laser (PVC/cloro), manutenção de bicos/lente/pinça ER11, firmware e matriz de 12 casos.</aside>
+    </section>
+
+    <section id="s2">
+      <h2>2. Conhecer a estação A350T</h2>
+      <h3 id="s2-1">2.1 Inventário completo das 4 estações</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Código CTE</th><th>Artigo</th><th>Qtd.</th><th>Distribuição</th></tr></thead>
+          <tbody>
+            <tr><td><code>INV-027</code></td><td><strong>Snapmaker 2.0 A350T Ultimate Combo</strong> (estrutura 3-em-1 + caixa protetora + ecrã tátil 5")</td><td>4 un.</td><td>Estúdio SC - LMAS (3) · Oficinas (1)</td></tr>
+            <tr><td><code>INV-028</code></td><td><strong>Módulo de Extrusão Dupla</strong> (até 300 °C, 4 ventoinhas, 2× bicos latão 0,4 mm, troca hotend 3 s)</td><td>4 un.</td><td>Estúdio SC - LMAS (3) · Oficinas (1)</td></tr>
+            <tr><td><code>INV-029</code></td><td><strong>Módulo Laser 10 W</strong> (díodo azul 450 nm, Classe 4, auto-foco/espessura)</td><td>4 un.</td><td>Estúdio SC - LMAS (3) · Oficinas (1)</td></tr>
+            <tr><td><code>INV-030</code></td><td><strong>Módulo CNC</strong> (spindle 50 W, 6 000–12 000 RPM, pinça ER11 3,175 mm)</td><td>4 un.</td><td>Estúdio SC - LMAS (3) · Oficinas (1)</td></tr>
+            <tr><td><code>INV-031</code></td><td><strong>Caixa de Ferramentas Snapmaker</strong> (chaves hexagonais/ER11, fresas, grampos CNC, espátula, pinças)</td><td>4 un.</td><td>Estúdio SC - LMAS (3) · Oficinas (1)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s2-2">2.2 Comparação dos 3 módulos e mesas obrigatórias</h3>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Função</th><th>Cabeçote</th><th>Mesa obrigatória</th><th>Área útil</th><th>Ficheiro</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Impressão 3D</strong></td><td>Extrusão Dupla (<code>INV-028</code>) · até 300 °C</td><td>Mesa aquecida (até 110 °C) + chapa magnética PEI</td><td>320 × 350 × 330 mm</td><td><code>.gcode</code></td></tr>
+            <tr><td><strong>Laser 10 W</strong></td><td>Laser 10 W (<code>INV-029</code>) · 450 nm Classe 4</td><td>Plataforma de alumínio com ranhuras</td><td>320 × 350 mm</td><td><code>.nc</code></td></tr>
+            <tr><td><strong>Fresagem CNC</strong></td><td>Módulo CNC (<code>INV-030</code>) · pinça ER11 3,175 mm</td><td>Mesa de sacrifício em MDF + grampos M4</td><td>320 × 350 mm</td><td><code>.cnc</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="s2-3">2.3 Software Snapmaker Luban</h3>
+      <p>O software oficial gratuito <strong>Snapmaker Luban</strong> (Windows, macOS e Linux) reúne num único programa as 3 áreas de trabalho (<strong>3D Printing</strong>, <strong>Laser</strong> e <strong>CNC</strong>). Em modo 3D avançado, os alunos também podem usar fatiadores como <em>OrcaSlicer</em>, <em>Cura</em> ou <em>PrusaSlicer</em> com perfil Snapmaker 2.0 A350T Dual Extrusion, ou importar malhas <code>.stl</code> digitalizadas com o <a href="../Scanner_3D_Einstar/index.html">Scanner 3D Einstar</a>.</p>
+    </section>
+
+    <section id="s3">
+      <h2>3. Regras de segurança obrigatórias</h2>
+      <aside class="note danger"><strong>SEGURANÇA LASER CLASSE 4 (10 W · 450 nm):</strong> Um laser de 10 W pode causar <strong>cegueira permanente instantânea</strong> (mesmo por reflexo em metal/vidro) e <strong>incendiar madeira ou papel em segundos</strong>. Use SEMPRE a caixa fechada, óculos <strong>OD6+ 450 nm</strong>, extração de fumos ativa e <strong>NUNCA abandone a máquina</strong> durante um corte ou gravação a laser!</aside>
+      <ol>
+        <li><strong>Troca de módulos apenas em <code>OFF</code>:</strong> Desligue sempre o interruptor da fonte de alimentação antes de ligar ou desligar cabos do cabeçote, mesa aquecida ou caixa. Ligar a quente danifica o controlador CAN-bus!</li>
+        <li><strong>Zero PVC e materiais desconhecidos no Laser:</strong> É terminantemente proibido cortar ou gravar <strong>PVC, vinil adesivo/HTV, couro sintético com PVC, policarbonato, ABS ou fibra de carbono</strong> — libertam gás cloro (HCl) tóxico e altamente corrosivo.</li>
+        <li><strong>Queimaduras (300 °C / 110 °C):</strong> Na Extrusão Dupla, nunca toque nos bicos nem na mesa aquecida. Aguarde arrefecimento abaixo de <strong>50 °C</strong> antes de retirar a chapa PEI ou trocar <em>hotends</em>.</li>
+        <li><strong>CNC sem estilhaços nem colisões:</strong> Fixe sempre a peça firmemente na mesa de MDF com os grampos longe do percurso da fresa, aperte a pinça ER11 com as duas chaves, use óculos de proteção, feche a caixa e execute <strong>Run Boundary</strong> antes de fresar.</li>
+        <li><strong>Mãos fora com a máquina em movimento:</strong> Nunca introduza mãos, ferramentas nem pontas de aspirador enquanto os eixos, o laser ou o spindle estiverem ativos.</li>
+      </ol>
+    </section>
+
+    <section id="s4">
+      <h2>4. Troca segura de cabeçotes e mesas</h2>
+      <ol>
+        <li>Confirme que a impressão/corte terminou e que os bicos/laser estão <strong>frios (&lt; 50 °C)</strong>.</li>
+        <li>Desligue o interruptor da <strong>fonte de alimentação (<code>OFF</code>)</strong>.</li>
+        <li>Desligue o cabo do cabeçote atual, desaperte os 4 parafusos M4 e guarde o módulo cuidadosamente na sua caixa.</li>
+        <li>Retire a mesa anterior (chapa PEI / mesa aquecida / alumínio / MDF) e fixe a mesa correspondente ao novo módulo sem forçar os parafusos.</li>
+        <li>Alinhe o novo cabeçote no suporte do eixo X, aperte os 4 parafusos M4 de forma uniforme e encaixe o cabo CAN-bus até fazer clique.</li>
+        <li>Volte a ligar a fonte (<code>ON</code>) e confirme no ecrã tátil de 5" que o módulo correto aparece no ecrã principal.</li>
+      </ol>
+    </section>
+
+    <section id="s5">
+      <h2>5. Impressão 3D (Extrusão Dupla 300 °C · INV-028)</h2>
+      <ol>
+        <li><strong>Limpar e calibrar:</strong> Com a chapa PEI fria, limpe poeiras/dedadas com álcool isopropílico. No ecrã tátil, execute <em>Calibração → Nivelamento automático</em> e ajuste o <em>Z-offset</em> com o cartão de calibração (ligeira resistência ao deslizar). Se imprimir com os 2 bicos, corra também a <em>Calibração XY</em>.</li>
+        <li><strong>Carregar filamento:</strong> Escolha o filamento (PLA: 205–215 °C / mesa 60 °C; PETG: 235–245 °C / mesa 75–80 °C; suportes PVA ou Breakaway no bico direito) e carregue pelos sensores superiores até sair fio contínuo e limpo.</li>
+        <li><strong>Fatiar no Luban:</strong> Importe <code>.stl</code> ou <code>.3mf</code>, selecione <em>Snapmaker 2.0 A350T + Dual Extrusion</em>, atribua bico esquerdo/direito, altura de camada (<code>0,2 mm</code> normal; <code>0,12–0,16 mm</code> detalhe), preenchimento (15–20%) e suportes; gere <code>.gcode</code>.</li>
+        <li><strong>Acompanhar a 1.ª camada:</strong> Envie por Wi-Fi ou pen USB e observe a 1.ª camada completa antes de se afastar (se raspar, suba +0,05 mm; se não agarrar, baixe -0,05 mm).</li>
+        <li><strong>Retirar a peça em segurança:</strong> Espere a mesa arrefecer abaixo de 45 °C, levante a chapa magnética PEI e dobre suavemente para destacar a peça (evite forçar com espátula metálica afiada!).</li>
+      </ol>
+    </section>
+
+    <section id="s6">
+      <h2>6. Gravação e Corte Laser 10 W (INV-029)</h2>
+      <aside class="note warn"><strong>Apenas materiais aprovados pelo docente:</strong> Madeira natural (tília/bétula/pinho), contraplacado para laser, cortiça, papel/cartolina, cartão canelado, ardósia e alumínio anodizado (gravação). <strong>NUNCA</strong> use vinil/PVC (use a <a href="../Cricut_Maker_3/index.html">Cricut Maker 3</a> para vinil!).</aside>
+      <ol>
+        <li>Monte (em <code>OFF</code>) a <strong>plataforma de alumínio com ranhuras</strong> e o <strong>Módulo Laser 10 W</strong>. Confirme extração de fumos ligada, portas fechadas e óculos <strong>OD6+ 450 nm</strong> colocados.</li>
+        <li>Fixe a placa plana sobre a plataforma de alumínio (com pinos/fita de papel nas bordas fora da área laser).</li>
+        <li>No <strong>Luban → Laser</strong>: importe <code>.svg</code> (vetor) ou <code>.png</code> (imagem). Escolha <em>Vector</em> para cortar/contornar ou <em>Greyscale / B&amp;W</em> para gravar. Use as pré-definições Snapmaker 10 W e faça sempre um pequeno teste numa sobra!</li>
+        <li>No ecrã tátil: execute a <strong>medição automática de espessura/foco</strong>, defina a origem de trabalho (X/Y) e execute <strong>Run Boundary</strong> (o ponto de guia mostra o retângulo exato onde vai atuar).</li>
+        <li>Feche todas as portas da caixa, inicie o trabalho e <strong>vigie presencialmente 100% do tempo</strong>. No final, mantenha a extração ligada mais 1–2 minutos antes de abrir a caixa para dissipar o fumo.</li>
+      </ol>
+    </section>
+
+    <section id="s7">
+      <h2>7. Fresagem CNC 3 Eixos (INV-030)</h2>
+      <ol>
+        <li>Monte (em <code>OFF</code>) a <strong>mesa de sacrifício em MDF</strong> e o <strong>Módulo CNC</strong>.</li>
+        <li>Fixe a peça com os <strong>grampos metálicos</strong> (<em>clamps</em>) da caixa <code>INV-031</code> garantindo que nenhum grampo nem parafuso fica na zona de passagem da fresa.</li>
+        <li>Insira a fresa na <strong>pinça ER11</strong> (haste 3,175 mm — fresa plana para corte/desbaste; fresa V-bit para gravação) e aperte firmemente usando as duas chaves de bocas.</li>
+        <li>No <strong>Luban → CNC</strong>: importe <code>.svg</code> ou <code>.stl</code>, defina a ferramenta exata, profundidade total e <strong>profundidade por passagem (<em>stepdown</em>) conservadora</strong> (<code>0,4–0,8 mm</code> em madeira/MDF; <code>0,2–0,4 mm</code> em acrílico).</li>
+        <li>No ecrã tátil: leve a ponta da fresa até à origem X/Y do trabalho e desça suavemente em Z com o cartão de calibração até tocar ligeiramente (<strong>Set Work Origin</strong>).</li>
+        <li>Execute <strong>Run Boundary</strong> (a fresa percorre o perímetro ligeiramente acima da peça — confirme que passa livre de todos os grampos!), coloque óculos de proteção, feche a caixa e inicie.</li>
+        <li>No final, aguarde a paragem total do spindle, desligue a fonte (<code>OFF</code>) e aspire todas as aparas antes de soltar os grampos.</li>
+      </ol>
+    </section>
+
+    <section id="s8">
+      <h2>8. 5 Projetos pedagógicos progressivos</h2>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Projeto 1 — Porta-chaves ou Suporte Técnico em PLA (3D Monocor)</h3>
+          <div class="proj-badges"><span class="lvl">Iniciante</span><span class="lvl">45–90 min</span></div>
+        </div>
+        <p>Modelar uma peça funcional em Tinkercad/Onshape/Fusion 360 (tolerâncias ±0,3 mm), fatiar no Luban a <code>0,2 mm</code>, calibrar o Z-offset e validar a 1.ª camada na Snapmaker A350T.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Projeto 2 — Peça Complexa com Extrusão Dupla (Bicolor ou Suporte Solúvel PVA)</h3>
+          <div class="proj-badges"><span class="lvl inter">Intermédio</span><span class="lvl">90 min + impressão</span></div>
+        </div>
+        <p>Executar a calibração XY dos dois bicos do módulo <code>INV-028</code> e imprimir um mecanismo articulado ou peça com geometria interna recorrendo ao 2.º extrusor (cor diferente ou suporte solúvel/Breakaway).</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Projeto 3 — Caixa de Encaixe (*Finger-Joint*) e Placa Identificadora a Laser 10 W</h3>
+          <div class="proj-badges"><span class="lvl inter">Intermédio</span><span class="lvl">90 min</span></div>
+        </div>
+        <p>Desenhar em Inkscape/SVG uma caixa de contraplacado de tília (3 mm) compensando o <em>kerf</em> (~0,15 mm), combinar gravação raster + corte vetorial no Luban com extração de fumos e óculos OD6+.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Projeto 4 — Placa Sinalética ou Relevo 2.5D em Madeira/MDF (Fresagem CNC)</h3>
+          <div class="proj-badges"><span class="lvl inter">Intermédio</span><span class="lvl">90 min</span></div>
+        </div>
+        <p>Configurar fixação por grampos na mesa MDF, definir percursos de desbaste + gravação V-bit no Luban com <em>stepdown</em> seguro, validar <em>Run Boundary</em> e medir a precisão dimensional obtida.</p>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-head">
+          <h3>Projeto 5 — Engenharia Inversa Completa: Scanner 3D Einstar → CAD → Snapmaker</h3>
+          <div class="proj-badges"><span class="lvl adv">Avançado</span><span class="lvl">2–3 aulas</span></div>
+        </div>
+        <p>Digitalizar uma peça real danificada com o <a href="../Scanner_3D_Einstar/index.html">Scanner 3D Einstar</a> (malha estanque <code>.stl</code>), reparar/reforçar em CAD e fabricar a peça de substituição em PETG (3D) ou madeira/acrílico (CNC/Laser).</p>
+      </div>
+
+      <h3 id="s8-inter">Ideias interdisciplinares</h3>
+      <ul>
+        <li><strong>Tecnologia / CAD / GPSI:</strong> caixas personalizadas para sensores Arduino/Raspberry Pi, suportes para robôs UGV Beast ou protótipos mecânicos.</li>
+        <li><strong>Artes Visuais / Design:</strong> maquetes arquitetónicas cortadas a laser 10 W, selos em relevo CNC e esculturas digitais bicolores.</li>
+        <li><strong>Matemática / Física:</strong> sólidos geométricos seccionados, engrenagens de razão variável, suportes para experiências óticas e modelos moleculares.</li>
+        <li><strong>História / Geografia:</strong> mapas topográficos em relevo CNC (curvas de nível) e réplicas de património local digitalizadas a 3D.</li>
+      </ul>
+    </section>
+
+    <section id="s9">
+      <h2>9. Limpeza, devolução e registo</h2>
+      <ul class="check">
+        <li><label><input type="checkbox" id="sm-u1"><span><strong>Arrefecimento completo (&lt; 50 °C)</strong> e interruptor da fonte em <code>OFF</code>.</span></label></li>
+        <li><label><input type="checkbox" id="sm-u2"><span><strong>Mesa e caixa limpas</strong> (sem restos de filamento, madeira ou aparas CNC).</span></label></li>
+        <li><label><input type="checkbox" id="sm-u3"><span><strong>Módulos <code>INV-028/029/030</code> e óculos OD6+</strong> conferidos na estação.</span></label></li>
+        <li><label><input type="checkbox" id="sm-u4"><span><strong>Caixa de ferramentas <code>INV-031</code></strong> completa (chaves ER11, fresas, grampos, espátula).</span></label></li>
+      </ul>
+      <button class="reset" type="button" id="resetUserCheck">Limpar checklist</button>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual de Utilizador — Snapmaker 2.0 A350T (<code>INV-027</code>–<code>INV-031</code>) · <a href="index.html">&larr; Voltar à página Snapmaker</a>
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".check input"));
+  var btn = document.getElementById("resetUserCheck");
+  if (btn) btn.addEventListener("click", function() { boxes.forEach(function(b) { b.checked = false; }); });
+})();
+</script>
+</body>
+</html>

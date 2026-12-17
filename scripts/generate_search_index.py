@@ -139,6 +139,22 @@ EQUIPMENTS = [
         "color": "",
         "synonyms": "robo robot ugv beast waveshare lagartas rover jetson orin nano ros 2 ros2 humble docker lidar d500 slam mapa navegacao nav2 rviz gazebo oak-d lite profundidade pan-tilt oled ip accesspopup hotspot jupyterlab 5000 8888 pilhas 18650 ups carregador 12.6v esp32 inv-002",
     },
+    {
+        "dir": "Snapmaker_2_A350T",
+        "key": "snapmaker",
+        "name": "Snapmaker 2.0 A350T",
+        "cat": "3d",
+        "color": "emerald",
+        "synonyms": "snapmaker 2.0 a350t impressora 3d multifuncoes 3-em-1 extrusao dupla dual extrusion 300c bico hotend filamento pla petg pva chapa pei nivelamento z-offset laser 10w classe 4 450nm od6 gravacao corte madeira contraplacado pvc cloro caixa enclosure porta aberta cnc fresagem fresadora fresa er11 mdf grampos luban gcode nc inv-027 inv-028 inv-029 inv-030 inv-031",
+    },
+    {
+        "dir": "Redes_Ubiquiti_Teltonika",
+        "key": "redes",
+        "name": "Redes Ubiquiti & Teltonika",
+        "cat": "redes",
+        "color": "indigo",
+        "synonyms": "redes rede ubiquiti unifi express ux switch flex usw-flex powerbeam 2ac-400 pbe-2ac-400 airmax airos 8 ptp ponto a ponto antena 192.168.1.20 camera ai 360 uvc-ai-360 protect teltonika rutx50 5g 4g sim dual-sim rutos openwrt vlan 802.1q trunk poe passivo 24v ativo 48v 802.3af 802.3bt dhcp conflito 192.168.1.1 vpn wireguard factory reset managed by other inv-161 inv-162 inv-163 inv-164 inv-165",
+    },
 ]
 
 # Expansões de género e sinónimos comuns para melhorar pesquisas em português do dia a dia
@@ -197,6 +213,15 @@ WORD_ALIASES = {
     "avchd": "mts private bdmv stream 32gb memoria interna",
     "flash": "sapata quente speedlite luz escura",
     "usb-c": "usbc pd carregamento carregar cabo",
+    "snapmaker": "a350t 3d extrusao dupla laser 10w cnc luban enclosure pei er11",
+    "filamento": "pla petg pva entupido clog bico extrusor hotend 3d",
+    "laser": "10w classe 4 450nm od6 corte gravacao fumo porta aberta pvc",
+    "cnc": "fresagem fresa spindle er11 mdf grampos run boundary aparas",
+    "poe": "24v 48v passivo ativo 802.3af 802.3at 802.3bt injetor switch flex powerbeam ai360",
+    "vlan": "802.1q trunk native unifi express switch flex segmentacao rede",
+    "rutx50": "teltonika 5g 4g sim rutos openwrt failover vpn wireguard reset 12s",
+    "powerbeam": "ubiquiti pbe-2ac-400 airmax airos 8 ptp antena 192.168.1.20 24v",
+    "unifi": "ubiquiti express ux switch flex usw-flex camera ai 360 protect managed by other",
 }
 
 ENTRY_RE = re.compile(

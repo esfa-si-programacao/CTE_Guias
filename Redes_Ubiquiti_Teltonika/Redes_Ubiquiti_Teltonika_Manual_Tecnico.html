@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redes Profissionais Ubiquiti &amp; Teltonika — Manual Técnico (CTE)</title>
+<meta name="description" content="Manual técnico do Laboratório de Redes Ubiquiti e Teltonika (INV-161 a INV-165): política anti-rogue-DHCP escolar, matriz PoE 24V/48V/DC, higiene de credenciais, RGPD AI 360, Factory Reset e 12 casos de troubleshooting.">
+<meta property="og:title" content="Redes Profissionais Ubiquiti &amp; Teltonika — Manual Técnico e Manutenção (CTE)">
+<meta property="og:description" content="Gestão técnica dos 10 equipamentos de rede no Estúdio 4C (D1.4C-MF-A03): segurança PoE, isolamento escolar, firmware, Factory Reset e troubleshooting.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='10' y='36' width='44' height='16' rx='4' fill='%231E293B' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='19' cy='44' r='2.5' fill='%2322C55E'/%3E%3Ccircle cx='27' cy='44' r='2.5' fill='%2338BDF8'/%3E%3Crect x='35' y='41' width='12' height='6' rx='1.5' fill='%23CCCC65'/%3E%3Cline x1='22' y1='36' x2='22' y2='18' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cline x1='42' y1='36' x2='42' y2='18' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 16a9 9 0 0 1 12 0M36 16a9 9 0 0 1 12 0' fill='none' stroke='%234CE0F5' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F3F5;
+  --blue: #1D63B8;
+  --blue-soft: #EBF3FC;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --light: #EEF2F5;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #fff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); }
+.topbar { background: #151E27; color: #C7D6E5; font-size: 0.84rem; padding: 8px 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.topbar-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.topbar a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.topbar a:hover { text-decoration: underline; }
+.topbar-links { display: flex; gap: 14px; flex-wrap: wrap; }
+header.hero { background: linear-gradient(135deg, #16222E 0%, #1F3A4D 100%); color: #fff; padding: 38px 24px 34px; border-bottom: 4px solid var(--teal); }
+.hero-in { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+.badge-tech { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; background: rgba(30, 126, 140, 0.35); border: 1px solid rgba(114, 217, 232, 0.4); color: #9EEAF5; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px; }
+.hero h1 { margin: 0; font-size: clamp(1.85rem, 4.1vw, 2.7rem); line-height: 1.12; }
+.hero .sub { color: #9EEAF5; font-size: 1.12rem; margin: 6px 0 10px; font-weight: 600; }
+.hero .meta { color: #B8CAD9; font-size: 0.92rem; margin: 0; }
+.hero code { background: rgba(255,255,255,0.14); color: #fff; }
+.layout { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 265px 1fr; gap: 44px; padding: 32px 24px 80px; }
+nav.toc { position: sticky; top: 18px; align-self: start; max-height: calc(100vh - 36px); overflow: auto; font-size: 0.88rem; border-right: 1px solid var(--line); padding-right: 16px; }
+nav.toc h2 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--grey); margin: 0 0 8px; }
+nav.toc ul { list-style: none; margin: 0; padding: 0; }
+nav.toc > ul > li { margin: 6px 0; }
+nav.toc > ul > li > a { font-weight: 600; }
+nav.toc a { color: var(--text); text-decoration: none; display: block; padding: 3px 7px; border-radius: 5px; }
+nav.toc a:hover, nav.toc a.on { background: var(--teal-soft); color: var(--teal-text); }
+main { min-width: 0; max-width: 850px; }
+section { margin-bottom: 42px; }
+section > h2 { font-size: 1.55rem; margin: 0 0 12px; color: var(--dark); border-bottom: 2px solid var(--light); padding-bottom: 6px; }
+h3 { font-size: 1.14rem; color: var(--teal-text); margin: 24px 0 8px; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 24px; }
+li { margin: 4px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", Menlo, monospace; font-size: 0.9em; background: var(--light); padding: 1px 5px; border-radius: 4px; }
+.tw { overflow-x: auto; margin: 10px 0 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+th, td { border: 1px solid var(--line); padding: 8px 11px; text-align: left; vertical-align: top; }
+thead th { background: var(--dark); color: #fff; border-color: var(--dark); }
+tbody th { font-weight: 600; }
+tbody tr:nth-child(odd) { background: var(--light); }
+table.log td { height: 36px; }
+table.log tbody tr { background: #fff; }
+.note { border: 1px solid; border-left-width: 5px; border-radius: 8px; padding: 12px 16px; margin: 14px 0 18px; }
+.note.info { background: var(--teal-soft); border-color: var(--teal); }
+.note.info strong { color: var(--teal-text); }
+.note.warn { background: var(--acc-soft); border-color: var(--acc); }
+.note.warn strong { color: var(--acc-text); }
+.note.danger { background: var(--red-soft); border-color: var(--red); }
+.note.danger strong { color: var(--red-text); }
+.filter-input { width: 100%; font: inherit; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 8px; margin-bottom: 12px; background: var(--light); }
+.filter-input:focus { outline: none; border-color: var(--teal); background: #fff; }
+.btn { font: inherit; font-size: 0.9rem; font-weight: 600; border: 1px solid var(--line); background: #fff; color: var(--dark); border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+.btn:hover { border-color: var(--teal-text); color: var(--teal-text); }
+footer { text-align: center; color: var(--grey); font-size: 0.86rem; padding: 24px 24px 96px; border-top: 1px solid var(--line); background: var(--light); }
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; gap: 16px; }
+  nav.toc { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 16px; }
+}
+@media print {
+  .topbar, nav.toc, .filter-input, .no-print, .fab-help { display: none !important; }
+  footer { padding-bottom: 24px; }
+  header.hero { background: none; color: var(--dark); padding: 0 0 14px; border-bottom: 2px solid var(--dark); }
+  .layout { display: block; padding: 10px 0 0; }
+  main { max-width: none; }
+  tr, .note { break-inside: avoid; }
+  body { font-size: 10.5pt; }
+}
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <nav aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Redes Ubiquiti &amp; Teltonika</a> &rsaquo; Manual Técnico</nav>
+    <div class="topbar-links">
+      <a href="Redes_Ubiquiti_Teltonika_Infografico_Inicio_Rapido.html">Guia de Início Rápido</a>
+      <a href="Redes_Ubiquiti_Teltonika_Manual_Utilizador.html">Manual de Utilizador</a>
+      <a href="Redes_Ubiquiti_Teltonika_Quiz_Habilitacao.html">Carta de Operador</a>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-in">
+    <div>
+      <span class="badge-tech">Manual Técnico · Docentes &amp; Equipa CTE</span>
+      <h1>Redes Profissionais — Ubiquiti &amp; Teltonika</h1>
+      <div class="sub">Segurança Elétrica PoE, Política Anti-DHCP Escolar, Factory Reset &amp; Troubleshooting</div>
+      <p class="meta">Inventário: <code>INV-161</code> a <code>INV-165</code> (10 equipamentos · 2 bancadas gémeas) · <strong>Estúdio 4C</strong> · Armário <code>D1.4C-MF-A03</code></p>
+    </div>
+    <button class="btn no-print" type="button" onclick="window.print()">Imprimir ficha técnica</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc" aria-label="Índice técnico">
+    <h2>Secções Técnicas</h2>
+    <ul>
+      <li><a href="#t1">1. Arquitetura e Matriz PoE</a></li>
+      <li><a href="#t2">2. Política Anti-Rogue-DHCP</a></li>
+      <li><a href="#t3">3. Matriz de Factory Reset e Credenciais</a></li>
+      <li><a href="#t4">4. Manutenção, Firmware e RGPD</a></li>
+      <li><a href="#t5">5. Troubleshooting (12 casos)</a></li>
+      <li><a href="#t6">6. Incidentes e Retirada de Serviço</a></li>
+      <li><a href="#t7">7. Ficha de Inspeção e Etiquetagem</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="t1">
+      <h2>1. Arquitetura do Parque e Matriz Elétrica / PoE</h2>
+      <p>O laboratório do Estúdio 4C dispõe de <strong>2 conjuntos gémeos</strong> (Bancada A e Bancada B, total de 10 equipamentos) permitindo replicar redes completas sede/filial, VLANs 802.1Q, enlaces sem fios direcionais PtP e redundância 5G.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Código CTE</th><th>Modelo</th><th>Alimentação / Potência</th><th>Interfaces &amp; Notas Técnicas</th></tr></thead>
+          <tbody>
+            <tr><td><code>INV-161</code> (2×)</td><td><strong>Ubiquiti UniFi Express (UX)</strong></td><td>USB-C <strong>5 V / 3 A</strong> (máx. 10 W) · <em>Sem PoE</em></td><td>1× WAN GbE + 1× LAN GbE; Wi-Fi 6 AX3000; LCM 0,96"; corre <strong>UniFi Network</strong> (máx. 4 equipamentos UniFi adicionais); <strong>não corre UniFi Protect</strong>.</td></tr>
+            <tr><td><code>INV-162</code> (2×)</td><td><strong>PowerBeam 2AC-400</strong> (<code>PBE-2AC-400</code>)</td><td><strong>PoE Passivo 24 V / 0,5 A</strong> (máx. 8,5 W)</td><td>1× GbE; airMAX ac 2,4 GHz 18 dBi (400 mm); <strong>airOS 8</strong>; IP de fábrica <code>192.168.1.20</code> (sem DHCP); requer conversor <code>INS-3AF-O-G</code> se ligado a switches 802.3af.</td></tr>
+            <tr><td><code>INV-163</code> (2×)</td><td><strong>Camera AI 360</strong> (<code>UVC-AI-360</code>)</td><td><strong>PoE Ativo IEEE 802.3af (48 V)</strong> (máx. 8,6 W)</td><td>1× GbE; 1920×1920 360° IR; IA pessoas/veículos; requer consola <strong>UniFi Protect</strong> (Cloud Key+, UDM-Pro/SE ou UNVR) para gravação e analítica.</td></tr>
+            <tr><td><code>INV-164</code> (2×)</td><td><strong>Switch Flex</strong> (<code>USW-Flex</code>)</td><td>Porta 1 PoE In (802.3af/at/<strong>bt</strong>) → P2–P5 PoE Out 802.3af</td><td>5× GbE Layer 2 gerido; orçamento PoE Out: <strong>8 W</strong> (entrada af) · <strong>20 W</strong> (entrada at) · <strong>46 W</strong> (entrada 802.3bt PoE++ / injetor 50 V 60 W).</td></tr>
+            <tr><td><code>INV-165</code> (2×)</td><td><strong>Teltonika RUTX50</strong></td><td><strong>9–50 V DC</strong> (ficha 4 pinos) ou PoE Passivo Mode B em LAN1</td><td>5× GbE (1 WAN + 4 LAN); 5G SA/NSA (3,3 Gbps); Dual-SIM; Wi-Fi 5; GNSS; <strong>RutOS</strong> (OpenWrt); <strong>incompatível com PoE ativo 802.3af/at/bt</strong>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note danger">
+        <strong>Etiquetagem física recomendada no armário <code>D1.4C-MF-A03</code>:</strong> Cole etiquetas de cor bem visíveis nos injetores PoE — <strong>VERMELHO («24 V PASSIVO — SÓ POWERBEAM»)</strong> nos injetores 24 V e <strong>AZUL («48–50 V PoE++ — SWITCH FLEX»)</strong> nos injetores 48/50 V — para eliminar o risco de troca acidental por alunos.
+      </div>
+    </section>
+
+    <section id="t2">
+      <h2>2. Política de Isolamento da Rede Escolar (Anti-Rogue-DHCP)</h2>
+      <p>O erro mais disruptivo num laboratório de redes em contexto escolar é ligar uma porta <strong>LAN</strong> de um router/gateway de teste diretamente a uma tomada Ethernet de parede da escola, injetando um servidor DHCP intrusivo (<em>rogue DHCP</em>) que impede outras salas e equipamentos administrativos de navegar.</p>
+      <ul>
+        <li><strong>Regra de ouro em bancada:</strong> Todas as aulas iniciais (VLANs, PtP PowerBeam, VPN entre os 2 RUTX50) funcionam <strong>100% isoladas</strong> (sem cabo ligado às tomadas de parede).</li>
+        <li><strong>Ligação autorizada à Internet:</strong> Quando o docente necessitar de Internet na bancada (atualizações de firmware, testes cloud ou VPN externa), ligar <strong>exclusivamente a porta WAN</strong> do router de fronteira à tomada de laboratório designada pelo administrador de rede da escola (preferencialmente numa VLAN escolar com <em>DHCP Snooping</em> ativo).</li>
+        <li><strong>Prevenção de loops Layer 2:</strong> Ao ligar dois switches ou dois caminhos redundantes, validar que o <em>RSTP / STP</em> está ativo no UniFi Network antes de fechar o anel.</li>
+        <li><strong>Conflito de sub-rede <code>192.168.1.0/24</code>:</strong> Tanto o UniFi Express como o Teltonika RUTX50 usam <code>192.168.1.1</code> por omissão. Padronize um plano de endereçamento de aula (ex.: RUTX50 Bancada A = <code>192.168.10.1/24</code>; Bancada B = <code>192.168.20.1/24</code>; PowerBeam A/B = <code>192.168.1.21</code> e <code>.22</code>).</li>
+      </ul>
+    </section>
+
+    <section id="t3">
+      <h2>3. Matriz de Factory Reset e Higiene de Credenciais</h2>
+      <p><strong>Política CTE:</strong> Nenhuma palavra-passe institucional é publicada nos guias web. Os alunos usam credenciais temporárias de aula (ou as senhas únicas das etiquetas de fábrica) e <strong>devem repor de fábrica todos os equipamentos no final do projeto</strong> para evitar dispositivos «órfãos» (<em>Managed by Other</em>) ou bloqueados.</p>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Equipamento</th><th>Acesso Pós-Reset</th><th>Procedimento de Factory Reset Físico</th><th>Confirmação Visual</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Teltonika RUTX50</strong></td><td><code>https://192.168.1.1</code> · <code>admin</code> + password da etiqueta inferior</td><td>Com energia ligada, premir botão <strong>RESET</strong> com clipe durante <strong>12 segundos</strong> (≤ 4 s faz apenas reinício simples).</td><td>Todos os LEDs de sinal móvel piscam em conjunto; largar e aguardar ~90 s.</td></tr>
+            <tr><td><strong>UniFi Express (UX)</strong></td><td><code>https://192.168.1.1</code> ou Bluetooth via UniFi Network</td><td>Com energia ligada, premir orifício <strong>Reset</strong> durante <strong>5–10 segundos</strong>.</td><td>Ecrã LCM frontal indica reposição de fábrica e reinicia para assistente inicial.</td></tr>
+            <tr><td><strong>Switch Flex (<code>USW-Flex</code>)</strong></td><td>DHCP / Adoção no UniFi Network</td><td>Com PoE ligado na Porta 1, premir botão <strong>Reset</strong> durante <strong>5–10 segundos</strong>.</td><td>LED de estado pisca e estabiliza em <strong>branco fixo</strong> (pronto a adotar).</td></tr>
+            <tr><td><strong>PowerBeam 2AC-400</strong></td><td><code>https://192.168.1.20</code> (PC com IP estático <code>192.168.1.10/24</code>)</td><td>Com PoE 24 V ligado, premir botão <strong>Reset</strong> (na corneta ou no injetor PoE 24 V) por <strong>&gt; 10 segundos</strong>.</td><td>LEDs de sinal piscam alternadamente 2 a 2; aguardar reinício em airOS 8.</td></tr>
+            <tr><td><strong>Camera AI 360</strong></td><td>DHCP / Adoção no UniFi Protect</td><td>Com PoE 802.3af ligado, premir botão <strong>Reset</strong> junto à porta RJ45 por <strong>10 segundos</strong>.</td><td>Anel LED pisca branco, câmara emite som/reinicia e fica pronta para adoção.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="t4">
+      <h2>4. Manutenção Preventiva, Firmware e RGPD</h2>
+      <ul>
+        <li><strong>Atualizações de firmware (semestral ou por necessidade):</strong> Atualizar RutOS (via <em>System → Firmware</em> no RUTX50), UniFi OS / Network (UniFi Express &amp; Switch Flex) e airOS 8 (PowerBeam) sempre com alimentação estável (UPS se possível) e <strong>nunca interromper a corrente</strong> enquanto os LEDs piscam em modo de atualização.</li>
+        <li><strong>Inspeção mecânica de conectores:</strong> Verificar mensalmente as roscas SMA das antenas do RUTX50 (não apertar com alicate — apenas à mão firme), a integridade das patilhas dos cabos Cat6 de bancada e a ficha de 4 pinos de alimentação DC do RUTX50.</li>
+        <li><strong>Armazenamento das PowerBeam (<code>INV-162</code>):</strong> Guardar as 2 parabólicas em cima do armário de parede do Estúdio 4C sem peso em cima para não deformar o prato refletor nem a corneta central.</li>
+        <li><strong>Gestão de cartões SIM:</strong> Caso o CTE disponha de cartões SIM de dados para aulas 5G, mantê-los sob custódia do docente e conferir a sua devolução na checklist no fim de cada aula (evita perdas ou consumo fora da aula).</li>
+        <li><strong>Enquadramento RGPD (Camera AI 360):</strong> As câmaras destinam-se exclusivamente a fins pedagógicos de redes/PoE/VLANs em ambiente controlado. É proibido instalar gravação contínua de salas de aula ou exportar vídeos contendo alunos identificáveis.</li>
+      </ul>
+    </section>
+
+    <section id="t5">
+      <h2>5. Tabela Completa de Troubleshooting (12 Casos)</h2>
+      <input type="search" class="filter-input" id="tsFilter" placeholder="Filtrar por sintoma, equipamento ou palavra-chave (ex.: PoE, 24V, 192.168.1.20, VLAN, 5G, reset, Protect)...">
+      <div class="tw">
+        <table id="tsTable">
+          <thead><tr><th>#</th><th>Sintoma / Alerta</th><th>Causa Provável</th><th>Resolução Técnica</th></tr></thead>
+          <tbody>
+            <tr><td><strong>01</strong></td><td>PowerBeam 2AC-400 não liga ligada ao Switch Flex</td><td>Incompatibilidade elétrica: <code>USW-Flex</code> entrega 48 V ativo (802.3af), enquanto a PowerBeam exige PoE passivo 24 V.</td><td>Desligar de imediato! Usar o injetor PoE passivo 24 V/0,5 A original (ou conversor <code>INS-3AF-O-G</code>).</td></tr>
+            <tr><td><strong>02</strong></td><td>Não abre <code>192.168.1.20</code> na PowerBeam</td><td>A PowerBeam não tem DHCP ativo de fábrica e o PC ficou em IP automático (APIPA <code>169.254.x.x</code>).</td><td>Definir IP estático no PC (<code>192.168.1.10</code> / <code>255.255.255.0</code>), ligar à porta LAN do injetor 24 V e abrir <code>https://192.168.1.20</code>.</td></tr>
+            <tr><td><strong>03</strong></td><td>Enlace PtP PowerBeam cai ou dá débito muito baixo na bancada</td><td>Saturação do recetor RF por potência máxima a curta distância (sinal &gt; -35 dBm).</td><td>Reduzir <strong>TX Power</strong> no airOS 8 para o mínimo (≤ 0 dBm), canal 20 MHz e separar as antenas 2–3 m com ligeiro desvio angular.</td></tr>
+            <tr><td><strong>04</strong></td><td>Switch Flex alimenta 1 câmara mas desliga a 2.ª porta</td><td>Orçamento PoE insuficiente na Porta 1 (802.3af entrega apenas 8 W totais).</td><td>Alimentar Porta 1 com injetor <strong>802.3bt PoE++ (60 W)</strong> e configurar <em>Power Source → PoE Injector</em> no UniFi Network (46 W).</td></tr>
+            <tr><td><strong>05</strong></td><td>Camera AI 360 não aparece para gravação no UniFi Express</td><td>O UniFi Express corre apenas <strong>UniFi Network</strong> e não inclui a aplicação <strong>UniFi Protect</strong>.</td><td>Usar a câmara para testes PoE/VLAN/descoberta L2 ou ligá-la à consola UniFi Protect (Cloud Key+ / UDM / UNVR) do CTE.</td></tr>
+            <tr><td><strong>06</strong></td><td>Switch Flex surge «Managed by Other» no UniFi Network</td><td>O switch mantém a adoção da turma anterior (faltou Factory Reset).</td><td>Premir botão <strong>Reset</strong> durante 5–10 s até LED <strong>branco fixo</strong> e adotar de novo no UniFi Express atual.</td></tr>
+            <tr><td><strong>07</strong></td><td>Conflito de acesso ao ligar UniFi Express + Teltonika RUTX50</td><td>Ambos usam a mesma sub-rede LAN <code>192.168.1.1/24</code> por omissão.</td><td>Ligar um PC só ao RUTX50, mudar a sua LAN para <code>192.168.10.1/24</code> (ou modo <em>Passthrough</em>) e depois ligar à WAN do UniFi Express.</td></tr>
+            <tr><td><strong>08</strong></td><td>Teltonika RUTX50 sem registo 5G/4G (LEDs de sinal apagados)</td><td>SIM sem PIN validado, APN incorreto, antenas <em>MOBILE</em> desligadas ou zona sem cobertura interior.</td><td>Confirmar 4 antenas SMA enroscadas, validar PIN/APN em <em>Network → Interfaces → MOB1S1A1</em> e aproximar da janela.</td></tr>
+            <tr><td><strong>09</strong></td><td>Palavra-passe perdida ou firewall/VLAN bloqueou acesso ao RUTX50</td><td>Alteração de credenciais ou regra de firewall que bloqueou a porta LAN de gestão.</td><td>Executar Factory Reset físico (premir <strong>RESET 12 s</strong> até LEDs de sinal piscarem juntos) e entrar com a senha da etiqueta inferior.</td></tr>
+            <tr><td><strong>10</strong></td><td>Dispositivo ligado ao Switch Flex não recebe IP da VLAN certa</td><td>Porta de uplink (Porta 1) sem perfil <em>Trunk / Allow All</em> ou porta de acesso com Native VLAN errada.</td><td>Confirmar Porta 1 = <em>Allow All (Tagged)</em> no UniFi Network e definir a <em>Native VLAN</em> desejada na porta de acesso (2–5); renovar DHCP no cliente.</td></tr>
+            <tr><td><strong>11</strong></td><td>Teltonika RUTX50 não liga por cabo Ethernet de switch PoE</td><td>O RUTX50 não suporta PoE ativo IEEE 802.3af/at/bt (só 9–50 V DC ou PoE passivo Mode B).</td><td>Desligar do switch PoE e usar sempre a <strong>fonte DC original de 4 pinos</strong> ligada à tomada.</td></tr>
+            <tr><td><strong>12</strong></td><td>Rede escolar fica lenta ou PCs da sala recebem IP <code>192.168.1.x</code></td><td>Porta LAN de um router de bancada foi ligada por engano a uma tomada de parede da escola (<em>rogue DHCP</em>).</td><td>Desligar de imediato todos os cabos que vão à parede da sala, avisar o docente/administrador e testar sempre em bancada isolada.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="t6">
+      <h2>6. Incidentes Elétricos e Retirada de Serviço</h2>
+      <ul>
+        <li><strong>Suspeita de sobretensão PoE (ex.: 48 V aplicado a equipamento 24 V ou cheiro a queimado):</strong> Desligar imediatamente da tomada, não voltar a ligar o equipamento, colar etiqueta <strong>«FORA DE SERVIÇO — VERIFICAR PoE»</strong> e comunicar ao responsável técnico do CTE.</li>
+        <li><strong>Firmware corrompido (loop de arranque / LEDs 2-a-2 na PowerBeam):</strong> Apenas a equipa CTE ou docentes de redes devem executar recuperação por <strong>TFTP</strong> (PowerBeam / UniFi) ou <strong>Bootloader WebUI</strong> (Teltonika RUTX50 em <code>192.168.1.1</code>).</li>
+      </ul>
+    </section>
+
+    <section id="t7">
+      <h2>7. Ficha de Inspeção e Verificação Periódica (INV-161–INV-165)</h2>
+      <div class="tw">
+        <table class="log">
+          <thead><tr><th>Data</th><th>Bancada (A / B)</th><th>Equipamento</th><th>Verificação (Reset / Fontes PoE / Antenas / SIM)</th><th>Responsável</th></tr></thead>
+          <tbody>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            <tr><td></td><td></td><td></td><td></td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <strong>CTE Informático</strong> · Manual Técnico — Redes Profissionais Ubiquiti &amp; Teltonika (<code>INV-161</code>–<code>INV-165</code>) · <a href="index.html">&larr; Voltar à página Redes</a>
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var input = document.getElementById("tsFilter");
+  var rows = Array.prototype.slice.call(document.querySelectorAll("#tsTable tbody tr"));
+  if (!input) return;
+  input.addEventListener("input", function() {
+    var q = (input.value || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+    rows.forEach(function(tr) {
+      var txt = (tr.textContent || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      tr.style.display = (!q || txt.indexOf(q) !== -1) ? "" : "none";
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de Operador — Redes Profissionais Ubiquiti &amp; Teltonika (CTE)</title>
+<meta name="description" content="Verificação rápida de 8 perguntas de segurança elétrica PoE, isolamento DHCP, RF e Factory Reset para o Laboratório de Redes Ubiquiti &amp; Teltonika (INV-161 a INV-165), com cartão imprimível.">
+<meta property="og:title" content="Carta de Operador — Redes Ubiquiti &amp; Teltonika (CTE)">
+<meta property="og:description" content="Valide em 2 minutos as regras críticas de PoE 24 V vs 48 V, isolamento de rede escolar, antenas RF e Factory Reset antes de montar projetos no Estúdio 4C.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310322B'/%3E%3Crect x='10' y='36' width='44' height='16' rx='4' fill='%231E293B' stroke='%23fff' stroke-width='2.2'/%3E%3Ccircle cx='19' cy='44' r='2.5' fill='%2322C55E'/%3E%3Ccircle cx='27' cy='44' r='2.5' fill='%2338BDF8'/%3E%3Crect x='35' y='41' width='12' height='6' rx='1.5' fill='%23CCCC65'/%3E%3Cline x1='22' y1='36' x2='22' y2='18' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cline x1='42' y1='36' x2='42' y2='18' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M16 16a9 9 0 0 1 12 0M36 16a9 9 0 0 1 12 0' fill='none' stroke='%234CE0F5' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root {
+  --dark: #1F2A36;
+  --dark2: #2C3B4B;
+  --acc: #E8711C;
+  --acc-btn: #B4530F;
+  --acc-btn-hover: #96420A;
+  --acc-text: #A84B0B;
+  --acc-soft: #FDF0E6;
+  --teal: #1E7E8C;
+  --teal-text: #166874;
+  --teal-soft: #E6F4F6;
+  --green: #1E8449;
+  --green-text: #17693A;
+  --green-soft: #E8F6EF;
+  --red: #C0392B;
+  --red-text: #A93226;
+  --red-soft: #FBE9E7;
+  --light: #F3F6F9;
+  --line: #D5DCE3;
+  --grey: #5B6672;
+  --text: #1F2A36;
+  --bg: #EEF2F6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Calibri, Roboto, Arial, sans-serif; color: var(--text); background: var(--bg); line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+header.hero { background: linear-gradient(135deg, var(--dark) 0%, var(--dark2) 100%); color: #fff; padding: 26px 24px 24px; border-bottom: 4px solid var(--acc); }
+.hero-inner { max-width: 880px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.crumb { font-size: 0.88rem; color: #C7D6E5; margin-bottom: 6px; }
+.crumb a { color: #FFD2B3; text-decoration: none; font-weight: 600; }
+.crumb a:hover { text-decoration: underline; }
+.hero h1 { margin: 0; font-size: clamp(1.48rem, 3.5vw, 2.08rem); }
+.hero p { margin: 6px 0 0; color: #D4E1EE; font-size: 0.96rem; }
+.hero code { background: rgba(255,255,255,0.16); color: #fff; padding: 1px 5px; border-radius: 4px; }
+.nav-btn { text-decoration: none; background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 9px 15px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+.nav-btn:hover { background: var(--acc-btn); border-color: var(--acc-btn); }
+main { max-width: 880px; width: 100%; margin: 24px auto 40px; padding: 0 20px; flex: 1; }
+.progress-card, .q-card, .result-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 4px 16px rgba(31, 42, 54, 0.06); margin-bottom: 18px; }
+.progress-top { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 600; color: var(--grey); margin-bottom: 8px; }
+.bar-bg { height: 10px; background: var(--light); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--teal), var(--acc)); transition: width 0.25s ease; }
+.q-badge { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; background: var(--teal-soft); color: var(--teal-text); padding: 3px 11px; border-radius: 999px; margin-bottom: 10px; }
+.q-title { margin: 0 0 16px; font-size: 1.2rem; color: var(--dark); }
+.options { display: flex; flex-direction: column; gap: 10px; }
+.opt-btn { text-align: left; font: inherit; font-size: 0.96rem; padding: 13px 16px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--light); color: var(--text); cursor: pointer; display: flex; gap: 12px; align-items: flex-start; transition: all 0.15s ease; }
+.opt-btn:hover:not(:disabled) { border-color: var(--acc-btn); background: var(--acc-soft); }
+.opt-btn:disabled { cursor: default; }
+.opt-letter { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid var(--line); font-weight: 800; font-size: 0.84rem; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.opt-btn.correct { background: var(--green-soft); border-color: var(--green); color: #124C2A; }
+.opt-btn.correct .opt-letter { background: var(--green-text); color: #fff; border-color: var(--green-text); }
+.opt-btn.wrong { background: var(--red-soft); border-color: var(--red); color: #6B2119; }
+.opt-btn.wrong .opt-letter { background: var(--red-text); color: #fff; border-color: var(--red-text); }
+.feedback { display: none; margin-top: 16px; padding: 13px 16px; border-radius: 10px; font-size: 0.94rem; border: 1px solid; }
+.feedback.ok { background: var(--green-soft); border-color: #A9DFBF; color: #124C2A; }
+.feedback.err { background: var(--red-soft); border-color: #F5B7B1; color: #6B2119; }
+.q-actions { margin-top: 18px; display: flex; justify-content: flex-end; gap: 10px; }
+.btn { font: inherit; font-size: 0.92rem; font-weight: 700; padding: 10px 18px; border-radius: 8px; border: 1.5px solid var(--line); background: #fff; color: var(--dark); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.btn:hover { border-color: var(--acc-btn); color: var(--acc-text); }
+.btn-primary { background: var(--acc-btn); border-color: var(--acc-btn); color: #fff; }
+.btn-primary:hover { background: var(--acc-btn-hover); border-color: var(--acc-btn-hover); color: #fff; }
+.btn-primary:disabled { opacity: 0.48; cursor: not-allowed; }
+.result-card { display: none; text-align: center; }
+.score-big { font-size: 2.6rem; font-weight: 900; margin: 8px 0 4px; }
+.score-big.pass { color: var(--green-text); }
+.score-big.fail { color: var(--red-text); }
+.crit-alert { display: none; max-width: 640px; margin: 16px auto; text-align: left; background: var(--red-soft); border: 1.5px solid #E5B4AE; border-left: 5px solid var(--red); border-radius: 10px; padding: 14px 16px; color: #5D1B14; font-size: 0.92rem; }
+.crit-alert h3 { margin: 0 0 8px; font-size: 1rem; color: var(--red-text); }
+.crit-alert ul { margin: 0; padding-left: 20px; }
+.crit-alert li { margin-bottom: 8px; }
+.cert-form { max-width: 520px; margin: 18px auto 14px; display: grid; grid-template-columns: 1fr 165px; gap: 12px; text-align: left; }
+.cert-form label { font-size: 0.86rem; font-weight: 700; color: var(--dark); display: block; margin-bottom: 4px; }
+.cert-form .req { color: var(--red-text); }
+.cert-form input { width: 100%; font: inherit; font-size: 0.95rem; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; color: var(--text); }
+.cert-form input.invalid { border-color: var(--red); background: #FFF8F7; }
+.field-err { display: none; font-size: 0.84rem; font-weight: 600; color: var(--red-text); margin-top: 4px; }
+.field-err.show { display: block; }
+.certificate { display: none; margin: 22px auto 10px; max-width: 660px; border: 3px double var(--dark); border-radius: 12px; padding: 24px 28px; background: linear-gradient(180deg, #fff 0%, #F7FAFC 100%); text-align: center; }
+.certificate::before { content: ""; display: block; height: 6px; background: linear-gradient(90deg, var(--dark), var(--acc), var(--teal)); border-radius: 4px; margin-bottom: 16px; }
+.cert-tag { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--teal-text); }
+.certificate h2 { margin: 6px 0 4px; font-size: 1.5rem; color: var(--dark); }
+.cert-name { font-size: 1.45rem; font-weight: 800; color: var(--acc-text); margin: 12px 0 4px; border-bottom: 2px solid var(--line); display: inline-block; padding: 0 24px 4px; }
+.cert-code-box { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 14px; border-radius: 8px; background: var(--light); border: 1px solid var(--line); font-size: 0.88rem; color: var(--dark); }
+.cert-code-box code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 1rem; font-weight: 800; letter-spacing: 0.12em; color: var(--dark); }
+.cert-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-top: 20px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 0.86rem; color: var(--grey); }
+footer { text-align: center; padding: 20px 24px 96px; font-size: 0.86rem; color: var(--grey); border-top: 1px solid var(--line); background: #fff; }
+.fab-help { position: fixed; right: 18px; bottom: 18px; z-index: 90; display: inline-flex; align-items: center; gap: 7px; padding: 10px 16px; border-radius: 999px; background: var(--dark); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 700; border: 2px solid var(--acc); box-shadow: 0 6px 18px rgba(31, 42, 54, 0.28); }
+.fab-help:hover { background: var(--acc-btn); transform: translateY(-2px); }
+@media print {
+  header.hero, .progress-card, .q-card, .no-print, footer, .fab-help { display: none !important; }
+  body { background: #fff; padding: 0; }
+  main { margin: 0; max-width: none; padding: 0; }
+  .result-card { display: block !important; border: none; box-shadow: none; padding: 0; }
+  .certificate { display: block !important; max-width: none; }
+}
+@media (max-width: 600px) { .cert-form { grid-template-columns: 1fr; } }
+</style>
+<link rel="stylesheet" href="../cte-theme.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <nav class="crumb" aria-label="Caminho de navegação"><a href="../index.html">Portal CTE</a> &rsaquo; <a href="index.html">Redes Ubiquiti &amp; Teltonika</a> &rsaquo; Carta de Operador</nav>
+      <h1>Carta de Operador — Redes Ubiquiti &amp; Teltonika</h1>
+      <p>Valide em 2 minutos as regras críticas de PoE, isolamento DHCP, RF e Factory Reset antes de operar o laboratório (<code>INV-161</code>–<code>INV-165</code>).</p>
+    </div>
+    <a class="nav-btn" href="index.html">&larr; Voltar à página Redes</a>
+  </div>
+</header>
+
+<main>
+  <section class="progress-card" id="progressCard">
+    <div class="progress-top">
+      <span id="qCounter">Pergunta 1 de 8</span>
+      <span id="scoreLive">Pontuação: 0</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+  </section>
+
+  <section class="q-card" id="quizCard">
+    <span class="q-badge" id="qCat">Segurança PoE</span>
+    <h2 class="q-title" id="qText"></h2>
+    <div class="options" id="optionsBox"></div>
+    <div class="feedback" id="feedbackBox" aria-live="polite"></div>
+    <div class="q-actions">
+      <button class="btn btn-primary" type="button" id="nextBtn" disabled>Próxima pergunta &rarr;</button>
+    </div>
+  </section>
+
+  <section class="result-card" id="resultCard">
+    <div class="no-print">
+      <h2 id="resTitle" style="margin:0;color:var(--dark)">Resultado Final</h2>
+      <div class="score-big" id="resScore">0 / 8</div>
+      <p id="resMsg" style="color:var(--grey);max-width:580px;margin:0 auto 14px"></p>
+
+      <div class="crit-alert" id="critAlert">
+        <h3>Não aprovado — regras de segurança críticas a rever:</h3>
+        <ul id="critList"></ul>
+      </div>
+
+      <div id="passControls" style="display:none">
+        <div class="cert-form">
+          <div>
+            <label for="studentName">Nome completo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentName" required placeholder="Ex.: Ana Silva" autocomplete="name">
+            <div class="field-err" id="errName">Indique o nome antes de imprimir o cartão.</div>
+          </div>
+          <div>
+            <label for="studentClass">Turma / Grupo <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="studentClass" required placeholder="Ex.: 11.º GPSI">
+            <div class="field-err" id="errClass">Indique a turma ou grupo.</div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+          <button class="btn btn-primary" type="button" id="printCertBtn">Imprimir Cartão de Habilitação</button>
+          <button class="btn" type="button" id="retryBtnPass">Repetir quiz</button>
+        </div>
+      </div>
+
+      <div id="failControls" style="display:none;margin-top:14px">
+        <a class="btn" href="Redes_Ubiquiti_Teltonika_Infografico_Inicio_Rapido.html" style="margin-right:8px">Rever Guia de Início Rápido</a>
+        <button class="btn btn-primary" type="button" id="retryBtnFail">Tentar de novo</button>
+      </div>
+    </div>
+
+    <div class="certificate" id="certificateBox">
+      <div class="cert-tag">CTE Informático · Equipamento INV-161–INV-165</div>
+      <h2>Cartão de Habilitação — Redes Ubiquiti &amp; Teltonika</h2>
+      <p style="margin:6px 0;color:var(--grey);font-size:0.92rem">Certifica-se que o utilizador abaixo concluiu com aproveitamento a verificação de segurança elétrica PoE, isolamento escolar, RF e operação do Laboratório de Redes (Estúdio 4C).</p>
+      <div class="cert-name" id="certNamePreview">Preencha o seu nome</div>
+      <div style="font-size:0.92rem;color:var(--dark);margin-top:4px">Turma / Grupo: <strong id="certClassPreview">—</strong></div>
+      <div style="margin-top:10px;font-size:0.9rem;color:var(--green-text);font-weight:700" id="certScorePreview">Aprovado com 8/8 (100%) · 5/5 regras críticas</div>
+      <div class="cert-code-box">Código de verificação: <code id="certCodePreview">------</code></div>
+      <div class="cert-meta">
+        <span>Data: <strong id="certDate"></strong></span>
+        <span>Visto do Professor: _______________________</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>CTE Informático</strong> · Carta de Operador — Redes Profissionais Ubiquiti &amp; Teltonika (<code>INV-161</code>–<code>INV-165</code>) · Aprovação: <strong>5/5 regras críticas</strong> e mínimo <strong>7 em 8</strong>.
+</footer>
+
+<a class="fab-help" href="index.html#diagnostico" aria-label="Algo não funciona? Abrir diagnóstico">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+    <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+    <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+  </svg>
+  Ajuda
+</a>
+
+<script>
+(function() {
+  var QUESTIONS = [
+    {
+      cat: "PoE 24 V vs 48 V",
+      critica: true,
+      q: "Quer alimentar a antena Ubiquiti PowerBeam 2AC-400 (INV-162). Qual é a alimentação elétrica correta?",
+      opts: [
+        "Ligar diretamente à porta PoE 48 V do Switch Flex para poupar cabos.",
+        "Usar APENAS o injetor PoE passivo 24 V / 0,5 A de fábrica (NUNCA 48 V ativo diretamente!).",
+        "Usar o carregador USB-C do UniFi Express com um adaptador.",
+        "Qualquer switch PoE serve porque a PowerBeam converte sempre 48 V para 24 V."
+      ],
+      ans: 1,
+      exp: "A PowerBeam 2AC-400 funciona exclusivamente com PoE passivo 24 V (0,5 A). Ligá-la diretamente a 48 V ativo sem conversor INS-3AF-O-G pode queimar o rádio."
+    },
+    {
+      cat: "Isolamento DHCP escolar",
+      critica: true,
+      q: "Está a configurar o UniFi Express ou o Teltonika RUTX50 em bancada. O que acontece se ligar uma porta LAN do router à tomada Ethernet de parede da escola?",
+      opts: [
+        "Nada, a escola ignora automaticamente outros routers.",
+        "Cria um servidor DHCP intrusivo (rogue DHCP) que pode derrubar o acesso à rede de toda a sala ou escola — NUNCA ligar portas LAN à parede!",
+        "A velocidade da Internet na escola duplica.",
+        "O UniFi Express passa automaticamente a modo switch passivo."
+      ],
+      ans: 1,
+      exp: "NUNCA ligue portas LAN de routers de laboratório às tomadas de parede da escola! Monte sempre em bancada isolada ou ligue apenas a porta WAN quando autorizado pelo docente."
+    },
+    {
+      cat: "Segurança RF (Antenas)",
+      critica: true,
+      q: "Antes de ligar à corrente o router 5G Teltonika RUTX50 (INV-165), o que é obrigatório verificar primeiro?",
+      opts: [
+        "Confirmar que todas as antenas 5G/LTE e Wi-Fi estão bem enroscadas e usar a fonte DC original de 4 pinos (9–50 V DC).",
+        "Ligar sem antenas primeiro para testar o Wi-Fi interno.",
+        "Alimentá-lo através de uma porta PoE ativo 802.3af (48 V) do Switch Flex.",
+        "Colocar o router em cima de uma PowerBeam ligada na potência máxima."
+      ],
+      ans: 0,
+      exp: "Ligar o RUTX50 sem antenas provoca reflexão RF (VSWR) que pode queimar os amplificadores, e ele NÃO é compatível com PoE ativo 802.3af/at — use sempre a fonte DC original de 4 pinos."
+    },
+    {
+      cat: "Alimentação UniFi Express",
+      critica: true,
+      q: "Como deve ser alimentado o Ubiquiti UniFi Express (INV-161)?",
+      opts: [
+        "Pelo injetor PoE passivo 24 V da PowerBeam.",
+        "Através de PoE ativo 48 V na porta WAN.",
+        "Exclusivamente pela sua fonte de alimentação USB-C 5 V / 3 A (não suporta PoE).",
+        "Com a ficha DC de 4 pinos do Teltonika RUTX50."
+      ],
+      ans: 2,
+      exp: "O UniFi Express (UX) NÃO aceita PoE nas portas Ethernet — liga-se exclusivamente com a fonte USB-C 5 V / 3 A."
+    },
+    {
+      cat: "Factory Reset obrigatório",
+      critica: true,
+      q: "Terminou o projeto no Estúdio 4C. O que é obrigatório fazer antes de arrumar o Teltonika RUTX50, UniFi Express, Switch Flex e PowerBeam no armário D1.4C-MF-A03?",
+      opts: [
+        "Desligar logo da ficha e deixar as palavras-passe da turma gravadas para poupar tempo.",
+        "Guardar o backup da configuração do grupo, fazer Factory Reset em TODOS os equipamentos usados e retirar eventuais cartões SIM.",
+        "Apagar apenas o histórico do browser do portátil.",
+        "Desenroscar as antenas com o router ainda ligado."
+      ],
+      ans: 1,
+      exp: "Guarde o backup do grupo, execute Factory Reset em todos os equipamentos (RUTX50: 12 s; UniFi/PowerBeam: 5–10 s) e retire cartões SIM para a turma seguinte não encontrar nada bloqueado."
+    },
+    {
+      cat: "Acesso PowerBeam",
+      critica: false,
+      q: "Ligou a PowerBeam 2AC-400 (reposta de fábrica) ao portátil, mas o browser não abre 192.168.1.20. Qual a causa mais comum?",
+      opts: [
+        "A PowerBeam não tem DHCP de fábrica — é necessário configurar um IP estático no portátil (ex.: 192.168.1.10/24).",
+        "O endereço de fábrica da PowerBeam é 10.0.0.1.",
+        "A PowerBeam só funciona por Bluetooth.",
+        "Falta instalar o Microsoft Excel no portátil."
+      ],
+      ans: 0,
+      exp: "A PowerBeam 2AC-400 usa IP estático 192.168.1.20 sem servidor DHCP. Configure o portátil para 192.168.1.10 / 255.255.255.0 para aceder ao airOS 8."
+    },
+    {
+      cat: "Orçamento PoE (Switch Flex)",
+      critica: false,
+      q: "Quer alimentar duas câmaras AI 360 (~8,6 W cada) através do Ubiquiti Switch Flex (USW-Flex). Como deve alimentar a Porta 1 do switch?",
+      opts: [
+        "Com uma entrada PoE 802.3af (8 W), que chega perfeitamente.",
+        "Com um injetor 802.3bt PoE++ / 50 V 60 W na Porta 1 (desbloqueia até 46 W de orçamento PoE Out).",
+        "Com o injetor 24 V passivo da PowerBeam.",
+        "Com um cabo USB-C ligado ao portátil."
+      ],
+      ans: 1,
+      exp: "O orçamento PoE Out do USW-Flex depende da entrada na Porta 1: 8 W (af), 20 W (at) ou até 46 W com 802.3bt PoE++ / injetor 60 W."
+    },
+    {
+      cat: "Conflito 192.168.1.1",
+      critica: false,
+      q: "Vai ligar a porta LAN do Teltonika RUTX50 à porta WAN do UniFi Express para fornecer Internet 5G. O que deve ajustar primeiro?",
+      opts: [
+        "Alterar a sub-rede LAN de um deles (ex.: RUTX50 para 192.168.10.1/24), pois ambos usam 192.168.1.1 de fábrica.",
+        "Ligar os dois com o mesmo IP 192.168.1.1 para partilharem carga.",
+        "Desligar o Wi-Fi da escola.",
+        "Trocar o cabo Cat6 por um cabo telefónico RJ11."
+      ],
+      ans: 0,
+      exp: "Como ambos vêm em 192.168.1.1/24, alterar a LAN do RUTX50 (ex.: 192.168.10.1/24 ou modo Passthrough) elimina o conflito de routing."
+    },
+    {
+      cat: "UniFi Express & AI 360",
+      critica: false,
+      q: "Porque é que a Ubiquiti Camera AI 360 (INV-163) não grava vídeo diretamente no UniFi Express (INV-161)?",
+      opts: [
+        "Porque a câmara está avariada.",
+        "Porque o UniFi Express executa apenas UniFi Network (não inclui UniFi Protect; gravação/IA completa requer consola Protect/NVR).",
+        "Porque a câmara AI 360 só funciona por Wi-Fi.",
+        "Porque o UniFi Express não aceita VLANs."
+      ],
+      ans: 1,
+      exp: "O UniFi Express corre apenas UniFi Network (routing, Wi-Fi, VLANs e gestão de switches). Para gravação e IA da AI 360 é necessária uma consola UniFi Protect."
+    },
+    {
+      cat: "Reset Teltonika RUTX50",
+      critica: false,
+      q: "Durante quanto tempo deve premir o botão RESET do Teltonika RUTX50 (INV-165) para fazer um Factory Reset completo?",
+      opts: [
+        "1 segundo (um toque rápido).",
+        "12 segundos, até todos os LEDs de sinal móvel piscarem em conjunto.",
+        "2 minutos com o cabo de alimentação desligado.",
+        "O RUTX50 não tem botão físico de Reset."
+      ],
+      ans: 1,
+      exp: "Premir menos de 4 segundos faz apenas reboot; para Factory Reset no RUTX50, mantenha o botão RESET premido durante 12 segundos até os LEDs de sinal piscarem juntos."
+    },
+    {
+      cat: "PowerBeam em sala",
+      critica: false,
+      q: "Num teste PtP entre as duas PowerBeam 2AC-400 dentro do Estúdio 4C (3 metros de distância), o sinal está saturado e instável. O que deve ajustar no airOS 8?",
+      opts: [
+        "Aumentar o TX Power ao máximo e encostar as parabólicas.",
+        "Baixar o TX Power para o mínimo (≤ 0 dBm), usar canal 20 MHz e evitar apontar coladas face-a-face.",
+        "Ligar as antenas em 48 V para reforçar o sinal.",
+        "Desativar o protocolo airMAX."
+      ],
+      ans: 1,
+      exp: "Em bancada interior, reduzir o TX Power ao mínimo impede a saturação do recetor RF e estabiliza o débito do enlace PtP."
+    },
+    {
+      cat: "Switch «Managed by Other»",
+      critica: false,
+      q: "O Switch Flex (USW-Flex) aparece no UniFi Network com o estado «Managed by Other» e LED azul fixo. Como resolver?",
+      opts: [
+        "Deitar o switch fora porque ficou bloqueado para sempre.",
+        "Premir o botão físico Reset durante 5–10 segundos até o LED ficar branco fixo e adotá-lo de novo.",
+        "Ligar a Porta 5 diretamente à tomada de parede da escola.",
+        "Mudar o cabo de rede para amarelo."
+      ],
+      ans: 1,
+      exp: "«Managed by Other» significa que faltou fazer Factory Reset na aula anterior. Premir Reset 5–10 s devolve o LED a branco fixo (pronto a adotar)."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var attempt = [], idx = 0, score = 0, answered = false, failedCriticals = [], certDateStr = "";
+  var qCounter = document.getElementById("qCounter"), scoreLive = document.getElementById("scoreLive"), barFill = document.getElementById("barFill");
+  var qCat = document.getElementById("qCat"), qText = document.getElementById("qText"), optionsBox = document.getElementById("optionsBox");
+  var feedbackBox = document.getElementById("feedbackBox"), nextBtn = document.getElementById("nextBtn");
+  var quizCard = document.getElementById("quizCard"), progressCard = document.getElementById("progressCard"), resultCard = document.getElementById("resultCard");
+  var sName = document.getElementById("studentName"), sClass = document.getElementById("studentClass"), errName = document.getElementById("errName"), errClass = document.getElementById("errClass");
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+    }
+    return copy;
+  }
+  function buildAttempt() {
+    var crit = QUESTIONS.filter(function(q) { return q.critica; });
+    var rest = shuffle(QUESTIONS.filter(function(q) { return !q.critica; })).slice(0, 3);
+    var selected = shuffle(crit.concat(rest));
+    return selected.map(function(q) {
+      var indexed = q.opts.map(function(text, i) { return { text: text, isCorrect: i === q.ans }; });
+      var shuffledOpts = shuffle(indexed);
+      var newAns = 0;
+      for (var k = 0; k < shuffledOpts.length; k++) { if (shuffledOpts[k].isCorrect) { newAns = k; break; } }
+      return { cat: q.cat, critica: q.critica, q: q.q, opts: shuffledOpts.map(function(o) { return o.text; }), ans: newAns, exp: q.exp };
+    });
+  }
+  function makeVerifyCode(name, turma, dateStr) {
+    var raw = (name + "|" + turma + "|" + dateStr + "|REDE-INV161").toUpperCase().replace(/\s+/g, " ").trim();
+    var h = 2166136261;
+    for (var i = 0; i < raw.length; i++) { h ^= raw.charCodeAt(i); h = Math.imul(h, 16777619); }
+    var code = ((h >>> 0).toString(36)).toUpperCase();
+    while (code.length < 6) code = "0" + code;
+    return code.slice(-6);
+  }
+  function updateCertificatePreview() {
+    var n = sName.value.trim(), c = sClass.value.trim();
+    document.getElementById("certNamePreview").textContent = n || "Preencha o seu nome";
+    document.getElementById("certClassPreview").textContent = c || "—";
+    document.getElementById("certCodePreview").textContent = (n && c) ? makeVerifyCode(n, c, certDateStr) : "------";
+    if (n) { sName.classList.remove("invalid"); errName.classList.remove("show"); }
+    if (c) { sClass.classList.remove("invalid"); errClass.classList.remove("show"); }
+  }
+  function renderQuestion() {
+    answered = false;
+    var item = attempt[idx];
+    qCounter.textContent = "Pergunta " + (idx + 1) + " de " + attempt.length;
+    scoreLive.textContent = "Pontuação: " + score;
+    barFill.style.width = ((idx / attempt.length) * 100) + "%";
+    qCat.textContent = item.cat;
+    qText.textContent = item.q;
+    feedbackBox.style.display = "none";
+    feedbackBox.className = "feedback";
+    nextBtn.disabled = true;
+    nextBtn.textContent = (idx === attempt.length - 1) ? "Ver resultado final →" : "Próxima pergunta →";
+    optionsBox.innerHTML = "";
+    item.opts.forEach(function(txt, i) {
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "opt-btn";
+      var ls = document.createElement("span"); ls.className = "opt-letter"; ls.textContent = LETTERS[i];
+      var ts = document.createElement("span"); ts.textContent = txt;
+      btn.appendChild(ls); btn.appendChild(ts);
+      btn.addEventListener("click", function() { selectOption(i); });
+      optionsBox.appendChild(btn);
+    });
+  }
+  function selectOption(choice) {
+    if (answered) return;
+    answered = true;
+    var item = attempt[idx];
+    var btns = Array.prototype.slice.call(optionsBox.querySelectorAll(".opt-btn"));
+    btns.forEach(function(b, i) {
+      b.disabled = true;
+      if (i === item.ans) b.classList.add("correct");
+      else if (i === choice) b.classList.add("wrong");
+    });
+    if (choice === item.ans) {
+      score++; scoreLive.textContent = "Pontuação: " + score;
+      feedbackBox.className = "feedback ok";
+      feedbackBox.innerHTML = "<strong>Correto!</strong> " + item.exp;
+    } else {
+      if (item.critica) failedCriticals.push(item);
+      feedbackBox.className = "feedback err";
+      feedbackBox.innerHTML = "<strong>Atenção:</strong> " + item.exp;
+    }
+    feedbackBox.style.display = "block";
+    nextBtn.disabled = false;
+  }
+  function showResults() {
+    barFill.style.width = "100%";
+    quizCard.style.display = "none"; progressCard.style.display = "none"; resultCard.style.display = "block";
+    var pct = Math.round((score / attempt.length) * 100);
+    var passed = (failedCriticals.length === 0) && (score >= 7);
+    var resScore = document.getElementById("resScore"), resMsg = document.getElementById("resMsg");
+    var critAlert = document.getElementById("critAlert"), critList = document.getElementById("critList");
+    resScore.textContent = score + " / " + attempt.length + " (" + pct + "%)";
+    resScore.className = "score-big " + (passed ? "pass" : "fail");
+    critAlert.style.display = "none"; critList.innerHTML = "";
+    if (passed) {
+      certDateStr = new Date().toLocaleDateString("pt-PT");
+      document.getElementById("certDate").textContent = certDateStr;
+      resMsg.textContent = "Excelente! Acertou todas as 5 regras críticas de segurança e alcançou a pontuação mínima (7/8). Preencha o seu nome e turma abaixo para emitir o cartão.";
+      document.getElementById("passControls").style.display = "block";
+      document.getElementById("failControls").style.display = "none";
+      document.getElementById("certificateBox").style.display = "block";
+      document.getElementById("certScorePreview").textContent = "Aprovado com " + score + "/" + attempt.length + " (" + pct + "%) · 5/5 regras críticas";
+      updateCertificatePreview();
+    } else {
+      document.getElementById("passControls").style.display = "none";
+      document.getElementById("failControls").style.display = "block";
+      document.getElementById("certificateBox").style.display = "none";
+      if (failedCriticals.length > 0) {
+        resMsg.textContent = "Não aprovado: reveja a regra crítica «" + failedCriticals[0].cat + "»" + (failedCriticals.length > 1 ? " e as restantes abaixo" : "") + " antes de operar o Laboratório de Redes.";
+        failedCriticals.forEach(function(item) {
+          var li = document.createElement("li");
+          li.innerHTML = "<strong>" + item.cat + ":</strong> " + item.exp;
+          critList.appendChild(li);
+        });
+        critAlert.style.display = "block";
+      } else {
+        resMsg.textContent = "Acertou todas as regras críticas, mas precisa de pelo menos 7 em 8 respostas certas. Reveja o Guia de Início Rápido e tente de novo.";
+      }
+    }
+  }
+  function restart() {
+    attempt = buildAttempt(); idx = 0; score = 0; failedCriticals = [];
+    resultCard.style.display = "none"; quizCard.style.display = "block"; progressCard.style.display = "block";
+    renderQuestion();
+  }
+  nextBtn.addEventListener("click", function() { if (idx < attempt.length - 1) { idx++; renderQuestion(); } else showResults(); });
+  document.getElementById("retryBtnPass").addEventListener("click", restart);
+  document.getElementById("retryBtnFail").addEventListener("click", restart);
+  document.getElementById("printCertBtn").addEventListener("click", function() {
+    var n = sName.value.trim(), c = sClass.value.trim(), ok = true;
+    if (!n) { sName.classList.add("invalid"); errName.classList.add("show"); ok = false; }
+    if (!c) { sClass.classList.add("invalid"); errClass.classList.add("show"); ok = false; }
+    if (!ok) { if (!n) sName.focus(); else sClass.focus(); return; }
+    updateCertificatePreview(); window.print();
+  });
+  sName.addEventListener("input", updateCertificatePreview);
+  sClass.addEventListener("input", updateCertificatePreview);
+  restart();
+})();
+</script>
+</body>
+</html>

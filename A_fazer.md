@@ -14,8 +14,8 @@ As **10 páginas** (página inicial unificada `index.html` e os 9 equipamentos) 
 - [ ] **Formulário de requisição** (`CTE_CONFIG.urlRequisicao`): colar URL do formulário (ativa automaticamente o botão «Requisitar» no Passo 4 dos equipamentos; se algum equipamento tiver formulário próprio, usar `CTE_CONFIG.equipamentos.<chave>`).
 - [ ] **Formulário de devolução** (`CTE_CONFIG.urlRegistoDevolucao`): colar URL (ativa «Registar devolução» quando os 6 itens da checklist estiverem marcados).
 - [ ] **Ligar a Carta de Habilitação à requisição:** incluir no formulário de requisição um campo para o código de verificação de 6 caracteres gerado pelo quiz.
-- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `einstar`, `tuxedo`, `cricut`, `activpanel`, `optika`, `wacom`, `canon6d`, `g7x3`, `ax43a`, `mc2500` e `ugvbeast`.
-- [ ] **Testar NotebookLM com conta Google de aluno:** confirmar se as contas escolares de alunos conseguem abrir os 5 cadernos já ativos sem bloqueio do Google Workspace.
+- [ ] **Cadernos NotebookLM em falta:** criar e colar em `CTE_CONFIG.notebooks` os links de `tuxedo`, `cricut`, `activpanel`, `optika`, `wacom`, `canon6d`, `g7x3`, `ax43a`, `mc2500` e `ugvbeast` (`einstar` concluído).
+- [ ] **Testar NotebookLM com conta Google de aluno:** confirmar se as contas escolares de alunos conseguem abrir os 6 cadernos já ativos sem bloqueio do Google Workspace.
 
 ---
 

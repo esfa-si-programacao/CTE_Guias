@@ -27,7 +27,7 @@ window.CTE_CONFIG = {
     quest3: "https://notebook.google.com/notebook/33afbc15-9471-4332-996d-c35ea62004d6/preview",
     robomaster: "https://notebook.google.com/notebook/e3067140-32a5-4401-bc80-1ca6734cd525/preview",
     pocket2: "https://notebook.google.com/notebook/f520d382-dd9d-4cdb-a1f6-e05ca99b6f42/preview",
-    einstar: "",    // colar aqui o link do NotebookLM quando estiver criado
+    einstar: "https://notebook.google.com/notebook/49740658-0059-406a-8b2f-f6f42fc00f2c/preview",
     tuxedo: "",     // colar aqui o link do NotebookLM quando estiver criado
     cricut: "",     // colar aqui o link do NotebookLM quando estiver criado
     activpanel: "", // colar aqui o link do NotebookLM quando estiver criado
